@@ -873,6 +873,28 @@ function printPrepare(){
     if(el&&out) out.textContent=el.value==='__custom__'?(manual?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');
   });
 }
+
+/* iOS Safari: repaint the form when returning from the native print preview */
+function restoreQuoteScreen(){
+  if(document.visibilityState === 'hidden') return;
+  document.body.classList.remove('quote-print-return');
+  void document.body.offsetHeight;
+  requestAnimationFrame(function(){
+    document.body.classList.add('quote-print-return');
+    void document.documentElement.offsetHeight;
+    requestAnimationFrame(function(){
+      document.body.classList.remove('quote-print-return');
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+}
+window.addEventListener('afterprint', restoreQuoteScreen);
+window.addEventListener('pageshow', restoreQuoteScreen);
+window.addEventListener('focus', restoreQuoteScreen);
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible') restoreQuoteScreen();
+});
+
 $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();if(!$('payment').value.trim())updatePaymentPlan(true);syncAll();
 </script><script src="../js/pwa-pdf-fallback.js"></script>
 <script src="../js/online-signatures.js?v=1"></script>
