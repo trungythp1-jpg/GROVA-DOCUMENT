@@ -793,7 +793,7 @@ function choiceValue(id){
   if(el.value==='__custom__') return ($(id+'Custom')?.value||'').trim();
   return (el.value||'').trim();
 }
-const galleryBase=window.location.origin+'/GROVA-DOCUMENT/assets/elevator/';
+const galleryBase='../assets/elevator/';
 const galleryFiles={
  motor:{faxi:'may-keo/faxi.jpg',torin:'may-keo/torin.jpg',montanari:'may-keo/montanari-mgv25s.jpg','ziehl-abegg':'may-keo/ziehl-abegg.jpg'},
  controller:{'nice-3000':'tu-dien/nice-3000.jpg',step:'tu-dien/step.jpg'},
@@ -807,7 +807,7 @@ const galleryMeta={motor:['imgMotor','capMotor'],controller:['imgController','ca
 function updateGallery(){
  const names={motor:choiceValue('motor'),controller:choiceValue('controller'),doorType:choiceValue('doorType'),ceiling:choiceValue('ceiling'),floorFinish:choiceValue('floorFinish'),handrail:choiceValue('handrail'),buttonModel:val('buttonModel')};
  const labels={motor:$('motor').options[$('motor').selectedIndex]?.text||'',controller:$('controller').options[$('controller').selectedIndex]?.text||'',doorType:$('doorType').options[$('doorType').selectedIndex]?.text||'',ceiling:$('ceiling').options[$('ceiling').selectedIndex]?.text||'',floorFinish:$('floorFinish').options[$('floorFinish').selectedIndex]?.text||'',handrail:$('handrail').options[$('handrail').selectedIndex]?.text||'',buttonModel:$('buttonModel').options[$('buttonModel').selectedIndex]?.text||''};
- Object.keys(galleryMeta).forEach(key=>{const [imgId,capId]=galleryMeta[key],img=$(imgId),card=img.closest('.gallery-card'),file=galleryFiles[key]?.[names[key]];$(capId).textContent=labels[key]||'';card.classList.remove('empty');img.onerror=()=>{card.classList.add('empty');img.removeAttribute('src');};if(file){card.style.display='';img.src=galleryBase+file;}else{card.classList.add('empty');img.removeAttribute('src');}});
+ Object.keys(galleryMeta).forEach(key=>{const [imgId,capId]=galleryMeta[key],img=$(imgId),card=img.closest('.gallery-card'),file=galleryFiles[key]?.[names[key]];$(capId).textContent=labels[key]||'';card.classList.remove('empty');img.onerror=()=>card.classList.add('empty');if(file){img.src=galleryBase+file;card.style.display='';}else{card.classList.add('empty');img.removeAttribute('src');}});
  $('galleryCustomer').textContent=val('customer')||'Khách hàng';
 }
 function spellNumber(n){n=Math.round(Number(n)||0);if(n===0)return'Không đồng.';const d=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];function block(x){let s='';let h=Math.floor(x/100),t=Math.floor(x%100/10),u=x%10;if(h)s+=d[h]+' trăm';else if(t||u)s+='không trăm';if(t>1)s+=' '+d[t]+' mươi'+(u===1?' mốt':u===5?' lăm':u?' '+d[u]:'');else if(t===1)s+=' mười'+(u===5?' lăm':u?' '+d[u]:'');else if(u)s+=' '+(h||t?(u===5?'lăm':d[u]):d[u]);return s.trim()}let units=['',' nghìn',' triệu',' tỷ',' nghìn tỷ'];let parts=[],i=0;while(n>0&&i<units.length){let b=n%1000;if(b)parts.unshift(block(b)+units[i]);n=Math.floor(n/1000);i++}return parts.join(' ').replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase())+' đồng.'}
