@@ -227,6 +227,18 @@ window.GROVA_DATA = {
     },
 
     {
+      id: "18",
+      code: "HDKT-GROVA",
+      name: "Hợp đồng kinh tế thang máy GROVA",
+      title: "HỢP ĐỒNG KINH TẾ THANG MÁY GROVA",
+      description: "Hợp đồng kinh tế thang máy GROVA HOLDINGS; thông tin công trình, điều khoản, giá trị, thanh toán và phụ lục đặc tính kỹ thuật; lưu nháp và xuất PDF.",
+      category: "Hợp đồng",
+      icon: "📄",
+      file: "./templates/16-hop-dong-kinh-te-thang-may-grova.html",
+      enabled: true
+    },
+
+    {
       id: "16",
       code: "BBHTP",
       name: "Biên bản làm việc tại hiện trường với thầu phụ",
