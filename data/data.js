@@ -262,6 +262,18 @@ window.GROVA_DATA = {
       enabled: true
     },
 
+    {
+      id: "19",
+      code: "PT-GROVA",
+      name: "Phiếu thu GROVA",
+      title: "PHIẾU THU",
+      description: "Phiếu thu tiền mặt hoặc chuyển khoản; tự đọc số tiền bằng chữ và in/xuất PDF A4.",
+      category: "Kế toán",
+      icon: "🧾",
+      file: "./templates/19-phieu-thu-grova.html",
+      enabled: true
+    },
+
   ],
 
   /* =======================================================
