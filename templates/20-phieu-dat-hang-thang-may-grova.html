@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phiếu đặt hàng thang máy - GROVA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9ecea;color:#17251f;font-family:Arial,sans-serif}.toolbar{position:sticky;top:0;z-index:5;background:#183d31;color:white;padding:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.toolbar button{border:0;border-radius:6px;padding:10px 14px;font-weight:700;cursor:pointer}.primary{background:#fff;color:#183d31}.secondary{background:#dce7e1;color:#183d31}.sheet{width:297mm;min-height:210mm;margin:16px auto;background:white;padding:9mm 10mm;box-shadow:0 3px 18px #0002;font-size:10pt}.brand-logo{display:block;height:17mm;max-width:55mm;object-fit:contain;margin:0 auto 2mm}.company{text-align:center;font-size:12pt;font-weight:800;text-transform:uppercase}.contacts{text-align:center;font-size:8.5pt;margin:3px 0 8px}.title{text-align:center;font-size:16pt;font-weight:800;margin:7px 0 10px;text-transform:uppercase}.meta{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 16px;margin-bottom:8px}.field{display:flex;align-items:baseline;gap:5px;min-width:0}.field label{font-weight:700;white-space:nowrap}.field input,.field select,.field textarea{font:inherit;color:inherit;border:0;border-bottom:1px solid #68756e;background:transparent;padding:3px 4px;min-width:0;width:100%;border-radius:0}.field input:focus,.field textarea:focus,td input:focus{outline:1px solid #8ca99a;background:#f7fbf8}.wide{grid-column:span 3}.section-title{font-weight:800;background:#eaf1ed;padding:5px 7px;margin:7px 0 5px;border-left:3px solid #28634e;text-transform:uppercase}table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt}th,td{border:1px solid #3f4a44;padding:4px 5px;vertical-align:middle}th{background:#eef2ef;text-align:center;font-weight:800}td:first-child{text-align:center}td input,td select{width:100%;min-width:0;border:0;background:transparent;font:inherit;text-align:center;padding:3px;color:inherit}td input{text-align:center}.dimensions th:nth-child(1){width:7%}.dimensions th:nth-child(2){width:34%}.dimensions th:nth-child(3){width:39%}.dimensions th:nth-child(4){width:20%}.lower{display:grid;grid-template-columns:1fr 1fr;gap:8px}.notes{width:100%;min-height:45px;border:1px solid #58645d;padding:6px;font:inherit;resize:vertical}.signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px;text-align:center}.signatures strong{display:block}.signatures small{display:block;margin-top:3px}.small{font-size:8pt;color:#4d5c53}.auto{background:#f1f4f2!important;font-weight:700}.footer{text-align:center;font-size:8pt;margin-top:8px;color:#4d5c53}
+@media(max-width:900px){.sheet{width:100%;margin:0;padding:12px;min-height:0;overflow:auto}.meta{grid-template-columns:1fr 1fr}.wide{grid-column:span 2}.title{font-size:14pt}.lower{grid-template-columns:1fr}}
+@page{margin:5mm}@media print{html,body{background:#fff;margin:0;padding:0}.toolbar{display:none}.sheet{width:auto;height:auto;min-height:0;margin:0;padding:0;box-shadow:none;font-size:7.5pt}.company{font-size:10pt}.title{font-size:12pt;margin:2px 0 4px}.contacts{font-size:7pt;margin:1px 0 3px}.meta{gap:3px 10px;margin-bottom:4px}.field{gap:3px}.field input,.field select,.field textarea{padding:1px 2px}.section-title{margin:3px 0;padding:2px 4px;font-size:8pt}table{font-size:7.5pt}th,td{padding:1px 3px}.notes{min-height:20px;height:24px}.lower{gap:5px}.signatures{margin-top:4px}.signatures small{margin-top:1px}.footer{font-size:6.5pt;margin-top:3px}.no-break{break-inside:avoid;page-break-inside:avoid}input,select,textarea{print-color-adjust:exact;-webkit-print-color-adjust:exact}.sheet{break-inside:auto!important;page-break-inside:auto!important}.image-appendix{break-before:page!important;page-break-before:always!important;break-after:auto!important;page-break-after:auto!important;min-height:0!important}.finish-gallery-card img{height:31mm!important}.finish-gallery-grid{gap:5px!important;margin-top:4px!important}.finish-gallery-card{padding:4px!important}.finish-gallery-card figcaption{gap:2px!important;padding-top:3px!important}.gallery-footer{margin-top:4px!important}}
+
+.material-choice{display:flex;align-items:center;gap:5px;min-width:0}
+.material-choice select{flex:1;min-width:0;width:100%}
+.material-preview{display:none;width:58px;height:44px;object-fit:contain;border:1px solid #c7cec9;border-radius:3px;background:#fff;flex:0 0 58px}
+@media print{.material-preview{display:none!important}}
+.material-choice a{display:inline-block;white-space:nowrap;color:#175c46;font-size:8pt;font-weight:700;text-decoration:underline}
+.material-choice a[aria-disabled="true"]{color:#89928d;text-decoration:none;pointer-events:none}
+@media print{.material-choice{gap:3px}.material-choice a{font-size:6.5pt;color:#174f3e}.dimensions td{overflow-wrap:anywhere}}
+
+
+.image-appendix{break-before:page;page-break-before:always}
+.finish-gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start;margin-top:10px}
+.finish-gallery-card{border:1px solid #c7cec9;border-radius:6px;padding:7px;margin:0;min-width:0;break-inside:avoid;page-break-inside:avoid}
+.finish-gallery-card img{display:block;width:100%;height:43mm;object-fit:contain;background:#fff}
+.finish-gallery-card figcaption{display:flex;flex-direction:column;gap:4px;padding-top:5px;font-size:9pt;text-align:center}
+.finish-gallery-card figcaption strong{font-size:9pt}
+.gallery-footer{text-align:center;font-size:8pt;color:#4d5c53;margin-top:10px}
+@media(max-width:900px){.finish-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.image-appendix{width:auto;min-height:0;height:auto;margin:0;padding:0;box-shadow:none;break-before:page;page-break-before:always;break-after:page;page-break-after:always}.finish-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:6px}.finish-gallery-card{padding:5px}.finish-gallery-card img{height:42mm}.finish-gallery-card figcaption{font-size:8pt;padding-top:3px}.finish-gallery-card figcaption strong{font-size:8pt}.gallery-footer{font-size:7pt;margin-top:7px}}
+
+
+/* PRINT FIX: keep the complete order form on one A4 landscape page */
+@media print {
+  @page { margin: 4mm; }
+  html, body { width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; }
+  .sheet {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    font-size: 7pt !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  .company { font-size: 9pt !important; line-height: 1.1 !important; }
+  .contacts { font-size: 6.5pt !important; margin: 1px 0 2px !important; line-height: 1.1 !important; }
+  .title { font-size: 11pt !important; margin: 2px 0 4px !important; line-height: 1.1 !important; }
+  .meta { gap: 2px 8px !important; margin-bottom: 3px !important; }
+  .field { gap: 2px !important; line-height: 1.1 !important; }
+  .field label { font-size: 6.7pt !important; }
+  .field input, .field select, .field textarea { padding: 0 2px !important; line-height: 1.05 !important; height: auto !important; min-height: 0 !important; }
+  .section-title { margin: 3px 0 2px !important; padding: 2px 4px !important; font-size: 7.2pt !important; line-height: 1.05 !important; }
+  table { font-size: 6.8pt !important; line-height: 1.05 !important; }
+  th, td { padding: 1px 3px !important; line-height: 1.05 !important; height: auto !important; }
+  td input, td select { padding: 0 !important; line-height: 1.05 !important; height: 12px !important; }
+  .lower { gap: 5px !important; margin-top: 2px !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+  .notes { min-height: 18mm !important; padding: 2px 4px !important; resize: none !important; overflow: visible !important; white-space: pre-wrap !important; overflow-wrap: anywhere !important; }
+  .signatures { margin-top: 3px !important; gap: 8px !important; line-height: 1.05 !important; break-inside: avoid !important; page-break-inside: avoid !important; }
+  .signatures small { margin-top: 1px !important; }
+  .small, .footer { font-size: 6pt !important; line-height: 1.05 !important; }
+  .footer { margin-top: 3px !important; }
+  .image-appendix {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    break-before: page !important;
+    page-break-before: always !important;
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+  .finish-gallery-card img { height: 38mm !important; }
+}
+
+
+/* PRINT NOTES FIX: allow the notes textarea to expand to its full content */
+@media print {
+  .lower section:first-child { min-width: 0 !important; }
+  .notes {
+    display: block !important;
+    min-height: 18mm !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    box-sizing: border-box !important;
+  }
+}
+
+
+/* PRINT ORIENTATION FIX: let desktop print dialog choose A4 portrait or landscape */
+@media print {
+  .sheet, .image-appendix {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  .image-appendix {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+}
+
+
+/* PRINT FONT +1PT: improve readability while retaining A4 layout */
+@media print {
+  .sheet { font-size: 9pt !important; }
+  .company { font-size: 11pt !important; }
+  .contacts { font-size: 8.5pt !important; }
+  .title { font-size: 13pt !important; }
+  .field label { font-size: 8.7pt !important; }
+  .section-title { font-size: 9.2pt !important; }
+  table { font-size: 8.8pt !important; }
+  th, td { line-height: 1.15 !important; }
+  .small, .footer { font-size: 8pt !important; }
+  .material-choice a { font-size: 8.5pt !important; }
+  .finish-gallery-card figcaption,
+  .finish-gallery-card figcaption strong { font-size: 10pt !important; }
+  .gallery-footer { font-size: 9pt !important; }
+}
+
+
+/* COUNTERWEIGHT POSITION + PRINT FONT +1PT */
+@media print {
+  #counterweightPosition { font: inherit !important; }
+  #counterweightPositionRow td { padding-top: 2px !important; padding-bottom: 2px !important; }
+}
+
+</style></head><body>
+<div class="toolbar"><button class="primary" onclick="if(validateOrder()){preparePrint();window.print()}">Xuất PDF / In A4 ngang</button><button class="secondary" onclick="resetForm()">Xóa nội dung nhập</button></div>
+<main class="sheet">
+<header><img class="brand-logo" src="../data/grova_logo.png" alt="GROVA"><div class="company">CÔNG TY CỔ PHẦN GROVA HOLDINGS</div><div class="contacts">MST: 0202328361 · 49A/348 Trần Nguyên Hãn, Phường An Biên, Thành phố Hải Phòng</div><div class="title">Phiếu đặt hàng thang máy</div></header>
+<section class="meta">
+<div class="field"><label>Ngày lập:</label><input id="date" class="auto" readonly></div><div class="field"><label>Số hợp đồng:</label><input id="contractNo"></div>
+<div class="field"><label>Tên công trình:</label><input id="project" class="wide-input"></div><div class="field"><label>Địa điểm lắp đặt:</label><input id="site"></div><div class="field"><label>Người phụ trách:</label><input id="contact"></div>
+<div class="field"><label>Số điện thoại:</label><input id="phone"></div><div class="field"><label>Số lượng thang:</label><input id="quantity" type="number" min="1" value="1"></div>
+</section>
+<div class="section-title">I. Thông số thang máy</div>
+<table class="dimensions"><thead><tr><th>STT</th><th>Thông số</th><th>Giá trị / cấu hình</th><th>Đơn vị</th></tr></thead><tbody>
+<tr><td>1</td><td>Tải trọng</td><td><input aria-label="Tải trọng"></td><td>kg</td></tr><tr><td>2</td><td>Tốc độ</td><td><input aria-label="Tốc độ"></td><td>m/phút</td></tr><tr><td>3</td><td>Số điểm dừng / số cửa</td><td><input aria-label="Số điểm dừng và số cửa"></td><td>điểm / cửa</td></tr><tr><td>4</td><td>Loại thang</td><td><select aria-label="Loại thang"><option value="">-- Chọn loại --</option><option>Thang khách</option><option>Thang tải hàng</option><option>Thang gia đình</option><option>Thang bệnh viện</option><option>Khác</option></select></td><td>—</td></tr><tr><td>6</td><td>Kích thước giếng thang (R × S)</td><td><input aria-label="Kích thước giếng thang"></td><td>mm</td></tr><tr><td>7</td><td>Kích thước cabin (R × S)</td><td><input aria-label="Kích thước cabin"></td><td>mm</td></tr><tr><td>8</td><td>Kích thước cửa tầng (R × C)</td><td><input aria-label="Kích thước cửa tầng"></td><td>mm</td></tr><tr><td>9</td><td>Chiều sâu Pit</td><td><input aria-label="Chiều sâu Pit"></td><td>mm</td></tr><tr><td>10</td><td>Chiều cao OH</td><td><input aria-label="Chiều cao OH"></td><td>mm</td></tr><tr><td>11</td><td>Phòng máy</td><td><select id="machineRoom" aria-label="Phòng máy" required><option value="">-- Bắt buộc chọn --</option><option value="Có">Có</option><option value="Không">Không</option></select></td><td>—</td></tr>
+<tr id="machineRoomHeightRow"><td>12</td><td>Chiều cao phòng máy</td><td><input id="machineRoomHeight" aria-label="Chiều cao phòng máy" type="number" min="1" step="any" disabled></td><td>mm</td></tr>
+<tr id="counterweightPositionRow"><td>13</td><td>Vị trí đối trọng</td><td><select id="counterweightPosition" aria-label="Vị trí đối trọng"><option value="">-- Chọn vị trí --</option><option value="Đằng sau">Đằng sau</option><option value="Bên hông trái">Bên hông trái</option><option value="Bên hông phải">Bên hông phải</option></select></td><td>—</td></tr>
+</tbody></table>
+<div class="section-title">II. Đặc tính hoàn thiện (bắt buộc chọn/nhập)</div>
+<table class="dimensions"><thead><tr><th style="width:7%">STT</th><th style="width:34%">Đặc tính</th><th>Yêu cầu / mẫu lựa chọn</th><th style="width:20%">Trạng thái</th></tr></thead><tbody>
+<tr><td>1</td><td>Trần giả / chiếu sáng</td><td><div class="material-choice"><select id="falseCeiling" aria-label="Mẫu trần giả" required><option value="">-- Chọn mẫu trần --</option><option value="tran-gia-001">Mẫu 001</option><option value="tran-gia-002">Mẫu 002</option><option value="tran-gia-003">Mẫu 003</option><option value="tran-gia-004">Mẫu 004</option><option value="tran-gia-005">Mẫu 005</option><option value="tran-gia-006">Mẫu 006</option><option value="tran-gia-007">Mẫu 007</option><option value="tran-gia-008">Mẫu 008</option></select><img id="previewCeiling" class="material-preview" alt="Ảnh mẫu trần"><a id="ceilingImageLink" href="#" target="_blank" rel="noopener" aria-disabled="true">Xem ảnh</a></div></td><td><select id="falseCeilingStatus" aria-label="Trạng thái mã trần giả" required><option value="">-- Chọn --</option><option>Đã chọn</option><option>Chưa áp dụng</option></select></td></tr>
+<tr><td>2</td><td>Sàn cabin / sàn đá</td><td><div class="material-choice"><select id="stoneFloor" aria-label="Mẫu sàn cabin" required><option value="">-- Chọn mẫu sàn --</option><option value="san-cabin-001">Mẫu 001</option><option value="san-cabin-002">Mẫu 002</option><option value="san-cabin-003">Mẫu 003</option><option value="san-cabin-004">Mẫu 004</option><option value="san-cabin-005">Mẫu 005</option><option value="san-cabin-006">Mẫu 006</option><option value="san-cabin-007">Mẫu 007</option><option value="san-cabin-008">Mẫu 008</option></select><img id="previewFloor" class="material-preview" alt="Ảnh mẫu sàn"><a id="floorImageLink" href="#" target="_blank" rel="noopener" aria-disabled="true">Xem ảnh</a></div></td><td><select id="stoneFloorStatus" aria-label="Trạng thái sàn đá" required><option value="">-- Chọn --</option><option>Đã chọn</option><option>Không sử dụng</option></select></td></tr>
+<tr><td>3</td><td>Tay vịn</td><td><div class="material-choice"><select id="handrail" aria-label="Mẫu tay vịn" required><option value="">-- Chọn tay vịn --</option><option value="tay-vin-tron-001">Tay vịn tròn</option><option value="tay-vin-det-002">Tay vịn dẹt</option></select><img id="previewHandrail" class="material-preview" alt="Ảnh mẫu tay vịn"><a id="handrailImageLink" href="#" target="_blank" rel="noopener" aria-disabled="true">Xem ảnh</a></div></td><td><select id="handrailStatus" aria-label="Trạng thái tay vịn" required><option value="">-- Chọn --</option><option>Đã chọn</option><option>Không sử dụng</option></select></td></tr>
+<tr><td>4</td><td>Mặt gọi / nút bấm</td><td><div class="material-choice"><select id="buttonModel" aria-label="Mẫu mặt gọi / nút bấm" required><option value="">-- Chọn mẫu mặt gọi --</option><option value="nut-bam-da-001">Mẫu 001</option><option value="nut-bam-da-002">Mẫu 002</option><option value="nut-bam-da-003">Mẫu 003</option><option value="nut-bam-da-004">Mẫu 004</option></select><img id="previewButton" class="material-preview" alt="Ảnh mẫu mặt gọi"></div></td><td><select id="buttonStatus" aria-label="Trạng thái mặt gọi / nút bấm" required><option value="Đã chọn" selected>Đã chọn</option><option>Chưa áp dụng</option></select></td></tr>
+<tr><td>5</td><td>Mẫu cửa tầng</td><td><div class="material-choice"><select id="doorModel" aria-label="Mẫu cửa tầng" required><option value="">-- Chọn mẫu cửa --</option><option value="cua-tang-inox-guong-trang">Mẫu 001 · Inox gương trắng</option><option value="cua-tang-inox-guong-vang">Mẫu 002 · Inox gương vàng</option><option value="cua-tang-kinh-nep-inox-guong-trang">Mẫu 003 · Cửa kính nẹp inox gương trắng</option><option value="cua-tang-inox-matte">Inox mờ</option><option value="cua-tang-inox-xuoc-vang">Inox xước vàng</option><option value="cua-tang-kinh-khung-vang">Cửa kính khung vàng</option></select><img id="previewDoor" class="material-preview" alt="Ảnh mẫu cửa tầng"><a id="doorImageLink" href="#" target="_blank" rel="noopener" aria-disabled="true">Xem ảnh</a></div></td><td><select id="doorModelStatus" aria-label="Trạng thái mẫu cửa" required><option value="">-- Chọn --</option><option>Đã chọn</option><option>Chưa áp dụng</option></select></td></tr>
+
+</tbody></table>
+<div class="section-title">III. Chiều cao tầng (mm)</div>
+<div class="field" style="max-width:270px;margin:5px 0 6px"><label for="floorCount">Số tầng nổi:</label><input id="floorCount" type="number" min="1" max="30" value="6" style="max-width:75px;border:1px solid #aab5ae"></div>
+<table><thead><tr><th style="width:8%">Tầng</th><th>1F</th><th>2F</th><th>3F</th><th>4F</th><th>5F</th><th>6F</th><th>7F</th><th>8F</th><th>9F</th><th>10F</th></tr></thead><tbody id="floorRows"><tr><td>Chiều cao</td></tr></tbody></table>
+<div class="lower no-break"><section><div class="section-title">IV. Ghi chú / yêu cầu đặc biệt</div><textarea id="notes" class="notes" placeholder="Nhập yêu cầu về cấu hình, màu sắc, cửa tầng, giao hàng hoặc các lưu ý khác..." oninput="autoGrow(this)"></textarea></section><section><div class="section-title">Tiến độ giao hàng</div>
+<div class="field" style="margin-bottom:6px"><label for="leadDays">Tiến độ (số ngày):</label><input id="leadDays" type="number" min="0" step="1" value="0" aria-label="Số ngày từ ngày lập phiếu đến ngày yêu cầu có hàng"></div>
+<div class="field"><label for="deliveryDate">Ngày yêu cầu giao:</label><input id="deliveryDate" class="auto" readonly aria-label="Ngày yêu cầu giao tự động"></div>
+<div class="small">Ngày giao tự tính từ ngày lập phiếu + số ngày tiến độ.</div></section></div>
+<div class="signatures no-break"><div><strong>NGƯỜI ĐẶT HÀNG</strong><small>(Ký, ghi rõ họ tên)</small></div><div><strong>PHÒNG KỸ THUẬT KIỂM TRA</strong><small>(Ký, ghi rõ họ tên)</small></div><div><strong>PHÊ DUYỆT</strong><small>(Ký, ghi rõ họ tên)</small></div></div>
+<div class="footer">Thông số đặt hàng cần được đối chiếu với bản vẽ kỹ thuật đã được phê duyệt trước khi sản xuất.</div>
+</main>
+<section class="sheet image-appendix" id="finishGallerySheet">
+<header><img class="brand-logo" src="../data/grova_logo.png" alt="GROVA"><div class="company">CÔNG TY CỔ PHẦN GROVA HOLDINGS</div><div class="contacts">THƯ VIỆN HÌNH ẢNH LỰA CHỌN HOÀN THIỆN THANG MÁY</div><div class="title">PHỤ LỤC HÌNH ẢNH MẪU</div></header>
+<div class="finish-gallery-grid">
+<figure class="finish-gallery-card"><img id="appendixCeiling" alt="Mẫu trần giả"><figcaption><strong>Trần giả / chiếu sáng</strong><span id="appendixCeilingLabel">Chưa chọn mẫu</span></figcaption></figure>
+<figure class="finish-gallery-card"><img id="appendixFloor" alt="Mẫu sàn cabin"><figcaption><strong>Sàn cabin / sàn đá</strong><span id="appendixFloorLabel">Chưa chọn mẫu</span></figcaption></figure>
+<figure class="finish-gallery-card"><img id="appendixHandrail" alt="Mẫu tay vịn"><figcaption><strong>Tay vịn</strong><span id="appendixHandrailLabel">Chưa chọn mẫu</span></figcaption></figure>
+<figure class="finish-gallery-card"><img id="appendixButton" alt="Mẫu mặt gọi / nút bấm"><figcaption><strong>Mặt gọi / nút bấm</strong><span id="appendixButtonLabel">Chưa chọn mẫu</span></figcaption></figure>
+<figure class="finish-gallery-card"><img id="appendixDoor" alt="Mẫu cửa tầng"><figcaption><strong>Mẫu cửa tầng</strong><span id="appendixDoorLabel">Chưa chọn mẫu</span></figcaption></figure>
+</div>
+<div class="gallery-footer">Hình ảnh minh họa theo mẫu đã chọn trên phiếu đặt hàng. Vui lòng đối chiếu mã mẫu trước khi sản xuất.</div>
+</section>
+<script>
+const dateInput=document.getElementById('date');
+function localDate(){const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())}
+function formatDate(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
+function setToday(){dateInput.value=formatDate(localDate());updateDeliveryDate()}
+function updateDeliveryDate(){const days=Math.max(0,parseInt(document.getElementById('leadDays').value,10)||0);const d=localDate();d.setDate(d.getDate()+days);document.getElementById('deliveryDate').value=formatDate(d)}
+document.getElementById('leadDays').addEventListener('input',updateDeliveryDate);
+const imageLibraryBase='https://trungythp1-jpg.github.io/GROVA-DOCUMENT/assets/elevator/';
+const materialImagePaths={
+ falseCeiling:value=>value?('tran-gia/'+value+'.jpg'):'',
+ stoneFloor:value=>value?('san-cabin/'+value+'.jpg'):'',
+ handrail:value=>value?('tay-vin/'+value+'.jpg'):'',
+ buttonModel:value=>value?('nut-bam/'+value+'.jpg'):'',
+ doorModel:value=>value?('cua-tang/'+value+'.jpg'):''
+};
+const materialLinkIds={falseCeiling:'',stoneFloor:'',handrail:'',buttonModel:'',doorModel:''};
+function updateMaterialImageLinks(){
+ const map=[
+  ['falseCeiling','appendixCeiling','appendixCeilingLabel','previewCeiling',v=>v?'tran-gia/'+v+'.jpg':''],
+  ['stoneFloor','appendixFloor','appendixFloorLabel','previewFloor',v=>v?'san-cabin/'+v+'.jpg':''],
+  ['handrail','appendixHandrail','appendixHandrailLabel','previewHandrail',v=>v?'tay-vin/'+v+'.jpg':''],
+  ['buttonModel','appendixButton','appendixButtonLabel','previewButton',v=>v?'nut-bam/'+v+'.jpg':''],
+  ['doorModel','appendixDoor','appendixDoorLabel','previewDoor',v=>v?'cua-tang/'+v+'.jpg':'']
+ ];
+ map.forEach(([id,imgId,labelId,previewId,pathFn])=>{
+  const select=document.getElementById(id),img=document.getElementById(imgId),label=document.getElementById(labelId),preview=document.getElementById(previewId);
+  const opt=select.options[select.selectedIndex],path=pathFn(select.value);
+  label.textContent=select.value?(opt?opt.text:''):'Chưa chọn mẫu';
+  if(path){
+   const imageUrl=imageLibraryBase+path;
+   img.src=imageUrl;img.alt=label.textContent;img.style.visibility='visible';
+   preview.src=imageUrl;preview.alt=label.textContent;preview.style.display='inline-block';
+   preview.onerror=()=>{preview.style.display='none';};
+   img.onerror=()=>{img.style.visibility='hidden';label.textContent+=' (không tải được ảnh)';};
+  }else{
+   img.removeAttribute('src');img.alt='Chưa chọn mẫu';img.style.visibility='hidden';
+   preview.removeAttribute('src');preview.alt='Chưa chọn mẫu';preview.style.display='none';
+  }
+ });
+ const statusPairs=[
+  ['falseCeiling','falseCeilingStatus'],
+  ['stoneFloor','stoneFloorStatus'],
+  ['handrail','handrailStatus'],
+  ['buttonModel','buttonStatus'],
+  ['doorModel','doorModelStatus']
+ ];
+ statusPairs.forEach(([modelId,statusId])=>{
+  const model=document.getElementById(modelId),status=document.getElementById(statusId);
+  if(model&&status&&model.value)status.value='Đã chọn';
+ });
+}
+
+const machineRoom=document.getElementById('machineRoom'), machineHeight=document.getElementById('machineRoomHeight');
+function updateMachineRoom(){const hasRoom=machineRoom.value==='Có';machineHeight.disabled=!hasRoom;machineHeight.required=hasRoom;if(!hasRoom)machineHeight.value='';}
+machineRoom.addEventListener('change',updateMachineRoom);updateMachineRoom();
+[['falseCeiling','falseCeilingStatus'],['stoneFloor','stoneFloorStatus'],['handrail','handrailStatus'],['buttonModel','buttonStatus'],['doorModel','doorModelStatus']].forEach(([modelId,statusId])=>{
+ document.getElementById(modelId).addEventListener('change',()=>{
+  const model=document.getElementById(modelId),status=document.getElementById(statusId);
+  if(model.value)status.value='Đã chọn';
+  updateMaterialImageLinks();
+ });
+});
+updateMaterialImageLinks();setToday();
+function makeFloorRows(){const n=Math.max(1,Math.min(30,parseInt(document.getElementById('floorCount').value,10)||1));const body=document.getElementById('floorRows');body.innerHTML='';for(let start=1;start<=n;start+=10){const tr=document.createElement('tr');const label=document.createElement('td');label.textContent='Chiều cao '+(start===1?'(mm)':'');tr.appendChild(label);for(let i=start;i<start+10;i++){const td=document.createElement('td');if(i<=n){const input=document.createElement('input');input.type='number';input.min='0';input.step='any';input.setAttribute('aria-label','Chiều cao tầng '+i);input.placeholder=i+'F';td.appendChild(input)}else td.textContent='—';tr.appendChild(td)}body.appendChild(tr)}}document.getElementById('floorCount').addEventListener('input',makeFloorRows);makeFloorRows();
+function autoGrow(el){el.style.height='auto';el.style.height=el.scrollHeight+'px'}function preparePrint(){setToday();updateMaterialImageLinks();document.querySelectorAll('textarea').forEach(autoGrow)}
+function validateOrder(){updateMachineRoom();const formFields=[...document.querySelectorAll('input[required],select[required]')].filter(el=>!el.disabled);for(const el of formFields){if(!el.value.trim()){el.reportValidity?.();el.focus();return false}}return true}function resetForm(){if(!confirm('Xóa toàn bộ nội dung đã nhập?'))return;document.querySelectorAll('input:not([readonly]),textarea').forEach(el=>{if(el.type==='number'&&el.id==='quantity')el.value='1';else if(el.id==='floorCount')el.value='6';else if(el.id==='leadDays')el.value='0';else el.value=''});document.querySelectorAll('select').forEach(el=>el.selectedIndex=0);updateMachineRoom();setToday();updateDeliveryDate();makeFloorRows()}
+</script><script src="../js/pwa-pdf-fallback.js"></script>
+<script src="../js/online-signatures.js?v=1"></script>
+</body></html>
