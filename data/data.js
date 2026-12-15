@@ -179,6 +179,18 @@ window.GROVA_DATA = {
     },
 
     {
+      id: "20",
+      code: "PĐHTM-GROVA",
+      name: "Phiếu đặt hàng thang máy GROVA",
+      title: "PHIẾU ĐẶT HÀNG THANG MÁY GROVA",
+      description: "Phiếu đặt hàng thang máy GROVA; nhập thông tin công trình, thông số kỹ thuật, lựa chọn vật liệu hoàn thiện, chiều cao tầng, ghi chú và tiến độ giao hàng; kèm phụ lục hình ảnh mẫu, in/xuất PDF A4 ngang.",
+      category: "Thi công",
+      icon: "🛗",
+      file: "./templates/20-phieu-dat-hang-thang-may-grova.html",
+      enabled: true
+    },
+
+    {
       id: "12",
       code: "BG-KT",
       name: "Báo giá khung thép thang máy",
