@@ -1085,9 +1085,9 @@ function setQuoteLocked(locked){
   e.disabled=quoteLocked;
  });
  const save=$('labFreezeBtn'),unlock=$('labUnlockBtn'),status=$('labFreezeStatus');
- if(save){save.disabled=quoteLocked;save.textContent=quoteLocked?'Đã chốt dữ liệu':'Chốt dữ liệu & lưu bản in';}
+ if(save){save.disabled=quoteLocked;save.textContent=quoteLocked?'✓ Đã chốt dữ liệu':'Chốt dữ liệu & lưu bản in';}
  if(unlock)unlock.style.display=quoteLocked?'inline-flex':'none';
- if(status)status.textContent=quoteLocked?'ĐÃ CHỐT: Nội dung báo giá và cấu hình đã được cố định. Xuất PDF sẽ dùng đúng bản đã lưu.':'Chưa chốt dữ liệu. Hãy kiểm tra các nhóm và bấm “Chốt dữ liệu & lưu bản in” trước khi xuất PDF.';
+ if(status)status.textContent=quoteLocked?'✓ ĐÃ CHỐT: Nội dung báo giá và cấu hình đã được cố định. Xuất PDF sẽ dùng đúng bản đã lưu.':'Chưa chốt dữ liệu. Hãy kiểm tra các nhóm và bấm “Chốt dữ liệu & lưu bản in” trước khi xuất PDF.';
 }
 function freezeQuote(){
  if(quoteLocked)return;
@@ -1295,8 +1295,24 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(
 if(saved&&Array.isArray(saved.groups)&&saved.groups.length){groups=saved.groups;active=saved.active||groups[0].id;nextId=saved.nextId||groups.length+1;restore((groups.find(g=>g.id===active)||groups[0]).data);}
 else{groups=[{id:1,name:'Cấu hình thang 1',data:capture()}];active=1;nextId=2;persist();}
 render();
-$('labFreezeBtn').addEventListener('click',freezeQuote);
-$('labUnlockBtn').addEventListener('click',unlockQuote);
+// Bind directly to the button and expose a guarded entry point. This also
+// makes failures visible instead of silently leaving the quote un-frozen.
+window.freezeMultiGroupQuote=function(){
+ const status=$('labFreezeStatus');
+ try{
+  if(status)status.textContent='Đang chốt và lưu toàn bộ dữ liệu…';
+  freezeQuote();
+  if(!quoteLocked && status && !status.textContent.includes('Không thể lưu')) {
+   status.textContent='Chưa chốt được dữ liệu. Vui lòng kiểm tra thông tin và thử lại.';
+  }
+ }catch(error){
+  console.error('GROVA freeze quote failed:',error);
+  if(status)status.textContent='✕ Chốt dữ liệu thất bại: '+(error&&error.message?error.message:'Lỗi không xác định')+'. Chưa được phép xuất PDF.';
+  alert('CHỐT DỮ LIỆU THẤT BẠI.\\n'+(error&&error.message?error.message:'Lỗi không xác định')+'\\n\\nBản in chưa được chốt.');
+ }
+};
+$('labFreezeBtn').onclick=window.freezeMultiGroupQuote;
+$('labUnlockBtn').onclick=unlockQuote;
 try{frozenSnapshot=JSON.parse(localStorage.getItem(FREEZE_STORE)||'null');}catch(e){frozenSnapshot=null;}
 if(frozenSnapshot&&frozenSnapshot.version===1){quoteLocked=true;loadFrozenQuote();render();setQuoteLocked(true);}
 document.querySelectorAll('input,select,textarea').forEach(e=>{if(!e.closest('#multiGroupLab')){const update=()=>{snapshot();refreshSummary();};e.addEventListener('input',update);e.addEventListener('change',update);}});
