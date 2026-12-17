@@ -1048,6 +1048,7 @@ const STORE='ducAnhElevatorMultiGroupTestV2';
 const labIds=['liftType','quantity','capacity','stops','speed','doors','shaftW','shaftD','pit','oh','machineRoom','motor','motorOrigin','controller','doorOpening','doorType','doorSize','cabinSize','leftWall','rightWall','rearWall','ceiling','floorFinish','handrail','buttonModel','power','counterweight','counterweightPosition','cableType','cableOrigin','cabinRail','cabinRailOrigin','counterweightRail','counterweightRailOrigin','safety','technicalNotes','includeFrame','costLift','costFrame','costExtra','extraLabel','margin','overrideLift','overrideFrame','overrideExtra'];
 const $=id=>document.getElementById(id),parseMoney=v=>Number(String(v??'').replace(/[^0-9-]/g,''))||0,money=n=>Math.round(n||0).toLocaleString('vi-VN')+' đ';
 let groups=[],active=1,nextId=1;
+let originalAppendixSheet=null, pristineAppendixTemplate=null;
 const initialDefaults=capture();
 function capture(){const d={};labIds.forEach(id=>{const e=$(id);if(e)d[id]=e.type==='checkbox'?e.checked:e.value;const custom=$(id+'Custom');if(custom)d[id+'Custom']=custom.value;if(id==='doorSize'||id==='cabinSize')d[id+'__manual']=e?.dataset.manual==='1'?'1':'0';});return d;}
 function restoreRaw(d){labIds.forEach(id=>{const e=$(id);if(e&&Object.prototype.hasOwnProperty.call(d||{},id)){if(e.type==='checkbox')e.checked=!!d[id];else e.value=d[id];}const custom=$(id+'Custom');if(custom&&Object.prototype.hasOwnProperty.call(d||{},id+'Custom'))custom.value=d[id+'Custom'];if((id==='doorSize'||id==='cabinSize')&&e)e.dataset.manual=d?.[id+'__manual']||'0';});}
@@ -1099,28 +1100,31 @@ function syncGroupForPrint(g){
 }
 function buildAppendices(){
  const wrap=document.querySelector('.wrap');
- const original=wrap&&[...wrap.querySelectorAll('.sheet')].find(el=>el.querySelector('#specQty'));
+ if(!wrap)return;
+ // Giữ một bản mẫu nguyên thủy trong bộ nhớ. Không lấy phụ lục đã được render
+ // ở lần in trước làm mẫu cho lần in sau.
+ if(!originalAppendixSheet){
+  originalAppendixSheet=[...wrap.querySelectorAll('.sheet')].find(el=>el.querySelector('#specQty'));
+  if(!originalAppendixSheet)return;
+  pristineAppendixTemplate=originalAppendixSheet.cloneNode(true);
+ }
  const gallery=$('imageGallerySheet');
- if(!wrap||!original||!gallery)return;
+ if(!gallery)return;
  wrap.querySelectorAll('.multi-generated-appendix,.multi-generated-gallery').forEach(e=>e.remove());
  const current=capture(), appendixSnapshots=[], gallerySnapshots=[];
  const text=(root,id,value)=>{const el=root.querySelector('#'+id);if(el)el.textContent=value;};
- const optionText=(id,value)=>{
-  const el=$(id);if(!el)return value||'Chưa nhập';
+ const optionText=(id,value,d)=>{
+  const el=$(id);
+  if(!el)return value||'Chưa nhập';
   const opt=[...el.options].find(o=>o.value===String(value));
   if(opt)return opt.textContent;
-  if(value==='__custom__'){const custom=$(id+'Custom');return custom?.value?.trim()||'Chưa nhập';}
+  if(value==='__custom__')return String(d[id+'Custom']||'').trim()||'Chưa nhập';
   return value||'Chưa nhập';
  };
  groups.forEach(g=>{
   const d=g.data||{};
-  // Restore one group's values into the canonical form, then force the normal
-  // calculation/print synchronization before taking its independent snapshot.
-  restoreRaw(d);
-  if(typeof window.syncAll==='function')window.syncAll();
-  else if(typeof calculate==='function')calculate();
-  if(typeof window.printPrepare==='function')window.printPrepare();
-  const appendix=original.cloneNode(true);
+  // Luôn dựng từ dữ liệu của đúng nhóm, không phụ thuộc nhóm đang mở.
+  const appendix=pristineAppendixTemplate.cloneNode(true);
   text(appendix,'specType',d.liftType||'Chưa nhập');
   text(appendix,'specCode','ĐỨC ANH · '+(d.capacity||'Chưa nhập')+' kg · '+(d.stops||'Chưa nhập')+' stop');
   text(appendix,'specQty',calc(g).q+' thang');
@@ -1128,41 +1132,57 @@ function buildAppendices(){
   text(appendix,'specSpeed',(d.speed||'Chưa nhập')+' m/phút');
   text(appendix,'specStops',(d.stops||'Chưa nhập')+' stop');
   text(appendix,'specDoors',(d.doors||'Chưa nhập')+' cửa');
-  text(appendix,'specDoorOpening',optionText('doorOpening',d.doorOpening));
-  text(appendix,'specRoom',optionText('machineRoom',d.machineRoom));
+  text(appendix,'specDoorOpening',optionText('doorOpening',d.doorOpening,d));
+  text(appendix,'specRoom',optionText('machineRoom',d.machineRoom,d));
   text(appendix,'specShaft',d.shaftW&&d.shaftD?d.shaftW+' × '+d.shaftD+' mm':'Chưa nhập');
   text(appendix,'specPitOh','PIT '+(d.pit||'chưa nhập')+' mm / OH '+(d.oh||'chưa nhập')+' mm');
-  // The appendix contains controls for finish/equipment fields. Refresh their
-  // printable mirrors from this group's stored values rather than the active tab.
-  ['power','motorOrigin','doorSize','cabinSize','leftWall','rightWall','rearWall','technicalNotes'].forEach(id=>{
-   const input=appendix.querySelector('#'+id);
-   if(input){
+  // Đồng bộ tất cả trường thiết bị/hoàn thiện, kể cả select và textarea.
+  appendix.querySelectorAll('input[id],select[id],textarea[id]').forEach(input=>{
+   const id=input.id;
+   if(Object.prototype.hasOwnProperty.call(d,id)){
     const value=d[id]??'';
-    const mirror=appendix.querySelector('#'+id+'FieldPrint');
-    if(mirror)mirror.textContent=String(value).trim()||input.getAttribute('placeholder')||'';
-    if(input.tagName==='INPUT'||input.tagName==='TEXTAREA')input.value=value;
+    if(input.type==='checkbox')input.checked=!!value;
+    else input.value=String(value);
+   }
+   const mirror=appendix.querySelector('#'+id+'FieldPrint');
+   if(mirror){
+    let value='';
+    if(input.tagName==='SELECT')value=optionText(id,d[id],d);
+    else value=String(d[id]??'').trim()||input.getAttribute('placeholder')||'';
+    mirror.textContent=value;
+   }
+   // Select trong bản in hiển thị nhãn đã chọn thay vì giao diện điều khiển.
+   if(input.tagName==='SELECT'){
+    const span=document.createElement('span');
+    span.className='field-print-value';
+    span.textContent=optionText(id,d[id],d);
+    input.replaceWith(span);
+   }else if(input.tagName==='INPUT'||input.tagName==='TEXTAREA'){
+    const span=appendix.querySelector('#'+id+'FieldPrint');
+    if(span)span.textContent=String(d[id]??'').trim()||input.getAttribute('placeholder')||'';
    }
   });
   const h=appendix.querySelector('.hero h1');if(h)h.textContent='PHỤ LỤC ĐẶC TÍNH KỸ THUẬT · '+g.name;
+  // Tránh ID trùng lặp làm syncAll/printPrepare ghi đè phụ lục của nhóm khác.
+  appendix.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
   appendixSnapshots.push(appendix);
   const galleryCopy=gallery.cloneNode(true);
   const gh=galleryCopy.querySelector('.hero h1');if(gh)gh.textContent='HÌNH ẢNH THIẾT BỊ & VẬT LIỆU · '+g.name;
   const gp=galleryCopy.querySelector('.hero p');if(gp)gp.textContent='Hình ảnh tham khảo theo cấu hình '+g.name;
+  galleryCopy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
   gallerySnapshots.push(galleryCopy);
  });
  if(appendixSnapshots.length){
-  original.innerHTML=appendixSnapshots[0].innerHTML;
-  appendixSnapshots.slice(1).forEach(copy=>{copy.classList.add('multi-generated-appendix');copy.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.insertBefore(copy,gallery);});
+  originalAppendixSheet.innerHTML=appendixSnapshots[0].innerHTML;
+  appendixSnapshots.slice(1).forEach(copy=>{copy.classList.add('multi-generated-appendix');wrap.insertBefore(copy,gallery);});
  }
  if(gallerySnapshots.length){
   gallery.innerHTML=gallerySnapshots[0].innerHTML;
-  gallerySnapshots.slice(1).forEach(copy=>{copy.removeAttribute('id');copy.classList.add('multi-generated-gallery');copy.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.appendChild(copy);});
+  gallerySnapshots.slice(1).forEach(copy=>{copy.removeAttribute('id');copy.classList.add('multi-generated-gallery');wrap.appendChild(copy);});
  }
+ // Khôi phục biểu mẫu nhập liệu mà không gọi syncAll sau khi phụ lục đã được chèn.
  restoreRaw(current);
- if(typeof window.syncAll==='function')window.syncAll();
- if(typeof window.printPrepare==='function')window.printPrepare();
 }
-
 function prepareOutput(){
  snapshot();
  const current=groups.find(g=>g.id===active)?.data||capture();
