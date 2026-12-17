@@ -1020,6 +1020,12 @@ $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();
 #multiGroupLab .lab-group small{color:#666}
 #multiGroupLab .lab-total{margin-top:12px;padding:10px;background:#f8f4e9;border-radius:7px;font-size:13px}
 #multiGroupLab .lab-total strong{color:#80601f}
+#multiGroupLab #labGroupTabs{display:none}
+.multi-group-meta{padding:10px 12px;margin:0 0 12px;background:#f8f4e9;border:1px solid #e6d8b5;border-radius:8px}
+.multi-group-meta h3{margin:0 0 5px;color:#80601f;font-size:13px}
+.multi-group-meta p{margin:0 0 9px;color:#66716b;font-size:12px;line-height:1.45}
+.multi-group-meta .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.multi-group-meta .grid{grid-template-columns:1fr}}
 @media print{#multiGroupLab{display:none!important}}
 </style>
 <section id="multiGroupLab" class="screen-only">
@@ -1409,7 +1415,7 @@ if(!lab||!wrap)return;
 // Keep the workflow controls at the top of the page on mobile and desktop.
 wrap.parentNode.insertBefore(lab,wrap);
 const steps=[
- {title:'Thông tin công trình',desc:'Nhập thông tin khách hàng, địa chỉ, loại thang và số lượng thang của toàn công trình.',els:()=>[wrap.querySelector('.sheet:first-child > .grid')]},
+ {title:'Thông tin công trình',desc:'Nhập thông tin chung của khách hàng và công trình. Loại thang và số lượng sẽ khai báo riêng ở bước 2.',els:()=>[wrap.querySelector('.sheet:first-child > .grid')]},
  {title:'Cấu hình kỹ thuật',desc:'Hoàn tất thông số hố thang, tải trọng, tầng, PIT/OH và kích thước cửa/cabin cho từng nhóm.',els:()=>[...wrap.querySelectorAll('.sheet:first-child > .section, .sheet:nth-child(2) > .section')].filter(e=>{const h=e.querySelector('h2');return h&&(/01\s*[·.-]/.test(h.textContent)||/05\s*[·.-]/.test(h.textContent));})},
  {title:'Thiết bị & hoàn thiện',desc:'Chọn máy kéo, tủ điều khiển, cửa tầng, vật liệu cabin và các thiết bị tương ứng.',els:()=>[...wrap.querySelectorAll('.sheet:nth-child(2) > .section, #imageGallerySheet')].filter(e=>{const h=e.querySelector('h2');return e.id==='imageGallerySheet'||(h&&/06\s*[·.-]/.test(h.textContent));})},
  {title:'Giá vốn & giá bán',desc:'Nhập giá vốn, chi phí bổ sung, biên lợi nhuận hoặc giá bán tùy chỉnh cho nhóm đang chọn.',els:()=>[document.getElementById('internalPanel')]},
@@ -1418,6 +1424,15 @@ const steps=[
 let current=0;
 const head=document.createElement('div');head.className='workflow-head';
 head.innerHTML='<div class="workflow-title">QUY TRÌNH LẬP BÁO GIÁ · 5 BƯỚC</div><span class="pill" id="workflowCounter">Bước 1 / 5</span>';
+// Chuyển loại thang và số lượng sang dữ liệu riêng của từng nhóm ở bước 2.
+const typeField=wrap.querySelector('#liftType')?.closest('.field');
+const qtyField=wrap.querySelector('#quantity')?.closest('.field');
+const techSec=[...wrap.querySelectorAll('.sheet:first-child > .section')].find(e=>(e.querySelector('h2')?.textContent||'').includes('01'));
+if(typeField&&qtyField&&techSec){
+ const groupMeta=document.createElement('div');groupMeta.className='multi-group-meta';
+ groupMeta.innerHTML='<h3>PHÂN LOẠI NHÓM THANG</h3><p>Chọn loại thang và số lượng cho cấu hình đang chọn. Mỗi loại thang khác nhau cần tạo một nhóm riêng.</p>';
+ const row=document.createElement('div');row.className='grid';row.append(typeField,qtyField);groupMeta.append(row);techSec.insertBefore(groupMeta,techSec.firstChild);
+}
 const progress=document.createElement('div');progress.className='workflow-progress';progress.id='workflowProgress';
 const caption=document.createElement('p');caption.className='workflow-caption';caption.id='workflowCaption';
 const actions=document.createElement('div');actions.className='workflow-actions';
@@ -1430,9 +1445,11 @@ steps.forEach((s,i)=>{const b=document.createElement('div');b.className='workflo
 function getEls(){return steps.map(s=>s.els().filter(Boolean));}
 function saveActive(){if(typeof window.prepareMultiGroupQuote==='function'){/* no output preparation here; group script snapshots on every field edit */}}
 function showStep(n){
- const groupActions=document.querySelector('#multiGroupLab .lab-actions');
- if(groupActions)groupActions.style.display=current===1?'flex':'none';
  current=Math.max(0,Math.min(4,n));
+ const groupActions=document.querySelector('#multiGroupLab .lab-actions');
+ const groupTabs=document.getElementById('labGroupTabs');
+ if(groupActions)groupActions.style.display=current===1?'flex':'none';
+ if(groupTabs)groupTabs.style.display=current===1?'flex':'none';
  const groups=getEls();
  const all=new Set(groups.flat());
  all.forEach(el=>el.classList.add('wizard-hidden'));
@@ -1455,6 +1472,7 @@ function showStep(n){
 }
 document.getElementById('workflowPrev').addEventListener('click',()=>showStep(current-1));
 document.getElementById('workflowNext').addEventListener('click',()=>showStep(current===4?0:current+1));
+ window.showMultiQuoteStep=showStep;
 // Re-evaluate group-specific sections after the original multi-group module has initialized.
 showStep(0);
 // Print CSS temporarily reveals every workflow section without changing the active screen step.
