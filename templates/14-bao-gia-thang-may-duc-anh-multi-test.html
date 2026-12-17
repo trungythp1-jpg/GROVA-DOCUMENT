@@ -1040,6 +1040,12 @@ $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();
     <button type="button" class="danger" id="labClearAll">Xóa toàn bộ nhóm</button>
   </div>
   <div class="lab-total" id="labAggregate">Tổng hợp nhiều nhóm sẽ hiển thị tại đây.</div>
+  <div class="lab-freeze-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+    <button type="button" id="labFreezeBtn" class="primary" style="flex:1;min-width:220px">Chốt dữ liệu &amp; lưu bản in</button>
+    <button type="button" id="labUnlockBtn" class="secondary" style="display:none">Mở khóa chỉnh sửa</button>
+    <span id="labFreezeStatus" role="status" style="width:100%;font-size:13px;color:#52645a"></span>
+  </div>
+
 </section>
 <script>
 (function(){
@@ -1049,6 +1055,62 @@ const labIds=['liftType','quantity','capacity','stops','speed','doors','shaftW',
 const $=id=>document.getElementById(id),parseMoney=v=>Number(String(v??'').replace(/[^0-9-]/g,''))||0,money=n=>Math.round(n||0).toLocaleString('vi-VN')+' đ';
 let groups=[],active=1,nextId=1;
 let originalAppendixSheet=null, pristineAppendixTemplate=null;
+const FREEZE_STORE=STORE+'_FINAL_SNAPSHOT';
+let frozenSnapshot=null,quoteLocked=false;
+function collectWholeForm(){
+ const fields={};
+ document.querySelectorAll('input[id],select[id],textarea[id]').forEach(e=>{
+  if(e.closest('#quoteAuthGate'))return;
+  fields[e.id]={value:e.type==='checkbox'?e.checked:e.value,manual:e.dataset.manual||''};
+ });
+ return fields;
+}
+function applyWholeForm(fields){
+ Object.entries(fields||{}).forEach(([id,v])=>{
+  const e=$(id);if(!e)return;
+  if(e.type==='checkbox')e.checked=!!v.value;else e.value=v.value??'';
+  if(v.manual)e.dataset.manual=v.manual;
+ });
+}
+function setQuoteLocked(locked){
+ quoteLocked=!!locked;
+ document.querySelectorAll('.wrap input,.wrap select,.wrap textarea,#multiGroupLab input,#multiGroupLab select,#multiGroupLab textarea,#multiGroupLab button').forEach(e=>{
+  if(e.id==='labFreezeBtn'||e.id==='labUnlockBtn')return;
+  e.disabled=quoteLocked;
+ });
+ const save=$('labFreezeBtn'),unlock=$('labUnlockBtn'),status=$('labFreezeStatus');
+ if(save){save.disabled=quoteLocked;save.textContent=quoteLocked?'Đã chốt dữ liệu':'Chốt dữ liệu & lưu bản in';}
+ if(unlock)unlock.style.display=quoteLocked?'inline-flex':'none';
+ if(status)status.textContent=quoteLocked?'ĐÃ CHỐT: Nội dung báo giá và cấu hình đã được cố định. Xuất PDF sẽ dùng đúng bản đã lưu.':'Chưa chốt dữ liệu. Hãy kiểm tra các nhóm và bấm “Chốt dữ liệu & lưu bản in” trước khi xuất PDF.';
+}
+function freezeQuote(){
+ if(quoteLocked)return;
+ snapshot();
+ if(typeof window.syncAll==='function')window.syncAll();
+ snapshot();
+ frozenSnapshot={version:1,createdAt:new Date().toISOString(),fields:collectWholeForm(),groups:JSON.parse(JSON.stringify(groups)),active,nextId};
+ try{localStorage.setItem(FREEZE_STORE,JSON.stringify(frozenSnapshot));}
+ catch(e){alert('Không thể lưu bản chốt trên thiết bị này. Hãy kiểm tra dung lượng trình duyệt rồi thử lại.');return;}
+ setQuoteLocked(true);
+ alert('Đã chốt và lưu toàn bộ dữ liệu. Xuất PDF sẽ dùng đúng bản đã lưu. Muốn sửa, hãy bấm “Mở khóa chỉnh sửa” rồi chốt lại.');
+}
+function unlockQuote(){
+ if(!confirm('Mở khóa để chỉnh sửa? Bản chốt hiện tại sẽ bị hủy; bạn cần chốt lại trước khi xuất PDF.'))return;
+ frozenSnapshot=null;
+ try{localStorage.removeItem(FREEZE_STORE);}catch(e){}
+ setQuoteLocked(false);
+}
+function loadFrozenQuote(){
+ if(!quoteLocked||!frozenSnapshot)return false;
+ groups=JSON.parse(JSON.stringify(frozenSnapshot.groups||[]));
+ active=frozenSnapshot.active||groups[0]?.id||1;
+ nextId=frozenSnapshot.nextId||groups.length+1;
+ applyWholeForm(frozenSnapshot.fields);
+ const g=groups.find(x=>x.id===active)||groups[0];
+ if(g)restoreRaw(g.data);
+ return true;
+}
+
 const initialDefaults=capture();
 function capture(){const d={};labIds.forEach(id=>{const e=$(id);if(e)d[id]=e.type==='checkbox'?e.checked:e.value;const custom=$(id+'Custom');if(custom)d[id+'Custom']=custom.value;if(id==='doorSize'||id==='cabinSize')d[id+'__manual']=e?.dataset.manual==='1'?'1':'0';});return d;}
 function restoreRaw(d){labIds.forEach(id=>{const e=$(id);if(e&&Object.prototype.hasOwnProperty.call(d||{},id)){if(e.type==='checkbox')e.checked=!!d[id];else e.value=d[id];}const custom=$(id+'Custom');if(custom&&Object.prototype.hasOwnProperty.call(d||{},id+'Custom'))custom.value=d[id+'Custom'];if((id==='doorSize'||id==='cabinSize')&&e)e.dataset.manual=d?.[id+'__manual']||'0';});}
@@ -1184,9 +1246,17 @@ function buildAppendices(){
  restoreRaw(current);
 }
 function prepareOutput(){
- snapshot();
+ if(!quoteLocked||!loadFrozenQuote()){
+  alert('Bạn cần bấm “Chốt dữ liệu & lưu bản in” trước khi xuất PDF.');
+  return;
+ }
  const current=groups.find(g=>g.id===active)?.data||capture();
- buildQuoteRows();buildAppendices();restoreRaw(current);const qty=groups.reduce((a,g)=>a+calc(g).q,0);if($('quantity'))$('quantity').value=qty;if(typeof window.syncAll==='function')window.syncAll();buildQuoteRows();setText('clientQty',qty);
+ if(typeof window.syncAll==='function')window.syncAll();
+ buildQuoteRows();buildAppendices();restoreRaw(current);
+ const qty=groups.reduce((a,g)=>a+calc(g).q,0);
+ if($('quantity'))$('quantity').value=qty;
+ if(typeof window.syncAll==='function')window.syncAll();
+ buildQuoteRows();setText('clientQty',qty);
  if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
 }
 $('labAddGroup').addEventListener('click',function(event){
@@ -1212,6 +1282,10 @@ let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(
 if(saved&&Array.isArray(saved.groups)&&saved.groups.length){groups=saved.groups;active=saved.active||groups[0].id;nextId=saved.nextId||groups.length+1;restore((groups.find(g=>g.id===active)||groups[0]).data);}
 else{groups=[{id:1,name:'Cấu hình thang 1',data:capture()}];active=1;nextId=2;persist();}
 render();
+$('labFreezeBtn').addEventListener('click',freezeQuote);
+$('labUnlockBtn').addEventListener('click',unlockQuote);
+try{frozenSnapshot=JSON.parse(localStorage.getItem(FREEZE_STORE)||'null');}catch(e){frozenSnapshot=null;}
+if(frozenSnapshot&&frozenSnapshot.version===1){quoteLocked=true;loadFrozenQuote();setQuoteLocked(true);}
 document.querySelectorAll('input,select,textarea').forEach(e=>{if(!e.closest('#multiGroupLab')){const update=()=>{snapshot();refreshSummary();};e.addEventListener('input',update);e.addEventListener('change',update);}});
 const vatControl=$('vatRate');if(vatControl){vatControl.addEventListener('input',refreshSummary);vatControl.addEventListener('change',refreshSummary);}
 const printButton=$('quotePrintBtn');if(printButton){printButton.addEventListener('click',prepareOutput,true);}
