@@ -997,8 +997,8 @@ const STORE='ducAnhElevatorMultiGroupTestV2';
 const labIds=['liftType','quantity','capacity','stops','speed','doors','shaftW','shaftD','pit','oh','machineRoom','motor','motorOrigin','controller','doorType','doorSize','cabinSize','leftWall','rightWall','rearWall','ceiling','floorFinish','handrail','buttonModel','power','counterweight','cableType','cableOrigin','cabinRail','cabinRailOrigin','counterweightRail','counterweightRailOrigin','safety','technicalNotes','includeFrame','costLift','costFrame','costExtra','extraLabel','margin','overrideLift','overrideFrame','overrideExtra'];
 const $=id=>document.getElementById(id),money=n=>Math.round(n||0).toLocaleString('vi-VN')+' đ';
 let groups=[],active=1,nextId=1;
-function capture(){const d={};labIds.forEach(id=>{const e=$(id);if(e)d[id]=e.type==='checkbox'?e.checked:e.value;});return d;}
-function restoreRaw(d){labIds.forEach(id=>{const e=$(id);if(e&&Object.prototype.hasOwnProperty.call(d||{},id)){if(e.type==='checkbox')e.checked=!!d[id];else e.value=d[id];}});}
+function capture(){const d={};labIds.forEach(id=>{const e=$(id);if(e)d[id]=e.type==='checkbox'?e.checked:e.value;const custom=$(id+'Custom');if(custom)d[id+'Custom']=custom.value;});return d;}
+function restoreRaw(d){labIds.forEach(id=>{const e=$(id);if(e&&Object.prototype.hasOwnProperty.call(d||{},id)){if(e.type==='checkbox')e.checked=!!d[id];else e.value=d[id];}const custom=$(id+'Custom');if(custom&&Object.prototype.hasOwnProperty.call(d||{},id+'Custom'))custom.value=d[id+'Custom'];});}
 function restore(d){restoreRaw(d);if(typeof window.syncAll==='function')window.syncAll();}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify({groups,active,nextId}));}catch(e){}}
 function snapshot(){const g=groups.find(x=>x.id===active);if(g)g.data=capture();persist();}
@@ -1034,34 +1034,34 @@ function buildQuoteRows(){
  if(typeof window.spellNumber==='function')setText('words',window.spellNumber(total));
  const totalQty=groups.reduce((a,g)=>a+calc(g).q,0);setText('clientQty',totalQty);
 }
+function syncGroupForPrint(g){
+ restoreRaw(g.data||{});
+ calculate();
+ if(typeof updateGallery==='function')updateGallery();
+ if(typeof printPrepare==='function')printPrepare();
+}
 function buildAppendices(){
  const wrap=document.querySelector('.wrap');
  const original=[...wrap.querySelectorAll('.sheet')].find(el=>el.querySelector('#specQty'));
  const gallery=$('imageGallerySheet');
  if(!wrap||!original||!gallery)return;
  wrap.querySelectorAll('.multi-generated-appendix,.multi-generated-gallery').forEach(e=>e.remove());
- const current=groups.find(g=>g.id===active)?.data||capture();
- const setHeading=(sheet,g,title)=>{const h=sheet.querySelector('.hero h1');if(h)h.textContent=title+' · '+g.name;const head=sheet.querySelector('.company');if(head)head.innerHTML='<strong>'+(val('quoteNo')||'BÁO GIÁ')+'</strong><br>'+(val('customer')||'Khách hàng')+'<br>'+g.name;};
+ const current=capture();
  groups.forEach((g,index)=>{
-   restoreRaw(g.data);
-   if(typeof window.syncAll==='function')window.syncAll();
-   printPrepare();
+   syncGroupForPrint(g);
    const appendix=index===0?original:original.cloneNode(true);
    if(index>0){appendix.classList.add('multi-generated-appendix');appendix.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.insertBefore(appendix,gallery);}
-   setHeading(appendix,g,'PHỤ LỤC ĐẶC TÍNH KỸ THUẬT');
+   const h=appendix.querySelector('.hero h1');if(h)h.textContent='PHỤ LỤC ĐẶC TÍNH KỸ THUẬT · '+g.name;
    const qty=appendix.querySelector('#specQty')||[...appendix.querySelectorAll('tr')].find(tr=>tr.textContent.includes('Số lượng'))?.lastElementChild;
    if(qty)qty.textContent=calc(g).q+' thang';
    const code=appendix.querySelector('#specCode')||[...appendix.querySelectorAll('tr')].find(tr=>tr.textContent.includes('Mã cấu hình'))?.lastElementChild;
    if(code)code.textContent='ĐỨC ANH · '+(g.data.capacity||'')+' kg · '+(g.data.stops||'')+' stop';
-   updateGallery();
    const gallerySheet=index===0?gallery:gallery.cloneNode(true);
    if(index>0){gallerySheet.removeAttribute('id');gallerySheet.classList.add('multi-generated-gallery');gallerySheet.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.appendChild(gallerySheet);}
-   setHeading(gallerySheet,g,'HÌNH ẢNH THIẾT BỊ & VẬT LIỆU');
-   const title=gallerySheet.querySelector('.hero p');if(title)title.textContent='Hình ảnh và vật liệu tham khảo của '+g.name;
+   const gh=gallerySheet.querySelector('.hero h1');if(gh)gh.textContent='HÌNH ẢNH THIẾT BỊ & VẬT LIỆU · '+g.name;
+   const gp=gallerySheet.querySelector('.hero p');if(gp)gp.textContent='Hình ảnh tham khảo theo cấu hình '+g.name;
  });
- restoreRaw(current);
- if(typeof window.syncAll==='function')window.syncAll();
- printPrepare();
+ syncGroupForPrint({data:current});
 }
 
 function prepareOutput(){
