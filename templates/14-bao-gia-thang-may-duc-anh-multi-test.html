@@ -1398,6 +1398,7 @@ window.prepareMultiGroupQuote=prepareOutput;
  #multiGroupLab .workflow-actions button{flex:1;padding:10px 7px}
 }
 @media print{#multiGroupLab{display:none!important}.wizard-hidden{display:block!important}}
+ .lab-actions{display:none!important;}
 </style>
 <script>
 (function(){
@@ -1429,6 +1430,8 @@ steps.forEach((s,i)=>{const b=document.createElement('div');b.className='workflo
 function getEls(){return steps.map(s=>s.els().filter(Boolean));}
 function saveActive(){if(typeof window.prepareMultiGroupQuote==='function'){/* no output preparation here; group script snapshots on every field edit */}}
 function showStep(n){
+ const groupActions=document.querySelector('#multiGroupLab .lab-actions');
+ if(groupActions)groupActions.style.display=current===1?'flex':'none';
  current=Math.max(0,Math.min(4,n));
  const groups=getEls();
  const all=new Set(groups.flat());
