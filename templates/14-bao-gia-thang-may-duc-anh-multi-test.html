@@ -971,7 +971,7 @@ $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();
 #multiGroupLab .lab-note{font-size:12px;color:#666;margin:0 0 12px}
 #multiGroupLab .lab-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
 #multiGroupLab button{font-size:12px}
-#multiGroupLab button.active{background:#263b32}
+#multiGroupLab button.active{background:#263b32}#multiGroupLab button.danger{background:#9b3d2d;color:#fff;border-color:#9b3d2d}
 #multiGroupLab .lab-groups{display:flex;gap:7px;flex-wrap:wrap}
 #multiGroupLab .lab-group{display:flex;gap:5px;align-items:center;border:1px solid #ddd;border-radius:7px;padding:5px;background:#fafafa}
 #multiGroupLab .lab-group small{color:#666}
@@ -987,6 +987,7 @@ $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();
     <button type="button" id="labAddGroup">+ Thêm nhóm từ cấu hình hiện tại</button>
     <button type="button" class="secondary" id="labSaveGroup">Lưu cập nhật nhóm đang chọn</button>
     <button type="button" class="secondary" id="labDeleteGroup">Xóa nhóm đang chọn</button>
+    <button type="button" class="danger" id="labClearAll">Xóa toàn bộ nhóm</button>
   </div>
   <div class="lab-total" id="labAggregate">Tổng hợp nhiều nhóm sẽ hiển thị tại đây.</div>
 </section>
@@ -996,7 +997,7 @@ $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();
 const STORE='ducAnhElevatorMultiGroupTestV2';
 const labIds=['liftType','quantity','capacity','stops','speed','doors','shaftW','shaftD','pit','oh','machineRoom','motor','motorOrigin','controller','doorType','doorSize','cabinSize','leftWall','rightWall','rearWall','ceiling','floorFinish','handrail','buttonModel','power','counterweight','cableType','cableOrigin','cabinRail','cabinRailOrigin','counterweightRail','counterweightRailOrigin','safety','technicalNotes','includeFrame','costLift','costFrame','costExtra','extraLabel','margin','overrideLift','overrideFrame','overrideExtra'];
 const $=id=>document.getElementById(id),money=n=>Math.round(n||0).toLocaleString('vi-VN')+' đ';
-let groups=[],active=1,nextId=1;
+let groups=[],active=1,nextId=1;\nconst initialDefaults=capture();
 function capture(){const d={};labIds.forEach(id=>{const e=$(id);if(e)d[id]=e.type==='checkbox'?e.checked:e.value;const custom=$(id+'Custom');if(custom)d[id+'Custom']=custom.value;});return d;}
 function restoreRaw(d){labIds.forEach(id=>{const e=$(id);if(e&&Object.prototype.hasOwnProperty.call(d||{},id)){if(e.type==='checkbox')e.checked=!!d[id];else e.value=d[id];}const custom=$(id+'Custom');if(custom&&Object.prototype.hasOwnProperty.call(d||{},id+'Custom'))custom.value=d[id+'Custom'];});}
 function restore(d){restoreRaw(d);if(typeof window.syncAll==='function')window.syncAll();}
@@ -1097,7 +1098,7 @@ $('labAddGroup').addEventListener('click',function(event){
  }
 });
 $('labSaveGroup').addEventListener('click',()=>{snapshot();render();alert('Đã lưu nhóm trên trình duyệt này.');});
-$('labDeleteGroup').addEventListener('click',()=>{if(groups.length===1){alert('Cần giữ lại ít nhất một nhóm thang.');return;}groups=groups.filter(g=>g.id!==active);active=groups[0].id;restore(groups[0].data);persist();render();});
+$('labDeleteGroup').addEventListener('click',()=>{if(groups.length===1){alert('Cần giữ lại ít nhất một nhóm thang.');return;}groups=groups.filter(g=>g.id!==active);active=groups[0].id;restore(groups[0].data);persist();render();});\n$('labClearAll').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ các nhóm thang đã tạo và đưa biểu mẫu về cấu hình mặc định? Thao tác này không thể hoàn tác.'))return;groups=[{id:1,name:'Nhóm thang 1',data:JSON.parse(JSON.stringify(initialDefaults))}];active=1;nextId=2;try{localStorage.removeItem(STORE);}catch(e){}restore(groups[0].data);persist();render();alert('Đã xóa toàn bộ nhóm. Biểu mẫu đã được đưa về cấu hình mặc định.');});
 document.querySelectorAll('#multiGroupLab button').forEach(()=>{});
 let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
 if(saved&&Array.isArray(saved.groups)&&saved.groups.length){groups=saved.groups;active=saved.active||groups[0].id;nextId=saved.nextId||groups.length+1;restore((groups.find(g=>g.id===active)||groups[0]).data);}
