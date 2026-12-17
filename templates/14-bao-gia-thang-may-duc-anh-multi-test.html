@@ -780,12 +780,18 @@ function quotePrintNow(){
     return;
   }
 
-  // Keep window.print() in the original tap/click call stack for iPad Safari.
-  // A preparation error must not silently prevent the native print dialog.
+  // Build the multi-group print document exactly once, directly in the
+  // user's click call stack. Do not rebuild again from beforeprint on iOS Safari.
   try {
+    if(typeof window.prepareMultiGroupQuote==='function') {
+      var prepared=window.prepareMultiGroupQuote();
+      if(prepared===false) return;
+    }
     if(typeof window.printPrepare==='function') window.printPrepare();
   } catch(error) {
     console.error('GROVA quote print preparation failed:', error);
+    alert('Không thể chuẩn bị bản in. Dữ liệu đã chốt vẫn được giữ nguyên. Vui lòng tải lại trang và thử lại.');
+    return;
   }
 
   try {
@@ -1092,7 +1098,13 @@ function freezeQuote(){
  try{localStorage.setItem(FREEZE_STORE,JSON.stringify(frozenSnapshot));}
  catch(e){alert('Không thể lưu bản chốt trên thiết bị này. Hãy kiểm tra dung lượng trình duyệt rồi thử lại.');return;}
  setQuoteLocked(true);
- alert('Đã chốt và lưu toàn bộ dữ liệu. Xuất PDF sẽ dùng đúng bản đã lưu. Muốn sửa, hãy bấm “Mở khóa chỉnh sửa” rồi chốt lại.');
+ const status=$('labFreezeStatus');
+ const total=groups.reduce((sum,g)=>sum+calc(g).total,0);
+ const count=groups.reduce((sum,g)=>sum+calc(g).q,0);
+ if(status)status.textContent='✓ ĐÃ CHỐT THÀNH CÔNG · '+new Date(frozenSnapshot.createdAt).toLocaleString('vi-VN')+' · '+groups.length+' nhóm / '+count+' thang · Tổng trước VAT: '+money(total)+'. Bản in sẽ lấy đúng dữ liệu này.';
+ const save=$('labFreezeBtn');
+ if(save){save.textContent='✓ Đã chốt dữ liệu';save.style.background='#1f6b4d';save.style.color='#fff';}
+ alert('CHỐT DỮ LIỆU THÀNH CÔNG!\\n\\nĐã lưu '+groups.length+' nhóm / '+count+' thang.\\nTổng giá bán trước VAT: '+money(total)+'.\\n\\nBây giờ bạn có thể xuất PDF.');
 }
 function unlockQuote(){
  if(!confirm('Mở khóa để chỉnh sửa? Bản chốt hiện tại sẽ bị hủy; bạn cần chốt lại trước khi xuất PDF.'))return;
@@ -1248,7 +1260,7 @@ function buildAppendices(){
 function prepareOutput(){
  if(!quoteLocked||!loadFrozenQuote()){
   alert('Bạn cần bấm “Chốt dữ liệu & lưu bản in” trước khi xuất PDF.');
-  return;
+  return false;
  }
  const current=groups.find(g=>g.id===active)?.data||capture();
  if(typeof window.syncAll==='function')window.syncAll();
@@ -1258,6 +1270,7 @@ function prepareOutput(){
  if(typeof window.syncAll==='function')window.syncAll();
  buildQuoteRows();setText('clientQty',qty);
  if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
+ return true;
 }
 $('labAddGroup').addEventListener('click',function(event){
    event.preventDefault();
@@ -1288,8 +1301,9 @@ try{frozenSnapshot=JSON.parse(localStorage.getItem(FREEZE_STORE)||'null');}catch
 if(frozenSnapshot&&frozenSnapshot.version===1){quoteLocked=true;loadFrozenQuote();render();setQuoteLocked(true);}
 document.querySelectorAll('input,select,textarea').forEach(e=>{if(!e.closest('#multiGroupLab')){const update=()=>{snapshot();refreshSummary();};e.addEventListener('input',update);e.addEventListener('change',update);}});
 const vatControl=$('vatRate');if(vatControl){vatControl.addEventListener('input',refreshSummary);vatControl.addEventListener('change',refreshSummary);}
-const printButton=$('quotePrintBtn');if(printButton){printButton.addEventListener('click',prepareOutput,true);}
-window.addEventListener('beforeprint',prepareOutput);
+// Printing is prepared once by quotePrintNow() in the original user click handler.
+ // Never rebuild appendices from beforeprint: iOS Safari may fire that event
+ // more than once while generating the native print preview.
 window.prepareMultiGroupQuote=prepareOutput;
 })();
 </script>
