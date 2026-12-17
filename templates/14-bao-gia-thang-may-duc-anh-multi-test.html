@@ -1012,7 +1012,7 @@ $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();
 #multiGroupLab{max-width:1000px;margin:12px auto;padding:14px 16px;background:#fff;border:2px solid #b78b35;border-radius:10px;box-shadow:0 2px 12px #0000000d}
 #multiGroupLab h2{margin:0 0 6px;color:#80601f;font-size:16px}
 #multiGroupLab .lab-note{font-size:12px;color:#666;margin:0 0 12px}
-#multiGroupLab .lab-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#multiGroupLab .multi-lab-controls{display:flex!important;gap:8px;flex-wrap:wrap;margin:10px 0}
 #multiGroupLab button{font-size:12px}
 #multiGroupLab button.active{background:#263b32}#multiGroupLab button.danger{background:#9b3d2d;color:#fff;border-color:#9b3d2d}
 #multiGroupLab .lab-groups{display:flex;gap:7px;flex-wrap:wrap}
@@ -1033,7 +1033,7 @@ $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();
   <p class="lab-note">Mỗi cấu hình đại diện cho một loại thang có thông số riêng. Nếu nhiều thang giống hệt nhau, chỉ tăng số lượng trong cấu hình đó; chỉ tạo cấu hình mới khi thông số khác.</p>
   <div class="lab-note" style="background:#f8f4e9;border-left:3px solid #b78b35;padding:9px 11px;border-radius:6px;margin-bottom:10px"><strong>Ví dụ:</strong> Cấu hình 1: Thang 1–2, 630 kg, 6 stop, số lượng 2. Cấu hình 2: Thang 3, 450 kg, 4 stop, số lượng 1.</div>
   <div id="labGroupTabs" class="lab-groups"></div>
-  <div class="lab-actions">
+  <div class="multi-lab-controls">
     <button type="button" id="labAddGroup">+ Thêm cấu hình thang mới</button>
     <button type="button" class="secondary" id="labSaveGroup">Lưu cập nhật nhóm đang chọn</button>
     <button type="button" class="secondary" id="labDeleteGroup">Xóa nhóm đang chọn</button>
@@ -1446,9 +1446,9 @@ function getEls(){return steps.map(s=>s.els().filter(Boolean));}
 function saveActive(){if(typeof window.prepareMultiGroupQuote==='function'){/* no output preparation here; group script snapshots on every field edit */}}
 function showStep(n){
  current=Math.max(0,Math.min(4,n));
- const groupActions=document.querySelector('#multiGroupLab .lab-actions');
+ const groupActions=document.querySelector('#multiGroupLab .multi-lab-controls');
  const groupTabs=document.getElementById('labGroupTabs');
- if(groupActions)groupActions.style.display=current===1?'flex':'none';
+ if(groupActions){groupActions.style.display=current===1?'flex':'none';groupActions.style.visibility=current===1?'visible':'hidden';}
  if(groupTabs)groupTabs.style.display=current===1?'flex':'none';
  const groups=getEls();
  const all=new Set(groups.flat());
