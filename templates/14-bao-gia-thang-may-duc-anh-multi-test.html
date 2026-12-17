@@ -1099,26 +1099,57 @@ function syncGroupForPrint(g){
 }
 function buildAppendices(){
  const wrap=document.querySelector('.wrap');
- const original=[...wrap.querySelectorAll('.sheet')].find(el=>el.querySelector('#specQty'));
+ const original=wrap&&[...wrap.querySelectorAll('.sheet')].find(el=>el.querySelector('#specQty'));
  const gallery=$('imageGallerySheet');
  if(!wrap||!original||!gallery)return;
  wrap.querySelectorAll('.multi-generated-appendix,.multi-generated-gallery').forEach(e=>e.remove());
  const current=capture(), appendixSnapshots=[], gallerySnapshots=[];
- groups.forEach((g,index)=>{
-  restoreRaw(g.data||{});
-  if(typeof window.syncAll==='function')window.syncAll();else calculate();
+ const text=(root,id,value)=>{const el=root.querySelector('#'+id);if(el)el.textContent=value;};
+ const optionText=(id,value)=>{
+  const el=$(id);if(!el)return value||'Chưa nhập';
+  const opt=[...el.options].find(o=>o.value===String(value));
+  if(opt)return opt.textContent;
+  if(value==='__custom__'){const custom=$(id+'Custom');return custom?.value?.trim()||'Chưa nhập';}
+  return value||'Chưa nhập';
+ };
+ groups.forEach(g=>{
+  const d=g.data||{};
+  // Restore one group's values into the canonical form, then force the normal
+  // calculation/print synchronization before taking its independent snapshot.
+  restoreRaw(d);
+  if(typeof window.syncAll==='function')window.syncAll();
+  else if(typeof calculate==='function')calculate();
   if(typeof window.printPrepare==='function')window.printPrepare();
   const appendix=original.cloneNode(true);
+  text(appendix,'specType',d.liftType||'Chưa nhập');
+  text(appendix,'specCode','ĐỨC ANH · '+(d.capacity||'Chưa nhập')+' kg · '+(d.stops||'Chưa nhập')+' stop');
+  text(appendix,'specQty',calc(g).q+' thang');
+  text(appendix,'specCapacity',(d.capacity||'Chưa nhập')+' kg');
+  text(appendix,'specSpeed',(d.speed||'Chưa nhập')+' m/phút');
+  text(appendix,'specStops',(d.stops||'Chưa nhập')+' stop');
+  text(appendix,'specDoors',(d.doors||'Chưa nhập')+' cửa');
+  text(appendix,'specDoorOpening',optionText('doorOpening',d.doorOpening));
+  text(appendix,'specRoom',optionText('machineRoom',d.machineRoom));
+  text(appendix,'specShaft',d.shaftW&&d.shaftD?d.shaftW+' × '+d.shaftD+' mm':'Chưa nhập');
+  text(appendix,'specPitOh','PIT '+(d.pit||'chưa nhập')+' mm / OH '+(d.oh||'chưa nhập')+' mm');
+  // The appendix contains controls for finish/equipment fields. Refresh their
+  // printable mirrors from this group's stored values rather than the active tab.
+  ['power','motorOrigin','doorSize','cabinSize','leftWall','rightWall','rearWall','technicalNotes'].forEach(id=>{
+   const input=appendix.querySelector('#'+id);
+   if(input){
+    const value=d[id]??'';
+    const mirror=appendix.querySelector('#'+id+'FieldPrint');
+    if(mirror)mirror.textContent=String(value).trim()||input.getAttribute('placeholder')||'';
+    if(input.tagName==='INPUT'||input.tagName==='TEXTAREA')input.value=value;
+   }
+  });
   const h=appendix.querySelector('.hero h1');if(h)h.textContent='PHỤ LỤC ĐẶC TÍNH KỸ THUẬT · '+g.name;
-  const qty=appendix.querySelector('#specQty');if(qty)qty.textContent=calc(g).q+' thang';
-  const code=appendix.querySelector('#specCode');if(code)code.textContent='ĐỨC ANH · '+(g.data.capacity||'')+' kg · '+(g.data.stops||'')+' stop';
   appendixSnapshots.push(appendix);
   const galleryCopy=gallery.cloneNode(true);
   const gh=galleryCopy.querySelector('.hero h1');if(gh)gh.textContent='HÌNH ẢNH THIẾT BỊ & VẬT LIỆU · '+g.name;
   const gp=galleryCopy.querySelector('.hero p');if(gp)gp.textContent='Hình ảnh tham khảo theo cấu hình '+g.name;
   gallerySnapshots.push(galleryCopy);
  });
- // The first group's snapshot becomes the original page; later groups get independent pages.
  if(appendixSnapshots.length){
   original.innerHTML=appendixSnapshots[0].innerHTML;
   appendixSnapshots.slice(1).forEach(copy=>{copy.classList.add('multi-generated-appendix');copy.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.insertBefore(copy,gallery);});
