@@ -1007,6 +1007,7 @@ function render(){
  groups.forEach(g=>{const w=document.createElement('div');w.className='lab-group';const b=document.createElement('button');b.type='button';b.className=g.id===active?'active':'secondary';b.textContent=g.name;b.addEventListener('click',()=>{snapshot();active=g.id;restore(g.data);render();});const small=document.createElement('small');small.textContent='×'+calc(g).q;w.append(b,small);tabs.append(w);});
  const sum=groups.reduce((a,g)=>a+calc(g).total,0);
  $('labAggregate').innerHTML='<strong>Tổng giá bán trước VAT: '+money(sum)+'</strong><br>'+groups.map(g=>g.name+': '+money(calc(g).total)+' ('+calc(g).q+' thang)').join(' · ')+'<br><small>Đã liên kết tổng hợp với bảng báo giá và phụ lục khi xuất PDF.</small>';
+ buildQuoteRows();
 }
 function setText(id,v){const e=$(id);if(e)e.textContent=v;}
 function buildQuoteRows(){
