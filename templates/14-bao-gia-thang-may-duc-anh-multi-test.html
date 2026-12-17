@@ -906,7 +906,7 @@ function syncPaymentFromRows(){
 function updatePaymentPlan(forceGenerate=false){
  const payment=$('payment');if(!payment)return;
  const mode=$('paymentMode')?.value||'auto';
- if(mode==='auto'||forceGenerate)renderPaymentRows(true);
+ if(mode==='auto')renderPaymentRows(true);
  else if(!document.querySelector('.installment-amount'))renderPaymentRows(true);
  else validatePaymentPlan();
 }
@@ -1033,7 +1033,7 @@ function buildAppendices(){
 function prepareOutput(){
  snapshot();
  const current=groups.find(g=>g.id===active)?.data||capture();
- buildQuoteRows();buildAppendices();restoreRaw(current);
+ buildQuoteRows();buildAppendices();restoreRaw(current);buildQuoteRows();
  if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
 }
 $('labAddGroup').addEventListener('click',()=>{snapshot();const data=capture();const g={id:nextId++,name:'Nhóm thang '+(groups.length+1),data};groups.push(g);active=g.id;restore(data);persist();render();});
