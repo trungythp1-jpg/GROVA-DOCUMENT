@@ -1070,7 +1070,21 @@ function prepareOutput(){
  buildQuoteRows();buildAppendices();restoreRaw(current);buildQuoteRows();const qty=groups.reduce((a,g)=>a+calc(g).q,0);if($('quantity'))$('quantity').value=qty;setText('clientQty',qty);
  if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
 }
-$('labAddGroup').addEventListener('click',()=>{snapshot();const data=capture();const g={id:nextId++,name:'Nhóm thang '+(groups.length+1),data};groups.push(g);active=g.id;restore(data);persist();render();});
+$('labAddGroup').addEventListener('click',function(event){
+ event.preventDefault();
+ try{
+  snapshot();
+  const data=JSON.parse(JSON.stringify(capture()));
+  const g={id:nextId++,name:'Nhóm thang '+(groups.length+1),data};
+  groups.push(g);
+  active=g.id;
+  persist();
+  render();
+ }catch(error){
+  console.error('Không thể thêm nhóm thang:',error);
+  alert('Chưa thể thêm nhóm thang. Vui lòng tải lại trang và thử lại.');
+ }
+});
 $('labSaveGroup').addEventListener('click',()=>{snapshot();render();alert('Đã lưu nhóm trên trình duyệt này.');});
 $('labDeleteGroup').addEventListener('click',()=>{if(groups.length===1){alert('Cần giữ lại ít nhất một nhóm thang.');return;}groups=groups.filter(g=>g.id!==active);active=groups[0].id;restore(groups[0].data);persist();render();});
 document.querySelectorAll('#multiGroupLab button').forEach(()=>{});
