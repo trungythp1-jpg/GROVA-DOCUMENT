@@ -1378,7 +1378,7 @@ document.getElementById('workflowPrev').addEventListener('click',()=>showStep(cu
 document.getElementById('workflowNext').addEventListener('click',()=>showStep(current===4?0:current+1));
 // Re-evaluate group-specific sections after the original multi-group module has initialized.
 showStep(0);
-window.addEventListener('beforeprint',()=>{wrap.querySelectorAll('.wizard-hidden').forEach(e=>e.classList.remove('wizard-hidden'));});
+// Print CSS temporarily reveals every workflow section without changing the active screen step.
 })();
 </script>
 
