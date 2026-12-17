@@ -1005,6 +1005,9 @@ $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();
 
 <!-- EXPERIMENTAL_MULTI_GROUP_V1: isolated multi-group workspace; original template remains untouched -->
 <style>
+#internalPanel::before{content:"THỨ TỰ NHẬP GIÁ: 1) Giá vốn từng bộ  2) Bật khung thép nếu có  3) Nhập chi phí bổ sung  4) Chọn biên lợi nhuận hoặc nhập giá bán tùy chỉnh  5) Kiểm tra VAT và tổng thanh toán.";display:block;padding:12px 14px;margin:0 0 14px;background:#f5f1e7;border-left:4px solid #b78b35;border-radius:8px;color:#5c5139;font-size:13px;line-height:1.55}
+#internalPanel input[type="text"]{max-width:100%;font-variant-numeric:tabular-nums}
+#internalPanel .cost-section{margin-top:12px}
 #multiGroupLab{max-width:1000px;margin:12px auto;padding:14px 16px;background:#fff;border:2px solid #b78b35;border-radius:10px;box-shadow:0 2px 12px #0000000d}
 #multiGroupLab h2{margin:0 0 6px;color:#80601f;font-size:16px}
 #multiGroupLab .lab-note{font-size:12px;color:#666;margin:0 0 12px}
@@ -1069,10 +1072,15 @@ function buildQuoteRows(){
  if(p.frame)add('Khung thép định hình dựng hố thang','',p.q,p.frame);
  if(p.extra)add(d.extraLabel||'Hạng mục bổ sung','',p.q,p.extra);
  });
- const subtotal=groups.reduce((a,g)=>a+calc(g).total,0),vatRate=Number($('vatRate')?.value)||0,vat=subtotal*vatRate/100,total=subtotal+vat;
+ // Một nguồn tính tiền duy nhất cho toàn bộ nhóm thang: trước VAT -> VAT -> tổng thanh toán.
+ const subtotal=groups.reduce((a,g)=>a+calc(g).total,0);
+ const vatEl=$('vatRate');
+ const vatRate=vatEl?Math.max(0,Math.min(100,parseFloat(String(vatEl.value).replace(',','.'))||0)):0;
+ const vat=Math.round(subtotal*vatRate/100),total=subtotal+vat;
  setText('subtotal',money(subtotal));setText('vatAmount',money(vat));setText('grandTotal',money(total));
  if(typeof window.spellNumber==='function')setText('words',window.spellNumber(total));
  const totalQty=groups.reduce((a,g)=>a+calc(g).q,0);setText('clientQty',totalQty);
+ if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
 }
 function syncGroupForPrint(g){
  restoreRaw(g.data||{});
@@ -1144,6 +1152,7 @@ if(saved&&Array.isArray(saved.groups)&&saved.groups.length){groups=saved.groups;
 else{groups=[{id:1,name:'Nhóm thang 1',data:capture()}];active=1;nextId=2;persist();}
 render();
 document.querySelectorAll('input,select,textarea').forEach(e=>{if(!e.closest('#multiGroupLab')){const update=()=>{snapshot();refreshSummary();};e.addEventListener('input',update);e.addEventListener('change',update);}});
+const vatControl=$('vatRate');if(vatControl){vatControl.addEventListener('input',refreshSummary);vatControl.addEventListener('change',refreshSummary);}
 const printButton=$('quotePrintBtn');if(printButton){printButton.addEventListener('click',prepareOutput,true);}
 window.addEventListener('beforeprint',prepareOutput);
 window.prepareMultiGroupQuote=prepareOutput;
