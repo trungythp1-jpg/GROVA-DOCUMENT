@@ -9,7 +9,7 @@
 @media print{
  @page{size:A4;margin:10mm 11mm}
  html,body{width:100%;margin:0!important;padding:0!important;background:#fff!important;font-size:11px;line-height:1.36;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .toolbar,.screen-only,.internal{display:none!important}
+ .toolbar,.screen-only,.internal,.payment-screen-only{display:none!important}
  .wrap{width:100%;max-width:none;margin:0;padding:0}
  .sheet{width:100%;padding:0;margin:0;box-shadow:none;background:#fff;break-after:page;page-break-after:always}
  .sheet:last-of-type{break-after:auto;page-break-after:auto}
@@ -643,7 +643,7 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
     line-height: 1.25 !important;
   }
 }
-\n.payment-editor{display:grid;gap:7px;margin:8px 0}.installment-row{display:grid;grid-template-columns:58px minmax(120px,1fr) minmax(150px,1.5fr);gap:7px;align-items:center}.installment-row label{font-weight:700;color:#58645e}.installment-row input{width:100%;min-width:0;padding:8px;border:1px solid #cfd8d2;border-radius:5px;font:inherit}.installment-row input[type=number]{text-align:right}@media(max-width:560px){.installment-row{grid-template-columns:52px 1fr}.installment-row .installment-note{grid-column:2}}\n</style>
+\n.payment-editor{display:grid;gap:7px;margin:8px 0}.payment-screen-only{display:block}.installment-row{display:grid;grid-template-columns:58px minmax(120px,1fr) minmax(150px,1.5fr);gap:7px;align-items:center}.installment-row label{font-weight:700;color:#58645e}.installment-row input{width:100%;min-width:0;padding:8px;border:1px solid #cfd8d2;border-radius:5px;font:inherit}.installment-row input[type=number]{text-align:right}@media(max-width:560px){.installment-row{grid-template-columns:52px 1fr}.installment-row .installment-note{grid-column:2}}\n</style>
 
 
 </head>
@@ -690,7 +690,7 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 <div class="totals"><div class="line"><span>Tạm tính</span><strong id="subtotal">0 đ</strong></div><div class="line"><span>VAT <select id="vatRate" style="border:0;background:transparent;font:inherit;color:inherit"><option value="0">0%</option><option value="5">5%</option><option value="8">8%</option><option value="10">10%</option></select></span><strong id="vatAmount">0 đ</strong></div><div class="line grand"><span>TỔNG THANH TOÁN</span><span id="grandTotal">0 đ</span></div></div><div class="amount-words"><strong>Bằng chữ:</strong> <span id="words">Không đồng.</span></div>
 </div>
 <div class="section scope-section"><h2>03 · Phạm vi cung cấp</h2><div class="field"><textarea id="scope" rows="4">Khảo sát và tư vấn cấu hình; thiết kế bản vẽ kỹ thuật theo thông số công trình; cung cấp thiết bị theo phụ lục kỹ thuật; vận chuyển đến công trình; lắp đặt, hiệu chỉnh và bàn giao theo phạm vi được xác nhận trong hợp đồng.</textarea></div><div class="field keep" style="margin-top:10px"><label>Hạng mục không bao gồm / khách hàng chuẩn bị</label><textarea id="exclusions" rows="3">Xây dựng hố thang và hoàn thiện xây dựng; nguồn điện cấp đến vị trí theo yêu cầu kỹ thuật; các hạng mục ngoài phạm vi nêu trong báo giá, trừ khi được ghi rõ là đã bao gồm.</textarea></div></div>
-<div class="section"><h2>04 · Điều khoản thương mại</h2><div class="grid"><div class="field"><label>Tiến độ dự kiến</label><input id="leadTime" placeholder="Ví dụ: theo tiến độ hợp đồng"></div><div class="field"><label>Hiệu lực báo giá</label><input id="validity" value="15 ngày kể từ ngày báo giá"></div><div class="field payment-field" style="grid-column:1/-1"><label>Phương án thanh toán</label><select id="paymentPlan"><option value="3">Chia 3 đợt</option><option value="4">Chia 4 đợt</option></select><label style="margin-top:8px">Cách lập lịch thanh toán</label><select id="paymentMode"><option value="auto">Theo tỷ lệ quy định (35/60/5 hoặc 10/25/60/5)</option><option value="manual">Chủ động nhập số tiền từng đợt</option></select><div id="paymentEditor" class="payment-editor"></div><label style="margin-top:6px">Nội dung thanh toán</label><textarea id="payment" rows="5"></textarea><div id="paymentValidation" class="payment-validation" role="status" aria-live="polite"></div></div><div class="field"><label>Bảo hành</label><textarea id="warranty" rows="3">Theo điều kiện và thời hạn ghi trong hợp đồng ký kết.</textarea></div></div><div class="signature"><div><strong>ĐẠI DIỆN KHÁCH HÀNG</strong><br>(Ký, ghi rõ họ tên)</div><div><strong>ĐẠI DIỆN THANG MÁY ĐỨC ANH</strong><br>(Ký, ghi rõ họ tên)</div></div><div class="foot">THANG MÁY ĐỨC ANH · BÁO GIÁ THANG MÁY · Giá và phạm vi có hiệu lực theo báo giá được Đức Anh xác nhận</div></div>
+<div class="section"><h2>04 · Điều khoản thương mại</h2><div class="grid"><div class="field"><label>Tiến độ dự kiến</label><input id="leadTime" placeholder="Ví dụ: theo tiến độ hợp đồng"></div><div class="field"><label>Hiệu lực báo giá</label><input id="validity" value="15 ngày kể từ ngày báo giá"></div><div class="field payment-field" style="grid-column:1/-1"><label>Phương án thanh toán</label><select id="paymentPlan"><option value="3">Chia 3 đợt</option><option value="4">Chia 4 đợt</option></select><label class="payment-screen-only" style="margin-top:8px">Cách lập lịch thanh toán</label><select class="payment-screen-only" id="paymentMode"><option value="auto">Theo tỷ lệ quy định (35/60/5 hoặc 10/25/60/5)</option><option value="manual">Chủ động nhập số tiền từng đợt</option></select><div class="payment-screen-only" id="paymentEditor"></div><label style="margin-top:6px">Nội dung thanh toán</label><textarea id="payment" rows="5"></textarea><div id="paymentValidation" class="payment-validation" role="status" aria-live="polite"></div></div><div class="field"><label>Bảo hành</label><textarea id="warranty" rows="3">Theo điều kiện và thời hạn ghi trong hợp đồng ký kết.</textarea></div></div><div class="signature"><div><strong>ĐẠI DIỆN KHÁCH HÀNG</strong><br>(Ký, ghi rõ họ tên)</div><div><strong>ĐẠI DIỆN THANG MÁY ĐỨC ANH</strong><br>(Ký, ghi rõ họ tên)</div></div><div class="foot">THANG MÁY ĐỨC ANH · BÁO GIÁ THANG MÁY · Giá và phạm vi có hiệu lực theo báo giá được Đức Anh xác nhận</div></div>
 </section>
 <section class="sheet">
 <header class="brand"><div class="brand-left"><img class="brand-logo" src="../data/Logo-DucAnh.png" alt="Thang Máy Đức Anh"><div class="tagline">PHỤ LỤC KỸ THUẬT</div></div><div class="company"><strong id="appendixQuoteNo">BÁO GIÁ</strong><br><span id="appendixCustomer">Khách hàng</span></div></header>
@@ -1027,19 +1027,38 @@ function buildQuoteRows(){
  const subtotal=groups.reduce((a,g)=>a+calc(g).total,0),vatRate=Number($('vatRate')?.value)||0,vat=subtotal*vatRate/100,total=subtotal+vat;
  setText('subtotal',money(subtotal));setText('vatAmount',money(vat));setText('grandTotal',money(total));
  if(typeof window.spellNumber==='function')setText('words',window.spellNumber(total));
- setText('clientQty',groups.reduce((a,g)=>a+calc(g).q,0));
+ const totalQty=groups.reduce((a,g)=>a+calc(g).q,0);setText('clientQty',totalQty);
 }
 function buildAppendices(){
  const wrap=document.querySelector('.wrap'),original=document.querySelector('.wrap > section.sheet:nth-of-type(2)'),gallery=$('imageGallerySheet');
  if(!wrap||!original||!gallery)return;
- wrap.querySelectorAll('.multi-generated-appendix').forEach(e=>e.remove());
- const first=groups[0];if(first){restore(first.data);original.querySelector('.hero h1').textContent='PHỤ LỤC KỸ THUẬT · '+first.name;}
- groups.slice(1).forEach((g,index)=>{restore(g.data);const clone=original.cloneNode(true);clone.classList.add('multi-generated-appendix');clone.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));const h=clone.querySelector('.hero h1');if(h)h.textContent='PHỤ LỤC KỸ THUẬT · '+g.name;const head=clone.querySelector('.company');if(head)head.innerHTML='<strong>'+($('quoteNo')?.value||'BÁO GIÁ')+'</strong><br>'+($('customer')?.value||'Khách hàng')+'<br>'+g.name;wrap.insertBefore(clone,gallery);});
+ wrap.querySelectorAll('.multi-generated-appendix,.multi-generated-gallery').forEach(e=>e.remove());
+ const current=groups.find(g=>g.id===active)?.data||capture();
+ const setHeading=(sheet,g,title)=>{const h=sheet.querySelector('.hero h1');if(h)h.textContent=title+' · '+g.name;const head=sheet.querySelector('.company');if(head)head.innerHTML='<strong>'+(val('quoteNo')||'BÁO GIÁ')+'</strong><br>'+(val('customer')||'Khách hàng')+'<br>'+g.name;};
+ groups.forEach((g,index)=>{
+   restore(g.data);
+   if(typeof window.syncAll==='function')window.syncAll();
+   const appendix=index===0?original:original.cloneNode(true);
+   if(index>0){appendix.classList.add('multi-generated-appendix');appendix.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.insertBefore(appendix,gallery);}
+   setHeading(appendix,g,'PHỤ LỤC ĐẶC TÍNH KỸ THUẬT');
+   const qty=appendix.querySelector('#specQty')||[...appendix.querySelectorAll('tr')].find(tr=>tr.textContent.includes('Số lượng'))?.lastElementChild;
+   if(qty)qty.textContent=calc(g).q+' thang';
+   const code=appendix.querySelector('#specCode')||[...appendix.querySelectorAll('tr')].find(tr=>tr.textContent.includes('Mã cấu hình'))?.lastElementChild;
+   if(code)code.textContent='ĐỨC ANH · '+(g.data.capacity||'')+' kg · '+(g.data.stops||'')+' stop';
+   updateGallery();
+   const gallerySheet=index===0?gallery:gallery.cloneNode(true);
+   if(index>0){gallerySheet.removeAttribute('id');gallerySheet.classList.add('multi-generated-gallery');gallerySheet.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.appendChild(gallerySheet);}
+   setHeading(gallerySheet,g,'HÌNH ẢNH THIẾT BỊ & VẬT LIỆU');
+   const title=gallerySheet.querySelector('.hero p');if(title)title.textContent='Hình ảnh và vật liệu tham khảo của '+g.name;
+ });
+ restore(current);
+ if(typeof window.syncAll==='function')window.syncAll();
 }
+
 function prepareOutput(){
  snapshot();
  const current=groups.find(g=>g.id===active)?.data||capture();
- buildQuoteRows();buildAppendices();restoreRaw(current);buildQuoteRows();
+ buildQuoteRows();buildAppendices();restoreRaw(current);buildQuoteRows();const qty=groups.reduce((a,g)=>a+calc(g).q,0);if($('quantity'))$('quantity').value=qty;setText('clientQty',qty);
  if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
 }
 $('labAddGroup').addEventListener('click',()=>{snapshot();const data=capture();const g={id:nextId++,name:'Nhóm thang '+(groups.length+1),data};groups.push(g);active=g.id;restore(data);persist();render();});
