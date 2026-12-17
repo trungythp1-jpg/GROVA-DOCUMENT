@@ -1023,10 +1023,10 @@ $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();
 </style>
 <section id="multiGroupLab" class="screen-only">
   <h2>CHẾ ĐỘ THỬ NGHIỆM · BÁO GIÁ NHIỀU NHÓM THANG</h2>
-  <p class="lab-note">Mỗi nhóm lưu một bộ thông số kỹ thuật và giá vốn/giá bán độc lập. Chọn nhóm để nạp thông tin vào mẫu báo giá bên dưới. Khu vực này chỉ phục vụ thử nghiệm, không xuất hiện khi in.</p>
+  <p class="lab-note">Mỗi cấu hình đại diện cho một loại thang có thông số riêng. Nếu nhiều thang giống hệt nhau, chỉ tăng số lượng trong cấu hình đó; chỉ tạo cấu hình mới khi thông số khác.</p>\n  <div class="lab-note" style="background:#f8f4e9;border-left:3px solid #b78b35;padding:9px 11px;border-radius:6px;margin-bottom:10px"><strong>Ví dụ:</strong> Cấu hình 1: Thang 1–2, 630 kg, 6 stop, số lượng 2. Cấu hình 2: Thang 3, 450 kg, 4 stop, số lượng 1.</div>
   <div id="labGroupTabs" class="lab-groups"></div>
   <div class="lab-actions">
-    <button type="button" id="labAddGroup">+ Thêm nhóm từ cấu hình hiện tại</button>
+    <button type="button" id="labAddGroup">+ Thêm cấu hình thang mới</button>
     <button type="button" class="secondary" id="labSaveGroup">Lưu cập nhật nhóm đang chọn</button>
     <button type="button" class="secondary" id="labDeleteGroup">Xóa nhóm đang chọn</button>
     <button type="button" class="danger" id="labClearAll">Xóa toàn bộ nhóm</button>
@@ -1130,26 +1130,34 @@ function prepareOutput(){
  if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
 }
 $('labAddGroup').addEventListener('click',function(event){
- event.preventDefault();
- try{
-  snapshot();
-  const data=JSON.parse(JSON.stringify(capture()));
-  const g={id:nextId++,name:'Nhóm thang '+(groups.length+1),data};
-  groups.push(g);
-  active=g.id;
-  persist();
-  render();
- }catch(error){
-  console.error('Không thể thêm nhóm thang:',error);
-  alert('Chưa thể thêm nhóm thang. Vui lòng tải lại trang và thử lại.');
- }
-});
-$('labSaveGroup').addEventListener('click',()=>{snapshot();render();alert('Đã lưu nhóm trên trình duyệt này.');});
-$('labDeleteGroup').addEventListener('click',()=>{if(groups.length===1){alert('Cần giữ lại ít nhất một nhóm thang.');return;}groups=groups.filter(g=>g.id!==active);active=groups[0].id;restore(groups[0].data);persist();render();});\n$('labClearAll').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ các nhóm thang đã tạo và đưa biểu mẫu về cấu hình mặc định? Thao tác này không thể hoàn tác.'))return;groups=[{id:1,name:'Nhóm thang 1',data:JSON.parse(JSON.stringify(initialDefaults))}];active=1;nextId=2;try{localStorage.removeItem(STORE);}catch(e){}restore(groups[0].data);persist();render();alert('Đã xóa toàn bộ nhóm. Biểu mẫu đã được đưa về cấu hình mặc định.');});
+  event.preventDefault();
+  try{
+   // Save the current configuration, then start a genuinely new one from clean template defaults.
+   snapshot();
+   const data=JSON.parse(JSON.stringify(initialDefaults));
+   data.quantity='1';
+   ['shaftW','shaftD','pit','oh','doorSize','cabinSize'].forEach(id=>{if(Object.prototype.hasOwnProperty.call(data,id))data[id]='';});
+   ['doorSize','cabinSize'].forEach(id=>{data[id+'__manual']='0';});
+   const id=nextId++;
+   const g={id,name:'Cấu hình thang '+id,data};
+   groups.push(g);
+   active=id;
+   persist();
+   restore(g.data);
+   render();
+   const firstStep=document.querySelector('.workflow-head');
+   if(firstStep)firstStep.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(error){
+   console.error('Không thể tạo cấu hình thang mới:',error);
+   alert('Chưa thể tạo cấu hình mới. Vui lòng tải lại trang và thử lại.');
+  }
+ });
+ $('labSaveGroup').addEventListener('click',()=>{snapshot();render();alert('Đã lưu nhóm trên trình duyệt này.');});
+$('labDeleteGroup').addEventListener('click',()=>{if(groups.length===1){alert('Cần giữ lại ít nhất một nhóm thang.');return;}groups=groups.filter(g=>g.id!==active);active=groups[0].id;restore(groups[0].data);persist();render();});\n$('labClearAll').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ các nhóm thang đã tạo và đưa biểu mẫu về cấu hình mặc định? Thao tác này không thể hoàn tác.'))return;groups=[{id:1,name:'Cấu hình thang 1',data:JSON.parse(JSON.stringify(initialDefaults))}];active=1;nextId=2;try{localStorage.removeItem(STORE);}catch(e){}restore(groups[0].data);persist();render();alert('Đã xóa toàn bộ nhóm. Biểu mẫu đã được đưa về cấu hình mặc định.');});
 document.querySelectorAll('#multiGroupLab button').forEach(()=>{});
 let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
 if(saved&&Array.isArray(saved.groups)&&saved.groups.length){groups=saved.groups;active=saved.active||groups[0].id;nextId=saved.nextId||groups.length+1;restore((groups.find(g=>g.id===active)||groups[0]).data);}
-else{groups=[{id:1,name:'Nhóm thang 1',data:capture()}];active=1;nextId=2;persist();}
+else{groups=[{id:1,name:'Cấu hình thang 1',data:capture()}];active=1;nextId=2;persist();}
 render();
 document.querySelectorAll('input,select,textarea').forEach(e=>{if(!e.closest('#multiGroupLab')){const update=()=>{snapshot();refreshSummary();};e.addEventListener('input',update);e.addEventListener('change',update);}});
 const vatControl=$('vatRate');if(vatControl){vatControl.addEventListener('input',refreshSummary);vatControl.addEventListener('change',refreshSummary);}
