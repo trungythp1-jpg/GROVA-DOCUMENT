@@ -897,7 +897,7 @@ function renderPaymentRows(reset=false){
    const row=document.createElement('div');row.className='installment-row';
    const label=document.createElement('label');label.textContent='Đợt '+(i+1);
    const input=document.createElement('input');input.type='number';input.min='0';input.step='1000';input.className='installment-amount';input.inputMode='numeric';input.value=old[i]||0;input.setAttribute('aria-label','Số tiền đợt '+(i+1));
-   const note=document.createElement('input');note.type='text';note.className='installment-note';note.placeholder='Điều kiện thanh toán đợt '+(i+1);note.value=['Sau khi ký hợp đồng','Khi hoàn thành phần thô','Khi hàng về công trình','Khi nghiệm thu, bàn giao'][i]||'Theo thỏa thuận hợp đồng';
+   const note=document.createElement('input');note.type='text';note.className='installment-note';note.placeholder='Điều kiện thanh toán đợt '+(i+1);const notes=count===3?['Sau khi ký HĐ','Sau khi hàng về chân công trình','Sau khi hoàn thiện, bàn giao và đưa thang vào sử dụng']:['Sau khi ký HĐ','Theo tiến độ cung cấp/chuẩn bị hàng','Sau khi hàng về chân công trình','Sau khi hoàn thiện, bàn giao và đưa thang vào sử dụng'];note.value=notes[i]||'Theo thỏa thuận hợp đồng';
    row.append(label,input,note);host.append(row);
    input.addEventListener('input',syncPaymentFromRows);note.addEventListener('input',syncPaymentFromRows);
  }
