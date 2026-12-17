@@ -1046,28 +1046,39 @@ function buildAppendices(){
  const gallery=$('imageGallerySheet');
  if(!wrap||!original||!gallery)return;
  wrap.querySelectorAll('.multi-generated-appendix,.multi-generated-gallery').forEach(e=>e.remove());
- const current=capture();
+ const current=capture(), appendixSnapshots=[], gallerySnapshots=[];
  groups.forEach((g,index)=>{
-   syncGroupForPrint(g);
-   const appendix=index===0?original:original.cloneNode(true);
-   if(index>0){appendix.classList.add('multi-generated-appendix');appendix.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.insertBefore(appendix,gallery);}
-   const h=appendix.querySelector('.hero h1');if(h)h.textContent='PHỤ LỤC ĐẶC TÍNH KỸ THUẬT · '+g.name;
-   const qty=appendix.querySelector('#specQty')||[...appendix.querySelectorAll('tr')].find(tr=>tr.textContent.includes('Số lượng'))?.lastElementChild;
-   if(qty)qty.textContent=calc(g).q+' thang';
-   const code=appendix.querySelector('#specCode')||[...appendix.querySelectorAll('tr')].find(tr=>tr.textContent.includes('Mã cấu hình'))?.lastElementChild;
-   if(code)code.textContent='ĐỨC ANH · '+(g.data.capacity||'')+' kg · '+(g.data.stops||'')+' stop';
-   const gallerySheet=index===0?gallery:gallery.cloneNode(true);
-   if(index>0){gallerySheet.removeAttribute('id');gallerySheet.classList.add('multi-generated-gallery');gallerySheet.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.appendChild(gallerySheet);}
-   const gh=gallerySheet.querySelector('.hero h1');if(gh)gh.textContent='HÌNH ẢNH THIẾT BỊ & VẬT LIỆU · '+g.name;
-   const gp=gallerySheet.querySelector('.hero p');if(gp)gp.textContent='Hình ảnh tham khảo theo cấu hình '+g.name;
+  restoreRaw(g.data||{});
+  if(typeof window.syncAll==='function')window.syncAll();else calculate();
+  if(typeof window.printPrepare==='function')window.printPrepare();
+  const appendix=original.cloneNode(true);
+  const h=appendix.querySelector('.hero h1');if(h)h.textContent='PHỤ LỤC ĐẶC TÍNH KỸ THUẬT · '+g.name;
+  const qty=appendix.querySelector('#specQty');if(qty)qty.textContent=calc(g).q+' thang';
+  const code=appendix.querySelector('#specCode');if(code)code.textContent='ĐỨC ANH · '+(g.data.capacity||'')+' kg · '+(g.data.stops||'')+' stop';
+  appendixSnapshots.push(appendix);
+  const galleryCopy=gallery.cloneNode(true);
+  const gh=galleryCopy.querySelector('.hero h1');if(gh)gh.textContent='HÌNH ẢNH THIẾT BỊ & VẬT LIỆU · '+g.name;
+  const gp=galleryCopy.querySelector('.hero p');if(gp)gp.textContent='Hình ảnh tham khảo theo cấu hình '+g.name;
+  gallerySnapshots.push(galleryCopy);
  });
- syncGroupForPrint({data:current});
+ // The first group's snapshot becomes the original page; later groups get independent pages.
+ if(appendixSnapshots.length){
+  original.innerHTML=appendixSnapshots[0].innerHTML;
+  appendixSnapshots.slice(1).forEach(copy=>{copy.classList.add('multi-generated-appendix');copy.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.insertBefore(copy,gallery);});
+ }
+ if(gallerySnapshots.length){
+  gallery.innerHTML=gallerySnapshots[0].innerHTML;
+  gallerySnapshots.slice(1).forEach(copy=>{copy.removeAttribute('id');copy.classList.add('multi-generated-gallery');copy.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));wrap.appendChild(copy);});
+ }
+ restoreRaw(current);
+ if(typeof window.syncAll==='function')window.syncAll();
+ if(typeof window.printPrepare==='function')window.printPrepare();
 }
 
 function prepareOutput(){
  snapshot();
  const current=groups.find(g=>g.id===active)?.data||capture();
- buildQuoteRows();buildAppendices();restoreRaw(current);buildQuoteRows();const qty=groups.reduce((a,g)=>a+calc(g).q,0);if($('quantity'))$('quantity').value=qty;setText('clientQty',qty);
+ buildQuoteRows();buildAppendices();restoreRaw(current);const qty=groups.reduce((a,g)=>a+calc(g).q,0);if($('quantity'))$('quantity').value=qty;if(typeof window.syncAll==='function')window.syncAll();buildQuoteRows();setText('clientQty',qty);
  if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
 }
 $('labAddGroup').addEventListener('click',function(event){
