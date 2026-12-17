@@ -1479,8 +1479,20 @@ function showStep(n){
  current=Math.max(0,Math.min(4,n));
  const groupActions=document.querySelector('#multiGroupLab .multi-lab-controls');
  const groupTabs=document.getElementById('labGroupTabs');
- if(groupActions){groupActions.style.display=current===1?'flex':'none';groupActions.style.visibility=current===1?'visible':'hidden';}
- if(groupTabs)groupTabs.style.display=current===1?'flex':'none';
+ // Group selection must remain available while editing equipment and pricing.
+ // Creating/deleting a configuration is restricted to step 2 (technical setup).
+ const canManageGroups=current===1;
+ const canSwitchGroups=current>=1&&current<=3;
+ if(groupActions)groupActions.style.display=canSwitchGroups?'flex':'none';
+ if(groupTabs)groupTabs.style.display=canSwitchGroups?'flex':'none';
+ const addBtn=document.getElementById('labAddGroup');
+ const saveBtn=document.getElementById('labSaveGroup');
+ const deleteBtn=document.getElementById('labDeleteGroup');
+ const clearBtn=document.getElementById('labClearAll');
+ if(addBtn)addBtn.style.display=canManageGroups?'':'none';
+ if(deleteBtn)deleteBtn.style.display=canManageGroups?'':'none';
+ if(clearBtn)clearBtn.style.display=canManageGroups?'':'none';
+ if(saveBtn)saveBtn.style.display=canSwitchGroups?'':'none';
  const groups=getEls();
  const all=new Set(groups.flat());
  all.forEach(el=>el.classList.add('wizard-hidden'));
