@@ -643,7 +643,7 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
     line-height: 1.25 !important;
   }
 }
-</style>
+\n.payment-editor{display:grid;gap:7px;margin:8px 0}.installment-row{display:grid;grid-template-columns:58px minmax(120px,1fr) minmax(150px,1.5fr);gap:7px;align-items:center}.installment-row label{font-weight:700;color:#58645e}.installment-row input{width:100%;min-width:0;padding:8px;border:1px solid #cfd8d2;border-radius:5px;font:inherit}.installment-row input[type=number]{text-align:right}@media(max-width:560px){.installment-row{grid-template-columns:52px 1fr}.installment-row .installment-note{grid-column:2}}\n</style>
 
 
 </head>
@@ -690,7 +690,7 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 <div class="totals"><div class="line"><span>Tạm tính</span><strong id="subtotal">0 đ</strong></div><div class="line"><span>VAT <select id="vatRate" style="border:0;background:transparent;font:inherit;color:inherit"><option value="0">0%</option><option value="5">5%</option><option value="8">8%</option><option value="10">10%</option></select></span><strong id="vatAmount">0 đ</strong></div><div class="line grand"><span>TỔNG THANH TOÁN</span><span id="grandTotal">0 đ</span></div></div><div class="amount-words"><strong>Bằng chữ:</strong> <span id="words">Không đồng.</span></div>
 </div>
 <div class="section scope-section"><h2>03 · Phạm vi cung cấp</h2><div class="field"><textarea id="scope" rows="4">Khảo sát và tư vấn cấu hình; thiết kế bản vẽ kỹ thuật theo thông số công trình; cung cấp thiết bị theo phụ lục kỹ thuật; vận chuyển đến công trình; lắp đặt, hiệu chỉnh và bàn giao theo phạm vi được xác nhận trong hợp đồng.</textarea></div><div class="field keep" style="margin-top:10px"><label>Hạng mục không bao gồm / khách hàng chuẩn bị</label><textarea id="exclusions" rows="3">Xây dựng hố thang và hoàn thiện xây dựng; nguồn điện cấp đến vị trí theo yêu cầu kỹ thuật; các hạng mục ngoài phạm vi nêu trong báo giá, trừ khi được ghi rõ là đã bao gồm.</textarea></div></div>
-<div class="section"><h2>04 · Điều khoản thương mại</h2><div class="grid"><div class="field"><label>Tiến độ dự kiến</label><input id="leadTime" placeholder="Ví dụ: theo tiến độ hợp đồng"></div><div class="field"><label>Hiệu lực báo giá</label><input id="validity" value="15 ngày kể từ ngày báo giá"></div><div class="field payment-field" style="grid-column:1/-1"><label>Phương án thanh toán</label><select id="paymentPlan"><option value="3">Chia 3 đợt</option><option value="4">Chia 4 đợt</option></select><label style="margin-top:6px">Nội dung thanh toán</label><textarea id="payment" rows="5"></textarea><div id="paymentValidation" class="payment-validation" role="status" aria-live="polite"></div></div><div class="field"><label>Bảo hành</label><textarea id="warranty" rows="3">Theo điều kiện và thời hạn ghi trong hợp đồng ký kết.</textarea></div></div><div class="signature"><div><strong>ĐẠI DIỆN KHÁCH HÀNG</strong><br>(Ký, ghi rõ họ tên)</div><div><strong>ĐẠI DIỆN THANG MÁY ĐỨC ANH</strong><br>(Ký, ghi rõ họ tên)</div></div><div class="foot">THANG MÁY ĐỨC ANH · BÁO GIÁ THANG MÁY · Giá và phạm vi có hiệu lực theo báo giá được Đức Anh xác nhận</div></div>
+<div class="section"><h2>04 · Điều khoản thương mại</h2><div class="grid"><div class="field"><label>Tiến độ dự kiến</label><input id="leadTime" placeholder="Ví dụ: theo tiến độ hợp đồng"></div><div class="field"><label>Hiệu lực báo giá</label><input id="validity" value="15 ngày kể từ ngày báo giá"></div><div class="field payment-field" style="grid-column:1/-1"><label>Phương án thanh toán</label><select id="paymentPlan"><option value="3">Chia 3 đợt</option><option value="4">Chia 4 đợt</option></select><label style="margin-top:8px">Cách lập lịch thanh toán</label><select id="paymentMode"><option value="auto">Tự chia đều theo số đợt</option><option value="manual">Chủ động nhập số tiền từng đợt</option></select><div id="paymentEditor" class="payment-editor"></div><label style="margin-top:6px">Nội dung thanh toán</label><textarea id="payment" rows="5"></textarea><div id="paymentValidation" class="payment-validation" role="status" aria-live="polite"></div></div><div class="field"><label>Bảo hành</label><textarea id="warranty" rows="3">Theo điều kiện và thời hạn ghi trong hợp đồng ký kết.</textarea></div></div><div class="signature"><div><strong>ĐẠI DIỆN KHÁCH HÀNG</strong><br>(Ký, ghi rõ họ tên)</div><div><strong>ĐẠI DIỆN THANG MÁY ĐỨC ANH</strong><br>(Ký, ghi rõ họ tên)</div></div><div class="foot">THANG MÁY ĐỨC ANH · BÁO GIÁ THANG MÁY · Giá và phạm vi có hiệu lực theo báo giá được Đức Anh xác nhận</div></div>
 </section>
 <section class="sheet">
 <header class="brand"><div class="brand-left"><img class="brand-logo" src="../data/Logo-DucAnh.png" alt="Thang Máy Đức Anh"><div class="tagline">PHỤ LỤC KỸ THUẬT</div></div><div class="company"><strong id="appendixQuoteNo">BÁO GIÁ</strong><br><span id="appendixCustomer">Khách hàng</span></div></header>
@@ -877,63 +877,60 @@ function updateGallery(){
 }
 function spellNumber(n){n=Math.round(Number(n)||0);if(n===0)return'Không đồng.';const d=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];function block(x){let s='';let h=Math.floor(x/100),t=Math.floor(x%100/10),u=x%10;if(h)s+=d[h]+' trăm';else if(t||u)s+='không trăm';if(t>1)s+=' '+d[t]+' mươi'+(u===1?' mốt':u===5?' lăm':u?' '+d[u]:'');else if(t===1)s+=' mười'+(u===5?' lăm':u?' '+d[u]:'');else if(u)s+=' '+(h||t?(u===5?'lăm':d[u]):d[u]);return s.trim()}let units=['',' nghìn',' triệu',' tỷ',' nghìn tỷ'];let parts=[],i=0;while(n>0&&i<units.length){let b=n%1000;if(b)parts.unshift(block(b)+units[i]);n=Math.floor(n/1000);i++}return parts.join(' ').replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase())+' đồng.'}
 function price(cost){let m=Math.min(90,num('margin'))/100;return cost>0?(m===0?cost:cost/(1-m)):0}
+function paymentTotal(){return Number(String($('grandTotal')?.textContent||'0').replace(/[^0-9]/g,''))||0}
+function paymentRows(){return [...document.querySelectorAll('.installment-amount')]}
+function renderPaymentRows(reset=false){
+ const host=$('paymentEditor');if(!host)return;
+ const count=Number($('paymentPlan')?.value)||3,total=paymentTotal(),mode=$('paymentMode')?.value||'auto';
+ let old=paymentRows().map(e=>Number(e.value)||0);
+ if(reset||old.length!==count||mode==='auto'){
+   const base=Math.floor(total/count);old=Array.from({length:count},(_,i)=>i===count-1?total-base*(count-1):base);
+ }
+ host.innerHTML='';
+ for(let i=0;i<count;i++){
+   const row=document.createElement('div');row.className='installment-row';
+   const label=document.createElement('label');label.textContent='Đợt '+(i+1);
+   const input=document.createElement('input');input.type='number';input.min='0';input.step='1000';input.className='installment-amount';input.inputMode='numeric';input.value=old[i]||0;input.setAttribute('aria-label','Số tiền đợt '+(i+1));
+   const note=document.createElement('input');note.type='text';note.className='installment-note';note.placeholder='Điều kiện thanh toán đợt '+(i+1);note.value=['Sau khi ký hợp đồng','Khi hoàn thành phần thô','Khi hàng về công trình','Khi nghiệm thu, bàn giao'][i]||'Theo thỏa thuận hợp đồng';
+   row.append(label,input,note);host.append(row);
+   input.addEventListener('input',syncPaymentFromRows);note.addEventListener('input',syncPaymentFromRows);
+ }
+ syncPaymentFromRows();
+}
+function syncPaymentFromRows(){
+ const payment=$('payment');if(!payment)return;
+ const rows=[...document.querySelectorAll('.installment-row')];
+ payment.value=rows.map((r,i)=>{const amount=Number(r.querySelector('.installment-amount')?.value)||0;const note=r.querySelector('.installment-note')?.value||'';return 'Đợt '+(i+1)+': '+Math.round(amount).toLocaleString('vi-VN')+' đ'+(note?' – '+note:'')+'.'}).join('\n');
+ payment.dataset.userEdited='1';validatePaymentPlan();
+}
 function updatePaymentPlan(forceGenerate=false){
-  const plan=$('paymentPlan')?.value||'3';
-  const total=Number(String($('grandTotal')?.textContent||'0').replace(/[^0-9]/g,''))||0;
-  const frameOn=!!$('includeFrame')?.checked;
-  const payment=$('payment');
-  if(!payment)return;
-  if(forceGenerate || !payment.dataset.userEdited){
-    const fmt=n=>Math.max(0,Math.round(n)).toLocaleString('vi-VN')+' đ';
-    let lines=[];
-    if(plan==='3'){
-      const balance=total-120000000;
-      lines=[
-        'Đợt 1: 100.000.000 đ sau khi ký hợp đồng.',
-        balance>=0?`Đợt 2: ${fmt(balance)} khi hàng về đến công trình.`:'Đợt 2: Điều chỉnh theo giá trị hợp đồng thực tế; cần xác nhận lại số tiền trước khi phát hành.',
-        'Đợt 3: 20.000.000 đ khi hoàn thành, bàn giao thang máy.'
-      ];
-    } else {
-      const second=frameOn?100000000:70000000;
-      const balance=total-30000000-second-20000000;
-      lines=[
-        'Đợt 1: 30.000.000 đ sau khi ký hợp đồng.',
-        `Đợt 2: ${fmt(second)} sau khi Chủ đầu tư xây xong phần thô.`,
-        balance>=0?`Đợt 3: ${fmt(balance)} khi hàng về đến công trình.`:'Đợt 3: Điều chỉnh theo giá trị hợp đồng thực tế; cần xác nhận lại số tiền trước khi phát hành.',
-        'Đợt 4: 20.000.000 đ khi hoàn thành, bàn giao thang máy.'
-      ];
-    }
-    payment.value=lines.join('\n');
-  }
-  validatePaymentPlan();
+ const payment=$('payment');if(!payment)return;
+ const mode=$('paymentMode')?.value||'auto';
+ if(mode==='auto'||forceGenerate)renderPaymentRows(true);
+ else if(!document.querySelector('.installment-amount'))renderPaymentRows(true);
+ else validatePaymentPlan();
 }
 function validatePaymentPlan(){
-  const box=$('paymentValidation'), payment=$('payment');
-  if(!box||!payment)return {ok:true,difference:0};
-  const total=Number(String($('grandTotal')?.textContent||'0').replace(/[^0-9]/g,''))||0;
-  const lines=payment.value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
-  const installmentLines=lines.filter(x=>/^đợt\s*\d+\s*:/i.test(x));
-  let amounts=[],unreadable=[];
-  installmentLines.forEach(line=>{
-    const m=line.match(/^đợt\s*\d+\s*:\s*([\d.\s,]+)\s*(?:đ|vnđ|vnd)?/i);
-    if(m){const n=Number(m[1].replace(/[.\s,]/g,''));if(Number.isFinite(n))amounts.push(n);else unreadable.push(line)}else unreadable.push(line);
-  });
-  const sum=amounts.reduce((a,b)=>a+b,0),difference=Math.round(sum-total);
-  box.classList.remove('ok');box.classList.add('show');
-  if(total<=0){box.innerHTML='<strong>Chưa thể xác nhận lịch thanh toán</strong>Nhập giá bán/giá trị báo giá trước khi phát hành.';return {ok:false,difference};}
-  if(unreadable.length || amounts.length!==installmentLines.length || !installmentLines.length){
-    box.innerHTML='<strong>Cần kiểm tra lịch thanh toán</strong>Một hoặc nhiều đợt chưa có số tiền cụ thể. Hãy nhập số tiền từng đợt trước khi xuất PDF.';return {ok:false,difference};
-  }
-  if(difference!==0){
-    box.innerHTML='<strong>Tổng thanh toán chưa khớp</strong>Tổng các đợt: '+money(sum)+' · Tổng báo giá: '+money(total)+' · Chênh lệch: '+money(Math.abs(difference))+(difference>0?' (các đợt đang vượt tổng báo giá).':' (các đợt còn thiếu).');
-    return {ok:false,difference};
-  }
-  box.classList.add('ok');box.innerHTML='<strong>Lịch thanh toán đã khớp</strong>Tổng các đợt bằng tổng thanh toán của báo giá: '+money(total)+'.';
-  return {ok:true,difference:0};
+ const box=$('paymentValidation'),payment=$('payment');
+ if(!box||!payment)return {ok:false,difference:0};
+ const total=paymentTotal();
+ const rows=paymentRows();
+ let amounts=rows.map(e=>Number(e.value));
+ if(!rows.length){
+   const lines=payment.value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+   amounts=lines.filter(x=>/^đợt\s*\d+\s*:/i.test(x)).map(x=>{const m=x.match(/^đợt\s*\d+\s*:\s*([\d.\s,]+)/i);return m?Number(m[1].replace(/[.\s,]/g,'')):NaN;});
+ }
+ const valid=amounts.length>0&&amounts.every(n=>Number.isFinite(n)&&n>=0);
+ const sum=valid?amounts.reduce((x,y)=>x+y,0):0,diff=Math.round(sum-total);
+ box.classList.remove('ok');box.classList.add('show');
+ if(total<=0){box.innerHTML='<strong>Chưa thể xác nhận lịch thanh toán</strong>Nhập đầy đủ giá trị báo giá trước khi phát hành.';return {ok:false,difference:diff};}
+ if(!valid){box.innerHTML='<strong>Lịch thanh toán chưa hợp lệ</strong>Kiểm tra số tiền từng đợt; không chấp nhận dòng thiếu số tiền hoặc số âm.';return {ok:false,difference:diff};}
+ if(diff!==0){box.innerHTML='<strong>Tổng các đợt chưa khớp</strong>Đã nhập: '+money(sum)+' · Tổng cần thanh toán: '+money(total)+' · '+(diff>0?'Đang thừa ':'Còn thiếu ')+money(Math.abs(diff))+'.';return {ok:false,difference:diff};}
+ box.classList.add('ok');box.innerHTML='<strong>Lịch thanh toán hợp lệ</strong>Tổng các đợt khớp chính xác '+money(total)+'. Có thể xuất báo giá.';return {ok:true,difference:0};
 }
 
 function calculate(){let q=Math.max(1,num('quantity')||1),liftCost=num('costLift')*q,frameOn=$('includeFrame').checked,frameCost=frameOn?num('costFrame')*q:0,extraCost=num('costExtra')*q;let lift=val('overrideLift')!==''?num('overrideLift')*q:price(num('costLift'))*q;let frame=frameOn?(val('overrideFrame')!==''?num('overrideFrame')*q:price(num('costFrame'))*q):0;let extra=val('overrideExtra')!==''?num('overrideExtra')*q:price(num('costExtra'))*q;let subtotal=lift+frame+extra,vat=subtotal*num('vatRate')/100; $('saleLift').textContent=money(lift);$('saleFrame').textContent=money(frame);$('saleExtra').textContent=money(extra);$('clientQty').textContent=q;$('frameQty').textContent=q;$('frameSaleRow').classList.toggle('hidden',!frameOn);$('extraSaleRow').classList.toggle('hidden',extra<=0);$('extraNo').textContent=frameOn?'3':'2';$('extraName').textContent=val('extraLabel')||'Hạng mục bổ sung';$('subtotal').textContent=money(subtotal);$('vatAmount').textContent=money(vat);$('grandTotal').textContent=money(subtotal+vat);$('words').textContent=spellNumber(subtotal+vat);$('internalCost').textContent=money(liftCost+frameCost+extraCost);$('internalSale').textContent=money(subtotal);$('internalProfit').textContent=money(subtotal-liftCost-frameCost-extraCost);updatePaymentPlan(false);$('clientConfig').textContent=`${num('capacity')} kg · ${num('stops')} stop · ${num('speed')} m/phút`;$('clientEquipment').textContent=`Máy kéo ${$('motor').options[$('motor').selectedIndex]?.text||'Chưa chọn'}; tủ điều khiển ${$('controller').options[$('controller').selectedIndex]?.text||'Chưa chọn'}; cửa ${$('doorType').options[$('doorType').selectedIndex]?.text||'Chưa chọn'}`;$('appendixQuoteNo').textContent=val('quoteNo')||'BÁO GIÁ';$('appendixCustomer').textContent=val('customer')||'Khách hàng';$('specType').textContent=val('liftType');$('specCode').textContent=`ĐỨC ANH · ${num('capacity')} kg · ${num('stops')} stop`; $('specQty').textContent=q+' thang';$('specCapacity').textContent=num('capacity')+' kg';$('specSpeed').textContent=num('speed')+' m/phút';$('specStops').textContent=num('stops')+' stop';$('specDoors').textContent=num('doors')+' cửa';$('specRoom').textContent=choiceValue('machineRoom');$('specShaft').textContent=(num('shaftW')&&num('shaftD'))?`${num('shaftW')} × ${num('shaftD')} mm`:'Chưa nhập';$('specPitOh').textContent=`PIT ${num('pit')||'chưa nhập'} mm / OH ${num('oh')||'chưa nhập'} mm`;updateGallery();}
-function syncAll(){calculate();customizableSelectIds.forEach(id=>{const el=$(id),p=$(id+'Print'),m=$(id+'Custom');if(el&&p)p.textContent=el.value==='__custom__'?(m?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');if(m)m.classList.toggle('active',el.value==='__custom__');});}$('payment').addEventListener('input',function(){this.dataset.userEdited='1';validatePaymentPlan();});$('paymentPlan').addEventListener('change',function(){$('payment').dataset.userEdited='';updatePaymentPlan(true);});document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',syncAll));document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',syncAll));setupCustomChoices();function toggleInternal(){ $('internalPanel').classList.toggle('hidden') }
+function syncAll(){calculate();customizableSelectIds.forEach(id=>{const el=$(id),p=$(id+'Print'),m=$(id+'Custom');if(el&&p)p.textContent=el.value==='__custom__'?(m?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');if(m)m.classList.toggle('active',el.value==='__custom__');});}$('payment').addEventListener('input',function(){this.dataset.userEdited='1';validatePaymentPlan();});$('paymentPlan').addEventListener('change',function(){updatePaymentPlan(true);});$('paymentMode').addEventListener('change',function(){updatePaymentPlan(true);});document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',syncAll));document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',syncAll));setupCustomChoices();function toggleInternal(){ $('internalPanel').classList.toggle('hidden') }
 function saveDraft(){let data={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)data[el.id]=el.type==='checkbox'?el.checked:el.value});try{localStorage.setItem('ducAnhElevatorQuoteDraft',JSON.stringify(data));alert('Đã lưu nháp trên trình duyệt này.')}catch(e){alert('Không lưu được nháp trên trình duyệt.')}}
 function loadDraft(){try{let d=JSON.parse(localStorage.getItem('ducAnhElevatorQuoteDraft')||'null');if(!d){alert('Chưa có bản nháp đã lưu.');return}Object.keys(d).forEach(id=>{let el=$(id);if(el){if(el.type==='checkbox')el.checked=d[id];else el.value=d[id]}});syncAll();alert('Đã tải nháp.')}catch(e){alert('Không đọc được bản nháp.')}}
 function setupPlainTextPrint(){
@@ -957,7 +954,7 @@ function printPrepare(){
     if(el&&out) out.textContent=el.value==='__custom__'?(manual?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');
   });
 }
-$('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();if(!$('payment').value.trim())updatePaymentPlan(true);syncAll();
+$('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();updatePaymentPlan(true);syncAll();
 </script><script src="../js/pwa-pdf-fallback.js"></script>
 <script src="../js/online-signatures.js?v=1"></script>
 
