@@ -976,7 +976,41 @@ function updateAutoDimensions(){
   cabin.value=(w||d)?[`${w||""}`,`${d||""}`,h].filter((x,i)=>i<2||x).join(' × '):'';
  }
 }
-function calculate(){updateAutoDimensions();let q=Math.max(1,num('quantity')||1),liftCost=num('costLift')*q,frameOn=$('includeFrame').checked,frameCost=frameOn?num('costFrame')*q:0,extraCost=num('costExtra')*q;let lift=val('overrideLift')!==''?num('overrideLift')*q:price(num('costLift'))*q;let frame=frameOn?(val('overrideFrame')!==''?num('overrideFrame')*q:price(num('costFrame'))*q):0;let extra=val('overrideExtra')!==''?num('overrideExtra')*q:price(num('costExtra'))*q;let subtotal=lift+frame+extra,vat=subtotal*num('vatRate')/100; $('saleLift').textContent=money(lift);$('saleFrame').textContent=money(frame);$('saleExtra').textContent=money(extra);$('clientQty').textContent=q;$('frameQty').textContent=q;$('frameSaleRow').classList.toggle('hidden',!frameOn);$('extraSaleRow').classList.toggle('hidden',extra<=0);$('extraNo').textContent=frameOn?'3':'2';$('extraName').textContent=val('extraLabel')||'Hạng mục bổ sung';$('subtotal').textContent=money(subtotal);$('vatAmount').textContent=money(vat);$('grandTotal').textContent=money(subtotal+vat);$('words').textContent=spellNumber(subtotal+vat);$('internalCost').textContent=money(liftCost+frameCost+extraCost);$('internalSale').textContent=money(subtotal);$('internalProfit').textContent=money(subtotal-liftCost-frameCost-extraCost);updatePaymentPlan(false);$('clientConfig').textContent=`${num('capacity')} kg · ${num('stops')} stop · ${num('speed')} m/phút`;$('clientEquipment').textContent=`Máy kéo ${$('motor').options[$('motor').selectedIndex]?.text||'Chưa chọn'}; tủ điều khiển ${$('controller').options[$('controller').selectedIndex]?.text||'Chưa chọn'}; cửa ${$('doorType').options[$('doorType').selectedIndex]?.text||'Chưa chọn'}`;$('appendixQuoteNo').textContent=val('quoteNo')||'BÁO GIÁ';$('appendixCustomer').textContent=val('customer')||'Khách hàng';$('specType').textContent=val('liftType');$('specCode').textContent=`ĐỨC ANH · ${num('capacity')} kg · ${num('stops')} stop`; $('specQty').textContent=q+' thang';$('specCapacity').textContent=num('capacity')+' kg';$('specSpeed').textContent=num('speed')+' m/phút';$('specStops').textContent=num('stops')+' stop';$('specDoors').textContent=num('doors')+' cửa';$('specDoorOpening').textContent=choiceValue('doorOpening');$('specRoom').textContent=choiceValue('machineRoom');$('specShaft').textContent=(num('shaftW')&&num('shaftD'))?`${num('shaftW')} × ${num('shaftD')} mm`:'Chưa nhập';$('specPitOh').textContent=`PIT ${num('pit')||'chưa nhập'} mm / OH ${num('oh')||'chưa nhập'} mm`;updateGallery();}
+function calculate(){
+ updateAutoDimensions();
+ const q=Math.max(1,num('quantity')||1);
+ const liftCost=num('costLift')*q;
+ const frameOn=!!$('includeFrame')?.checked;
+ const frameCost=frameOn?num('costFrame')*q:0;
+ const extraCost=num('costExtra')*q;
+ const lift=val('overrideLift')!==''?num('overrideLift')*q:price(num('costLift'))*q;
+ const frame=frameOn?(val('overrideFrame')!==''?num('overrideFrame')*q:price(num('costFrame'))*q):0;
+ const extra=val('overrideExtra')!==''?num('overrideExtra')*q:price(num('costExtra'))*q;
+ const subtotal=lift+frame+extra,vat=subtotal*num('vatRate')/100;
+ // Print/lock preparation may run while a print clone or a partially rebuilt
+ // appendix is active. Never let a missing output node abort the data freeze.
+ const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+ const toggle=(id,klass,on)=>{const el=$(id);if(el)el.classList.toggle(klass,on);};
+ put('saleLift',money(lift));put('saleFrame',money(frame));put('saleExtra',money(extra));
+ put('clientQty',q);put('frameQty',q);
+ toggle('frameSaleRow','hidden',!frameOn);toggle('extraSaleRow','hidden',extra<=0);
+ put('extraNo',frameOn?'3':'2');put('extraName',val('extraLabel')||'Hạng mục bổ sung');
+ put('subtotal',money(subtotal));put('vatAmount',money(vat));put('grandTotal',money(subtotal+vat));
+ put('words',spellNumber(subtotal+vat));put('internalCost',money(liftCost+frameCost+extraCost));
+ put('internalSale',money(subtotal));put('internalProfit',money(subtotal-liftCost-frameCost-extraCost));
+ updatePaymentPlan(false);
+ put('clientConfig',`${num('capacity')} kg · ${num('stops')} stop · ${num('speed')} m/phút`);
+ const motor=$('motor'),controller=$('controller'),doorType=$('doorType');
+ put('clientEquipment',`Máy kéo ${motor?.options?.[motor.selectedIndex]?.text||'Chưa chọn'}; tủ điều khiển ${controller?.options?.[controller.selectedIndex]?.text||'Chưa chọn'}; cửa ${doorType?.options?.[doorType.selectedIndex]?.text||'Chưa chọn'}`);
+ put('appendixQuoteNo',val('quoteNo')||'BÁO GIÁ');put('appendixCustomer',val('customer')||'Khách hàng');
+ put('specType',val('liftType'));put('specCode',`ĐỨC ANH · ${num('capacity')} kg · ${num('stops')} stop`);
+ put('specQty',q+' thang');put('specCapacity',num('capacity')+' kg');put('specSpeed',num('speed')+' m/phút');
+ put('specStops',num('stops')+' stop');put('specDoors',num('doors')+' cửa');
+ put('specDoorOpening',choiceValue('doorOpening'));put('specRoom',choiceValue('machineRoom'));
+ put('specShaft',(num('shaftW')&&num('shaftD'))?`${num('shaftW')} × ${num('shaftD')} mm`:'Chưa nhập');
+ put('specPitOh',`PIT ${num('pit')||'chưa nhập'} mm / OH ${num('oh')||'chưa nhập'} mm`);
+ updateGallery();
+}
 function syncAll(){calculate();customizableSelectIds.forEach(id=>{const el=$(id),p=$(id+'Print'),m=$(id+'Custom');if(el&&p)p.textContent=el.value==='__custom__'?(m?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');if(m)m.classList.toggle('active',el.value==='__custom__');});}$('payment').addEventListener('input',function(){this.dataset.userEdited='1';validatePaymentPlan();});$('paymentPlan').addEventListener('change',function(){updatePaymentPlan(true);});$('paymentMode').addEventListener('change',function(){updatePaymentPlan(true);});['doorSize','cabinSize'].forEach(id=>{const el=$(id);if(el){el.dataset.manual='0';el.addEventListener('input',()=>{el.dataset.manual=el.value.trim()?'1':'0';});}});['shaftW','shaftD'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{['doorSize','cabinSize'].forEach(k=>{const x=$(k);if(x)x.dataset.manual='0';});updateAutoDimensions();});});document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',syncAll));document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',syncAll));setupCustomChoices();
 // Định dạng giá tiền bằng dấu chấm; lưu/hiển thị số thuần khi đang nhập để con trỏ không bị nhảy.
 const moneyInputIds=['costLift','costFrame','costExtra','overrideLift','overrideFrame','overrideExtra'];
