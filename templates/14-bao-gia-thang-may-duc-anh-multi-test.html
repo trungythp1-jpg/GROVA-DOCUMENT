@@ -1045,7 +1045,7 @@ let groups=[],active=1,nextId=1;
 const initialDefaults=capture();
 function capture(){const d={};labIds.forEach(id=>{const e=$(id);if(e)d[id]=e.type==='checkbox'?e.checked:e.value;const custom=$(id+'Custom');if(custom)d[id+'Custom']=custom.value;if(id==='doorSize'||id==='cabinSize')d[id+'__manual']=e?.dataset.manual==='1'?'1':'0';});return d;}
 function restoreRaw(d){labIds.forEach(id=>{const e=$(id);if(e&&Object.prototype.hasOwnProperty.call(d||{},id)){if(e.type==='checkbox')e.checked=!!d[id];else e.value=d[id];}const custom=$(id+'Custom');if(custom&&Object.prototype.hasOwnProperty.call(d||{},id+'Custom'))custom.value=d[id+'Custom'];if((id==='doorSize'||id==='cabinSize')&&e)e.dataset.manual=d?.[id+'__manual']||'0';});}
-function restore(d){restoreRaw(d);if(typeof window.syncAll==='function')window.syncAll();}
+function restore(d){restoreRaw(d);try{if(typeof window.syncAll==='function')window.syncAll();else if(typeof calculate==='function')calculate();}catch(err){console.error('Lỗi đồng bộ trường khi đổi cấu hình:',err);try{if(typeof calculate==='function')calculate();}catch(calcErr){console.error('Lỗi tính lại biểu mẫu:',calcErr);}}}
 function persist(){try{localStorage.setItem(STORE,JSON.stringify({groups,active,nextId}));}catch(e){}}
 function snapshot(){const g=groups.find(x=>x.id===active);if(g)g.data=capture();persist();}
 function price(d,key,cost){const override=String(d[key]??'').trim();if(override!=='')return Math.max(0,parseMoney(override));const c=Math.max(0,parseMoney(d[cost])),m=Math.min(90,Math.max(0,Number(d.margin)||0))/100;return c?(m===0?c:c/(1-m)):0;}
@@ -1133,27 +1133,19 @@ function prepareOutput(){
  if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
 }
 $('labAddGroup').addEventListener('click',function(event){
-  event.preventDefault();
-  try{
-   // Save the current configuration, then start a genuinely new one from clean template defaults.
-   snapshot();
+   event.preventDefault();
+   try{snapshot();}catch(err){console.error('Không lưu được cấu hình hiện tại:',err);}
    const data=JSON.parse(JSON.stringify(initialDefaults));
    data.quantity='1';
    ['shaftW','shaftD','pit','oh','doorSize','cabinSize'].forEach(id=>{if(Object.prototype.hasOwnProperty.call(data,id))data[id]='';});
    ['doorSize','cabinSize'].forEach(id=>{data[id+'__manual']='0';});
-   const id=nextId++;
+   const id=Math.max(nextId,...groups.map(g=>Number(g.id)||0))+1;
+   nextId=id+1;
    const g={id,name:'Cấu hình thang '+id,data};
-   groups.push(g);
-   active=id;
-   persist();
-   restore(g.data);
-   render();
+   groups.push(g);active=id;
+   persist();render();restore(g.data);
    const firstStep=document.querySelector('.workflow-head');
    if(firstStep)firstStep.scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(error){
-   console.error('Không thể tạo cấu hình thang mới:',error);
-   alert('Chưa thể tạo cấu hình mới. Vui lòng tải lại trang và thử lại.');
-  }
  });
  $('labSaveGroup').addEventListener('click',()=>{snapshot();render();alert('Đã lưu nhóm trên trình duyệt này.');});
 $('labDeleteGroup').addEventListener('click',()=>{if(groups.length===1){alert('Cần giữ lại ít nhất một nhóm thang.');return;}groups=groups.filter(g=>g.id!==active);active=groups[0].id;restore(groups[0].data);persist();render();});
