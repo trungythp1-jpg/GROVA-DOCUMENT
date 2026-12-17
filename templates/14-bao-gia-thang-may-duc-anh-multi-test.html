@@ -1285,7 +1285,7 @@ render();
 $('labFreezeBtn').addEventListener('click',freezeQuote);
 $('labUnlockBtn').addEventListener('click',unlockQuote);
 try{frozenSnapshot=JSON.parse(localStorage.getItem(FREEZE_STORE)||'null');}catch(e){frozenSnapshot=null;}
-if(frozenSnapshot&&frozenSnapshot.version===1){quoteLocked=true;loadFrozenQuote();setQuoteLocked(true);}
+if(frozenSnapshot&&frozenSnapshot.version===1){quoteLocked=true;loadFrozenQuote();render();setQuoteLocked(true);}
 document.querySelectorAll('input,select,textarea').forEach(e=>{if(!e.closest('#multiGroupLab')){const update=()=>{snapshot();refreshSummary();};e.addEventListener('input',update);e.addEventListener('change',update);}});
 const vatControl=$('vatRate');if(vatControl){vatControl.addEventListener('input',refreshSummary);vatControl.addEventListener('change',refreshSummary);}
 const printButton=$('quotePrintBtn');if(printButton){printButton.addEventListener('click',prepareOutput,true);}
