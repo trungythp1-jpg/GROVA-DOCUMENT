@@ -742,6 +742,45 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
     print-color-adjust:exact !important;
   }
 }
+
+/* Readable technical appendix across all elevator groups (including generated pages). */
+.technical-appendix .spec-table,
+.technical-appendix .spec-table th,
+.technical-appendix .spec-table td,
+.technical-appendix .spec-table td *,
+.technical-appendix .spec-table .field-print-value {
+  font-size:12.5px !important;
+  line-height:1.48 !important;
+}
+.technical-appendix .spec-table th,
+.technical-appendix .spec-table td { padding:8px 10px !important; }
+.technical-appendix .section { margin-top:15px; }
+.technical-appendix .section,
+.technical-appendix .table-wrap,
+.technical-appendix .spec-table { break-inside:auto!important; page-break-inside:auto!important; }
+.technical-appendix .spec-table tr { break-inside:avoid!important; page-break-inside:avoid!important; }
+.gallery-thankyou {
+  margin:22px auto 12px; padding:16px 18px; max-width:720px; text-align:center;
+  border-top:2px solid #b78b35; border-bottom:2px solid #b78b35;
+  color:#80601f; background:#fbf8f0; line-height:1.55;
+}
+.gallery-thankyou strong { display:block; font-size:14px; letter-spacing:.3px; }
+.gallery-thankyou p { margin:5px 0; color:#444; font-size:12px; }
+.gallery-thankyou span { font-size:11px; font-style:italic; color:#666; }
+@media print {
+  .technical-appendix .spec-table,
+  .technical-appendix .spec-table th,
+  .technical-appendix .spec-table td,
+  .technical-appendix .spec-table td *,
+  .technical-appendix .spec-table .field-print-value {
+    font-size:12.5px !important; line-height:1.48 !important;
+  }
+  .technical-appendix .spec-table th,
+  .technical-appendix .spec-table td { padding:8px 10px !important; }
+  .gallery-thankyou { break-inside:avoid; page-break-inside:avoid; margin-top:18px; }
+  .gallery-thankyou strong { font-size:13px; }
+}
+
 </style>
 
 
@@ -835,7 +874,13 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 <figure class="gallery-card" data-gallery="floorFinish"><img id="imgFloor" alt="Sàn cabin"><figcaption><strong>Sàn cabin</strong><span id="capFloor"></span></figcaption></figure>
 <figure class="gallery-card" data-gallery="handrail"><img id="imgHandrail" alt="Tay vịn cabin"><figcaption><strong>Tay vịn cabin</strong><span id="capHandrail"></span></figcaption></figure>
 <figure class="gallery-card" data-gallery="buttonModel"><img id="imgButton" alt="Nút bấm"><figcaption><strong>Nút bấm</strong><span id="capButton"></span></figcaption></figure>
-</div><div class="foot">THANG MÁY ĐỨC ANH · THƯ VIỆN HÌNH ẢNH · Ảnh tham khảo theo cấu hình đã chọn</div>
+</div>
+<div class="gallery-thankyou">
+  <strong>THANG MÁY ĐỨC ANH TRÂN TRỌNG CẢM ƠN QUÝ KHÁCH HÀNG</strong>
+  <p>Cảm ơn Quý khách đã tin tưởng lựa chọn và đồng hành cùng chúng tôi.</p>
+  <span>Kính chúc Quý khách thành công và thịnh vượng!</span>
+</div>
+<div class="foot">THANG MÁY ĐỨC ANH · THƯ VIỆN HÌNH ẢNH · Ảnh tham khảo theo cấu hình đã chọn</div>
 </section>
 <div class="internal screen-only" id="internalPanel"><h3>GIÁ VỐN NỘI BỘ — KHÔNG IN TRÊN BẢN GỬI KHÁCH</h3><p class="note">Đơn giá đầu vào, giá vốn và biên lợi nhuận chỉ phục vụ tính giá nội bộ. Khi xuất PDF, toàn bộ khu vực này được ẩn.</p>
 <div class="checkrow"><input type="checkbox" id="includeFrame"><label for="includeFrame">Bao gồm khung thép (tùy chọn)</label></div>
@@ -1388,6 +1433,7 @@ function buildAppendices(){
  if(!originalAppendixSheet){
   originalAppendixSheet=[...wrap.querySelectorAll('.sheet')].find(el=>el.querySelector('#specQty'));
   if(!originalAppendixSheet)return;
+  originalAppendixSheet.classList.add('technical-appendix');
   pristineAppendixTemplate=originalAppendixSheet.cloneNode(true);
  }
  const gallery=$('imageGallerySheet');
@@ -1408,6 +1454,7 @@ function buildAppendices(){
   const d=g.data||{};
   // Luôn dựng từ dữ liệu của đúng nhóm, không phụ thuộc nhóm đang mở.
   const appendix=pristineAppendixTemplate.cloneNode(true);
+  appendix.classList.add('technical-appendix');
   text(appendix,'specType',d.liftType||'Chưa nhập');
   text(appendix,'specCode','ĐỨC ANH · '+(d.capacity||'Chưa nhập')+' kg · '+(d.stops||'Chưa nhập')+' stop');
   text(appendix,'specQty',calc(g).q+' thang');
