@@ -1123,12 +1123,61 @@ function setQuoteLocked(locked){
  if(unlock)unlock.style.display=quoteLocked?'inline-flex':'none';
  if(status)status.textContent=quoteLocked?'✓ ĐÃ CHỐT: Nội dung báo giá và cấu hình đã được cố định. Xuất PDF sẽ dùng đúng bản đã lưu.':'Chưa chốt dữ liệu. Hãy kiểm tra các nhóm và bấm “Chốt dữ liệu & lưu bản in” trước khi xuất PDF.';
 }
+function validateBeforeFreeze(){
+ const issues=[];
+ const whole=collectWholeForm();
+ const formValue=id=>String(whole[id]?.value??'').trim();
+ const groupLabels={
+  quantity:'Số lượng thang',capacity:'Tải trọng',stops:'Số điểm dừng',speed:'Tốc độ',
+  motor:'Máy kéo',controller:'Tủ điều khiển',doorOpening:'Kiểu mở cửa',doorType:'Mẫu cửa tầng',
+  doorSize:'Kích thước cửa tầng',cabinSize:'Kích thước cabin',leftWall:'Vách hông trái',
+  rightWall:'Vách hông phải',rearWall:'Vách sau cabin',ceiling:'Trần giả / chiếu sáng',
+  floorFinish:'Sàn cabin',handrail:'Tay vịn',buttonModel:'Nút bấm',cableType:'Cáp',
+  cabinRail:'Rail cabin'
+ };
+ if(!formValue('customer'))issues.push('Thông tin công trình: Tên khách hàng / đơn vị');
+ if(!formValue('address'))issues.push('Thông tin công trình: Địa chỉ công trình');
+ groups.forEach((g,index)=>{
+  const d=g.data||{};
+  const prefix=(g.name||('Cấu hình '+(index+1)))+' — ';
+  Object.entries(groupLabels).forEach(([id,label])=>{
+   if($(id) && !String(d[id]??'').trim())issues.push(prefix+label);
+  });
+  const q=Number(d.quantity);
+  if(!Number.isFinite(q)||q<1)issues.push(prefix+'Số lượng phải từ 1 trở lên');
+  const liftPrice=price(d,'overrideLift','costLift');
+  if(!(liftPrice>0))issues.push(prefix+'Giá bán thang (nhập giá bán hoặc giá vốn và biên lợi nhuận)');
+  if(d.includeFrame && !(price(d,'overrideFrame','costFrame')>0))issues.push(prefix+'Giá khung thép (đang bật hạng mục khung thép)');
+  ['doorSize','cabinSize'].forEach(id=>{
+   const custom=String(d[id+'Custom']??'').trim();
+   if(d[id]==='__custom__'&&!custom)issues.push(prefix+(id==='doorSize'?'Kích thước cửa tầng — nội dung tùy chỉnh':'Kích thước cabin — nội dung tùy chỉnh'));
+  });
+ });
+ const total=groups.reduce((sum,g)=>sum+calc(g).total,0);
+ if(!groups.length)issues.push('Chưa có cấu hình thang nào');
+ if(!(total>0))issues.push('Tổng giá bán phải lớn hơn 0');
+ return [...new Set(issues)];
+}
 function freezeQuote(){
  if(quoteLocked)return;
  snapshot();
  if(typeof window.syncAll==='function')window.syncAll();
  snapshot();
- frozenSnapshot={version:1,createdAt:new Date().toISOString(),fields:collectWholeForm(),groups:JSON.parse(JSON.stringify(groups)),active,nextId};
+ const issues=validateBeforeFreeze();
+ if(issues.length){
+  const message='CHƯA THỂ CHỐT DỮ LIỆU. Vui lòng bổ sung các thông tin bắt buộc sau:\\n\\n• '+issues.join('\\n• ')+'\\n\\nSau khi nhập đủ, hãy bấm chốt dữ liệu lại.';
+  const status=$('labFreezeStatus');
+  if(status)status.textContent='⚠ Chưa thể chốt: còn '+issues.length+' mục bắt buộc cần bổ sung.';
+  alert(message);
+  const first=issues[0];
+  const idMap={'Tên khách hàng / đơn vị':'customer','Địa chỉ công trình':'address'};
+  let target=null;
+  for(const [label,id] of Object.entries(idMap)){if(first.includes(label)){target=$(id);break;}}
+  if(!target){const match=first.match(/— (.+)$/);if(match){const labels={};Object.entries({quantity:'Số lượng thang',capacity:'Tải trọng',stops:'Số điểm dừng',speed:'Tốc độ',motor:'Máy kéo',controller:'Tủ điều khiển',doorOpening:'Kiểu mở cửa',doorType:'Mẫu cửa tầng',doorSize:'Kích thước cửa tầng',cabinSize:'Kích thước cabin',leftWall:'Vách hông trái',rightWall:'Vách hông phải',rearWall:'Vách sau cabin',ceiling:'Trần giả / chiếu sáng',floorFinish:'Sàn cabin',handrail:'Tay vịn',buttonModel:'Nút bấm',cableType:'Cáp',cabinRail:'Rail cabin'}).forEach(([id,l])=>labels[l]=id);const id=labels[match[1]];if(id)target=$(id);}}
+  if(target){target.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>target.focus?.(),250);}
+  return;
+ }
+ frozenSnapshot={version:2,createdAt:new Date().toISOString(),fields:collectWholeForm(),groups:JSON.parse(JSON.stringify(groups)),active,nextId};
  try{localStorage.setItem(FREEZE_STORE,JSON.stringify(frozenSnapshot));}
  catch(e){alert('Không thể lưu bản chốt trên thiết bị này. Hãy kiểm tra dung lượng trình duyệt rồi thử lại.');return;}
  setQuoteLocked(true);
