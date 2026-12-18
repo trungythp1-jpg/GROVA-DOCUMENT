@@ -860,7 +860,7 @@ function quotePrintNow(){
 })();
 </script>
 <script>
-const $=id=>document.getElementById(id);const money=n=>Math.round(Number(n)||0).toLocaleString('vi-VN')+' đ';const parseMoney=v=>Number(String(v??'').replace(/[^0-9-]/g,''))||0;const num=id=>Math.max(0,parseMoney($(id)?.value));const val=id=>($(id).value||'').trim();
+const $=id=>document.getElementById(id);const money=n=>Math.round(Number(n)||0).toLocaleString('vi-VN')+' đ';const parseMoney=v=>Number(String(v??'').replace(/[^0-9-]/g,''))||0;const num=id=>Math.max(0,parseMoney($(id)?.value));const val=id=>(String($(id)?.value??'')).trim();
 
 const customizableSelectIds=['liftType','machineRoom','motor','controller','doorOpening','doorType','ceiling','floorFinish','handrail','counterweight','cableType','cabinRail','counterweightRail'];
 function setupCustomChoices(){
