@@ -241,6 +241,55 @@ header.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .signatures .signature-space{height:24mm!important;min-height:24mm!important}
   .signatures .contract-sign-name{min-height:6mm!important}
 }
+
+/* GROVA PDF LAYOUT — authoritative A4 print profile for desktop and mobile browsers.
+   Printable area: A4 210×297mm with margins 20mm / 15mm / 20mm / 27mm. */
+@page { size: A4 portrait; margin: 20mm 15mm 20mm 27mm; }
+@media print {
+  html, body {
+    width:168mm!important; min-width:168mm!important; max-width:168mm!important;
+    margin:0!important; padding:0!important; background:#fff!important; color:#000!important;
+    font-family:"Times New Roman",Times,serif!important; font-size:11.5pt!important;
+    line-height:1.25!important; -webkit-print-color-adjust:exact!important; print-color-adjust:exact!important;
+  }
+  .toolbar,.entry-panel,.contract-sign-modal,.contract-sign-action,.no-print {display:none!important}
+  .wrap,#contract,#contract.wrap {
+    display:block!important; width:168mm!important; min-width:168mm!important; max-width:168mm!important;
+    margin:0!important; padding:0!important; height:auto!important; min-height:0!important;
+    max-height:none!important; overflow:visible!important;
+  }
+  #contract>.sheet,.sheet {
+    display:block!important; position:relative!important; width:168mm!important;
+    min-width:168mm!important; max-width:168mm!important; min-height:0!important;
+    height:auto!important; max-height:none!important; margin:0!important; padding:0!important;
+    box-sizing:border-box!important; box-shadow:none!important; overflow:visible!important;
+    break-after:auto!important; page-break-after:auto!important;
+    break-before:auto!important; page-break-before:auto!important;
+  }
+  .sheet.cover {
+    height:257mm!important; min-height:257mm!important; max-height:257mm!important;
+    padding:10mm!important; border:3px double #9a854c!important; overflow:hidden!important;
+    break-after:page!important; page-break-after:always!important;
+  }
+  .spec-start {break-before:page!important;page-break-before:always!important;break-after:avoid!important;page-break-after:avoid!important}
+  .sheet:last-child,#contract>.sheet:last-child {break-after:auto!important;page-break-after:auto!important;margin-bottom:0!important}
+  .party-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  table {width:100%!important;max-width:100%!important;border-collapse:collapse!important;table-layout:fixed}
+  th,td {overflow-wrap:anywhere!important;word-break:normal!important}
+  .spec-table tr,.party-card,.signatures,.library-picker,.contract-sign-slot {
+    break-inside:avoid!important;page-break-inside:avoid!important;
+  }
+  img {max-width:100%!important}
+  .chosen-photo,.spec-table .chosen-photo {
+    width:auto!important;max-width:100%!important;height:22mm!important;max-height:22mm!important;object-fit:contain!important;
+  }
+  .brand-logo {width:112px!important;height:34px!important}
+  .footer {left:0!important;right:0!important}
+  .sheet:not(.cover) .footer {display:none!important}
+  .signatures {margin-top:8mm!important;gap:12mm!important}
+  .signatures .signature-space {height:24mm!important;min-height:24mm!important}
+}
+
 </style>
 </head>
 <body>
