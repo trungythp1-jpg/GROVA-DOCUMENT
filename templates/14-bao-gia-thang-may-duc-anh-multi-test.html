@@ -1252,6 +1252,7 @@ function refreshSummary(){
  buildQuoteRows();
 }
 function render(){
+ syncGroupNames();
  const tabs=$('labGroupTabs');tabs.innerHTML='';
  groups.forEach(g=>{const w=document.createElement('div');w.className='lab-group';const b=document.createElement('button');b.type='button';b.className=g.id===active?'active':'secondary';b.textContent=g.name;b.addEventListener('click',()=>{if(g.id===active)return;snapshot();active=g.id;restore(g.data);render();});const small=document.createElement('small');small.textContent='×'+calc(g).q;w.append(b,small);tabs.append(w);});
  refreshSummary();
