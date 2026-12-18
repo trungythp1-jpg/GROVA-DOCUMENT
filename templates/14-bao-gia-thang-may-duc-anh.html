@@ -9,7 +9,7 @@
 @media print{
  @page{size:A4;margin:10mm 11mm}
  html,body{width:100%;margin:0!important;padding:0!important;background:#fff!important;font-size:11px;line-height:1.36;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .toolbar,.screen-only,.internal{display:none!important}
+ .toolbar,.screen-only,.internal,.payment-screen-only{display:none!important}
  .wrap{width:100%;max-width:none;margin:0;padding:0}
  .sheet{width:100%;padding:0;margin:0;box-shadow:none;background:#fff;break-after:page;page-break-after:always}
  .sheet:last-of-type{break-after:auto;page-break-after:auto}
@@ -534,7 +534,7 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
   }
   #imageGallerySheet .note { margin-top: 7px !important; font-size: 8px !important; line-height: 1.2 !important; }
   #imageGallerySheet .foot { margin-top: 6px !important; padding-top: 4px !important; font-size: 7px !important; }
-  #imageGallerySheet + .sheet { display: none !important; }
+  /* Each generated gallery sheet belongs to its own group and must remain printable. */
 }
 
 /* PRINT PAGINATION FIX: keep quote configuration and pricing sections intact */
@@ -643,6 +643,78 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
     line-height: 1.25 !important;
   }
 }
+\n.payment-editor{display:grid;gap:7px;margin:8px 0}.payment-screen-only{display:block}.installment-row{display:grid;grid-template-columns:58px minmax(120px,1fr) minmax(150px,1.5fr);gap:7px;align-items:center}.installment-row label{font-weight:700;color:#58645e}.installment-row input{width:100%;min-width:0;padding:8px;border:1px solid #cfd8d2;border-radius:5px;font:inherit}.installment-row input[type=number]{text-align:right}@media(max-width:560px){.installment-row{grid-template-columns:52px 1fr}.installment-row .installment-note{grid-column:2}}\n
+/* Internal cost panel: compact, touch-friendly layout */
+#internalPanel{padding:16px;border:1px solid #d9dfda;border-radius:12px;background:#f8faf8}
+#internalPanel>h3{font-size:15px;line-height:1.35;margin:0 0 6px}
+#internalPanel>.note{font-size:12px;line-height:1.45;margin:0 0 12px}
+#internalPanel .checkrow{padding:10px 12px;margin:0 0 12px;background:#fff;border:1px solid #dfe5e0;border-radius:9px}
+#internalPanel .cost-section{padding:12px;margin-top:10px;background:#fff;border:1px solid #e2e7e3;border-radius:10px}
+#internalPanel .cost-section-title{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px;color:#58645e;font-size:12px;font-weight:800}
+#internalPanel .cost-section-title span{font-size:10px;font-weight:600;color:#858d88}
+#internalPanel .cost-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#internalPanel .field{min-width:0}
+#internalPanel .field label{font-size:10px;line-height:1.35;min-height:27px;margin-bottom:5px}
+#internalPanel .field input{width:100%;min-width:0;height:42px;padding:9px 10px;border:1px solid #d9dfda;border-radius:8px;font-size:14px;background:#fbfcfb}
+#internalPanel .cost-grid-margin{grid-template-columns:minmax(110px, .8fr) 1.5fr;align-items:center}
+#internalPanel .cost-help{margin:0;color:#6e7771;font-size:11px;line-height:1.45}
+#internalPanel .totals{width:100%;margin-top:12px;padding:10px 12px;background:#fff;border-radius:10px}
+#internalPanel .totals .line{font-size:13px;gap:10px}
+#internalPanel .totals .line strong{white-space:nowrap}
+@media(max-width:650px){#internalPanel{padding:12px}#internalPanel .cost-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#internalPanel .cost-grid-margin{grid-template-columns: minmax(100px,.8fr) 1.2fr}#internalPanel .field label{font-size:9px;min-height:25px}#internalPanel .field input{height:40px;font-size:14px;padding:8px}#internalPanel .totals .line{font-size:12px}}
+
+@media print{.spec-table tr.print-empty-row{display:none!important}}
+
+/* GROVA PRINT FIX: preserve every group's image gallery and emphasize client identity */
+@media print {
+  /* The type/quantity selector is internal workflow UI, not customer-facing quote content. */
+  .multi-group-meta { display:none !important; }
+
+  /* Give the customer's details a clear visual hierarchy on page one. */
+  .wrap > .sheet:first-child > .grid .field:has(#customer),
+  .wrap > .sheet:first-child > .grid .field:has(#phone),
+  .wrap > .sheet:first-child > .grid .field:has(#address) {
+    background:#f8f4e9 !important;
+    border:1px solid #d8c79e !important;
+    border-left:3px solid #8b6a25 !important;
+    border-radius:6px !important;
+    padding:7px 9px !important;
+    min-height:42px !important;
+  }
+  .wrap > .sheet:first-child > .grid .field:has(#customer) label,
+  .wrap > .sheet:first-child > .grid .field:has(#phone) label,
+  .wrap > .sheet:first-child > .grid .field:has(#address) label {
+    color:#76591f !important;
+    font-size:9px !important;
+    font-weight:800 !important;
+    letter-spacing:.35px !important;
+    margin-bottom:3px !important;
+  }
+  .wrap > .sheet:first-child > .grid .field:has(#customer) input,
+  .wrap > .sheet:first-child > .grid .field:has(#phone) input,
+  .wrap > .sheet:first-child > .grid .field:has(#address) input,
+  .wrap > .sheet:first-child > .grid .field:has(#customer) .field-print-value,
+  .wrap > .sheet:first-child > .grid .field:has(#phone) .field-print-value,
+  .wrap > .sheet:first-child > .grid .field:has(#address) .field-print-value {
+    color:#242424 !important;
+    font-size:12px !important;
+    font-weight:700 !important;
+    line-height:1.3 !important;
+  }
+
+  /* Every group's gallery is a full, independent printable page. */
+  #imageGallerySheet,
+  .multi-generated-gallery {
+    display:block !important;
+    break-before:page !important;
+    page-break-before:always !important;
+    break-inside:avoid-page !important;
+    page-break-inside:avoid !important;
+    break-after:page !important;
+    page-break-after:always !important;
+  }
+  .multi-generated-gallery .gallery-grid { break-inside:avoid-page !important; }
+}
 </style>
 
 
@@ -677,7 +749,7 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 </div>
 <div class="section"><h2>01 · Cấu hình công trình</h2><div class="grid">
 <div class="field"><label>Tải trọng (kg)</label><input id="capacity" type="number" value="350"></div><div class="field"><label>Số tầng / stop</label><input id="stops" type="number" value="4"></div>
-<div class="field"><label>Tốc độ (m/phút)</label><input id="speed" type="number" value="40"></div><div class="field"><label>Số cửa tầng</label><input id="doors" type="number" value="4"></div>
+<div class="field"><label>Tốc độ (m/phút)</label><input id="speed" type="number" value="60"></div><div class="field"><label>Số cửa tầng</label><input id="doors" type="number" value="4"></div>
 <div class="field"><label>Hố thang rộng (mm)</label><input id="shaftW" type="number" placeholder="Nhập theo bản vẽ"></div><div class="field"><label>Hố thang sâu (mm)</label><input id="shaftD" type="number" placeholder="Nhập theo bản vẽ"></div>
 <div class="field"><label>PIT (mm)</label><input id="pit" type="number" placeholder="Nhập theo bản vẽ"></div><div class="field"><label>OH (mm)</label><input id="oh" type="number" placeholder="Nhập theo bản vẽ"></div>
 <div class="field"><label>Phòng máy</label><select id="machineRoom"><option>Không phòng máy</option><option>Có phòng máy</option></select></div>
@@ -690,19 +762,20 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 <div class="totals"><div class="line"><span>Tạm tính</span><strong id="subtotal">0 đ</strong></div><div class="line"><span>VAT <select id="vatRate" style="border:0;background:transparent;font:inherit;color:inherit"><option value="0">0%</option><option value="5">5%</option><option value="8">8%</option><option value="10">10%</option></select></span><strong id="vatAmount">0 đ</strong></div><div class="line grand"><span>TỔNG THANH TOÁN</span><span id="grandTotal">0 đ</span></div></div><div class="amount-words"><strong>Bằng chữ:</strong> <span id="words">Không đồng.</span></div>
 </div>
 <div class="section scope-section"><h2>03 · Phạm vi cung cấp</h2><div class="field"><textarea id="scope" rows="4">Khảo sát và tư vấn cấu hình; thiết kế bản vẽ kỹ thuật theo thông số công trình; cung cấp thiết bị theo phụ lục kỹ thuật; vận chuyển đến công trình; lắp đặt, hiệu chỉnh và bàn giao theo phạm vi được xác nhận trong hợp đồng.</textarea></div><div class="field keep" style="margin-top:10px"><label>Hạng mục không bao gồm / khách hàng chuẩn bị</label><textarea id="exclusions" rows="3">Xây dựng hố thang và hoàn thiện xây dựng; nguồn điện cấp đến vị trí theo yêu cầu kỹ thuật; các hạng mục ngoài phạm vi nêu trong báo giá, trừ khi được ghi rõ là đã bao gồm.</textarea></div></div>
-<div class="section"><h2>04 · Điều khoản thương mại</h2><div class="grid"><div class="field"><label>Tiến độ dự kiến</label><input id="leadTime" placeholder="Ví dụ: theo tiến độ hợp đồng"></div><div class="field"><label>Hiệu lực báo giá</label><input id="validity" value="15 ngày kể từ ngày báo giá"></div><div class="field payment-field" style="grid-column:1/-1"><label>Phương án thanh toán</label><select id="paymentPlan"><option value="3">Chia 3 đợt</option><option value="4">Chia 4 đợt</option></select><label style="margin-top:6px">Nội dung thanh toán</label><textarea id="payment" rows="5"></textarea><div id="paymentValidation" class="payment-validation" role="status" aria-live="polite"></div></div><div class="field"><label>Bảo hành</label><textarea id="warranty" rows="3">Theo điều kiện và thời hạn ghi trong hợp đồng ký kết.</textarea></div></div><div class="signature"><div><strong>ĐẠI DIỆN KHÁCH HÀNG</strong><br>(Ký, ghi rõ họ tên)</div><div><strong>ĐẠI DIỆN THANG MÁY ĐỨC ANH</strong><br>(Ký, ghi rõ họ tên)</div></div><div class="foot">THANG MÁY ĐỨC ANH · BÁO GIÁ THANG MÁY · Giá và phạm vi có hiệu lực theo báo giá được Đức Anh xác nhận</div></div>
+<div class="section"><h2>04 · Điều khoản thương mại</h2><div class="grid"><div class="field"><label>Tiến độ dự kiến</label><input id="leadTime" placeholder="Ví dụ: theo tiến độ hợp đồng"></div><div class="field"><label>Hiệu lực báo giá</label><input id="validity" value="15 ngày kể từ ngày báo giá"></div><div class="field payment-field" style="grid-column:1/-1"><label>Phương án thanh toán</label><select id="paymentPlan"><option value="3">Chia 3 đợt</option><option value="4">Chia 4 đợt</option></select><label class="payment-screen-only" style="margin-top:8px">Cách lập lịch thanh toán</label><select class="payment-screen-only" id="paymentMode"><option value="auto">Theo tỷ lệ quy định (35/60/5 hoặc 10/25/60/5)</option><option value="manual">Chủ động nhập số tiền từng đợt</option></select><div class="payment-screen-only" id="paymentEditor"></div><label style="margin-top:6px">Nội dung thanh toán</label><textarea id="payment" rows="5"></textarea><div id="paymentValidation" class="payment-validation" role="status" aria-live="polite"></div></div><div class="field"><label>Bảo hành</label><textarea id="warranty" rows="3">Theo điều kiện và thời hạn ghi trong hợp đồng ký kết.</textarea></div></div><div class="signature"><div><strong>ĐẠI DIỆN KHÁCH HÀNG</strong><br>(Ký, ghi rõ họ tên)</div><div><strong>ĐẠI DIỆN THANG MÁY ĐỨC ANH</strong><br>(Ký, ghi rõ họ tên)</div></div><div class="foot">THANG MÁY ĐỨC ANH · BÁO GIÁ THANG MÁY · Giá và phạm vi có hiệu lực theo báo giá được Đức Anh xác nhận</div></div>
 </section>
 <section class="sheet">
 <header class="brand"><div class="brand-left"><img class="brand-logo" src="../data/Logo-DucAnh.png" alt="Thang Máy Đức Anh"><div class="tagline">PHỤ LỤC KỸ THUẬT</div></div><div class="company"><strong id="appendixQuoteNo">BÁO GIÁ</strong><br><span id="appendixCustomer">Khách hàng</span></div></header>
 <div class="hero" style="padding-bottom:10px"><h1>PHỤ LỤC ĐẶC TÍNH KỸ THUẬT</h1><p>Thông số cấu hình dự kiến — chốt theo bản vẽ và hồ sơ kỹ thuật được duyệt</p></div>
 <div class="section"><h2>05 · Đặc tính chung</h2><div class="table-wrap"><table class="spec-table"><tbody>
-<tr><td>Loại thang</td><td id="specType">Thang khách</td></tr><tr><td>Mã cấu hình</td><td id="specCode">ĐỨC ANH · 350 kg · 4 stop</td></tr><tr><td>Số lượng</td><td id="specQty">1 thang</td></tr><tr><td>Tải trọng</td><td id="specCapacity">350 kg</td></tr><tr><td>Tốc độ</td><td id="specSpeed">40 m/phút</td></tr><tr><td>Số tầng / điểm dừng</td><td id="specStops">4 stop</td></tr><tr><td>Số cửa tầng</td><td id="specDoors">4 cửa</td></tr><tr><td>Phòng máy</td><td id="specRoom">Không phòng máy</td></tr><tr><td>Kích thước hố thang</td><td id="specShaft">Chưa nhập</td></tr><tr><td>PIT / OH</td><td id="specPitOh">Chưa nhập</td></tr><tr><td>Nguồn điện</td><td><input id="power" value="3 pha, 380 VAC, 50 Hz (xác nhận theo cấu hình thiết bị)" style="width:100%;border:0;background:transparent;font:inherit"></td></tr>
-<tr><td>Poid đối trọng</td><td><select id="counterweight"><option value="Bê tông">Bê tông</option><option value="Thép">Thép</option></select></td></tr>
+<tr><td>Loại thang</td><td id="specType">Thang khách</td></tr><tr><td>Mã cấu hình</td><td id="specCode">ĐỨC ANH · 350 kg · 4 stop</td></tr><tr><td>Số lượng</td><td id="specQty">1 thang</td></tr><tr><td>Tải trọng</td><td id="specCapacity">350 kg</td></tr><tr><td>Tốc độ</td><td id="specSpeed">40 m/phút</td></tr><tr><td>Số tầng / điểm dừng</td><td id="specStops">4 stop</td></tr><tr><td>Số cửa tầng</td><td id="specDoors">4 cửa</td></tr><tr><td>Kiểu mở cửa</td><td id="specDoorOpening">Cửa mở tâm</td></tr><tr><td>Phòng máy</td><td id="specRoom">Không phòng máy</td></tr><tr><td>Kích thước hố thang</td><td id="specShaft">Chưa nhập</td></tr><tr><td>PIT / OH</td><td id="specPitOh">Chưa nhập</td></tr><tr><td>Nguồn điện</td><td><input id="power" value="3 pha, 380 VAC, 50 Hz (xác nhận theo cấu hình thiết bị)" style="width:100%;border:0;background:transparent;font:inherit"></td></tr>
+<tr><td>Poid đối trọng</td><td><select id="counterweight"><option value="Bê tông" selected>Bê tông</option><option value="Thép">Thép</option></select></td></tr><tr><td>Vị trí đối trọng</td><td><select id="counterweightPosition"><option value="Đằng sau" selected>Đằng sau</option><option value="Bên hông">Bên hông</option></select></td></tr>
 </tbody></table></div></div>
 <div class="section"><h2>06 · Thiết bị chính & hoàn thiện</h2><div class="table-wrap"><table class="spec-table"><tbody>
 <tr><td>Máy kéo</td><td><select id="motor"><option value="faxi">Faxi không hộp số</option><option value="torin">Torin</option><option value="montanari">Montanari MGV25S</option><option value="ziehl-abegg">Ziehl-Abegg</option><option value="custom">Khác / theo duyệt</option></select></td></tr>
 <tr><td>Xuất xứ máy kéo</td><td><input id="motorOrigin" value="Theo chứng từ nhà sản xuất"></td></tr>
 <tr><td>Tủ điều khiển</td><td><select id="controller"><option value="nice-3000">Nice 3000</option><option value="step">Step AS380</option><option value="custom">Khác / theo duyệt</option></select></td></tr>
+<tr><td>Kiểu mở cửa</td><td><select id="doorOpening"><option value="Cửa mở tâm">Cửa mở tâm</option><option value="Cửa mở lùa">Cửa mở lùa</option><option value="Cửa mở tâm 4 cánh">Cửa mở tâm 4 cánh</option><option value="Cửa mở lùa 4 cánh">Cửa mở lùa 4 cánh</option><option value="__custom__">Nhập tay</option></select><input id="doorOpeningCustom" class="custom-choice-input" placeholder="Nhập kiểu mở cửa" style="display:none;margin-top:7px;width:100%"></td></tr>
 <tr><td>Mẫu cửa tầng</td><td><select id="doorType"><option value="cua-tang-inox-guong-trang">Mẫu 001 · Inox gương trắng</option><option value="cua-tang-inox-guong-vang">Mẫu 002 · Inox gương vàng</option><option value="cua-tang-kinh-nep-inox-guong-trang">Mẫu 003 · Cửa kính nẹp inox gương trắng</option><option value="cua-tang-inox-matte">Inox mờ</option><option value="cua-tang-inox-xuoc-vang">Inox xước vàng</option><option value="cua-tang-kinh-khung-vang">Cửa kính khung vàng</option><option value="custom">Khác / theo duyệt</option></select></td></tr>
 <tr><td>Kích thước cửa (rộng × cao)</td><td><input id="doorSize" placeholder="Nhập theo bản vẽ được duyệt"></td></tr>
 <tr><td>Kích thước cabin (rộng × sâu × cao)</td><td><input id="cabinSize" placeholder="Nhập theo bản vẽ được duyệt"></td></tr>
@@ -721,8 +794,8 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 <tr><td>Xuất xứ rail đối trọng</td><td><input id="counterweightRailOrigin" value="Trung Quốc" placeholder="Nhập xuất xứ rail đối trọng"></td></tr>
 <tr><td>Thiết bị an toàn</td><td><textarea id="safety" rows="2">Photocell cửa, hệ thống cứu hộ / liên lạc khẩn cấp, chuông báo quá tải và các thiết bị an toàn theo cấu hình được duyệt.</textarea></td></tr>
 <tr><td>Ghi chú kỹ thuật</td><td><textarea id="technicalNotes" rows="3" placeholder="Ghi chú hoặc yêu cầu riêng của công trình"></textarea></td></tr>
-</tbody></table></div><p class="note">Mẫu ảnh chỉ mang tính tham khảo theo lựa chọn hiện tại. Kích thước và cấu hình cuối cùng phải theo bản vẽ, hồ sơ kỹ thuật và xác nhận của hai bên.</p></div>
-<div class="foot">THANG MÁY ĐỨC ANH · PHỤ LỤC KỸ THUẬT · Tài liệu dự thảo, cấu hình cuối cùng theo hồ sơ được duyệt</div>
+</tbody></table></div></div>
+<div class="foot">THANG MÁY ĐỨC ANH · PHỤ LỤC KỸ THUẬT</div>
 </section>
 <section class="sheet" id="imageGallerySheet">
 <header class="brand"><div class="brand-left"><img class="brand-logo" src="../data/Logo-DucAnh.png" alt="Thang Máy Đức Anh"><div class="tagline">THƯ VIỆN HÌNH ẢNH CẤU HÌNH</div></div><div class="company"><strong>BÁO GIÁ</strong><br><span id="galleryCustomer">Khách hàng</span></div></header>
@@ -735,11 +808,11 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 <figure class="gallery-card" data-gallery="floorFinish"><img id="imgFloor" alt="Sàn cabin"><figcaption><strong>Sàn cabin</strong><span id="capFloor"></span></figcaption></figure>
 <figure class="gallery-card" data-gallery="handrail"><img id="imgHandrail" alt="Tay vịn cabin"><figcaption><strong>Tay vịn cabin</strong><span id="capHandrail"></span></figcaption></figure>
 <figure class="gallery-card" data-gallery="buttonModel"><img id="imgButton" alt="Nút bấm"><figcaption><strong>Nút bấm</strong><span id="capButton"></span></figcaption></figure>
-</div><p class="note" style="margin-top:12px">Hình ảnh minh họa lựa chọn. Mẫu mã, màu sắc và thông số cuối cùng cần được xác nhận trước khi sản xuất/lắp đặt.</p><div class="foot">THANG MÁY ĐỨC ANH · THƯ VIỆN HÌNH ẢNH · Ảnh tham khảo theo cấu hình đã chọn</div>
+</div><div class="foot">THANG MÁY ĐỨC ANH · THƯ VIỆN HÌNH ẢNH · Ảnh tham khảo theo cấu hình đã chọn</div>
 </section>
 <div class="internal screen-only" id="internalPanel"><h3>GIÁ VỐN NỘI BỘ — KHÔNG IN TRÊN BẢN GỬI KHÁCH</h3><p class="note">Đơn giá đầu vào, giá vốn và biên lợi nhuận chỉ phục vụ tính giá nội bộ. Khi xuất PDF, toàn bộ khu vực này được ẩn.</p>
 <div class="checkrow"><input type="checkbox" id="includeFrame"><label for="includeFrame">Bao gồm khung thép (tùy chọn)</label></div>
-<div class="cost-grid"><div class="field"><label>Giá vốn thang máy / bộ (VNĐ)</label><input id="costLift" type="number" min="0" value="0"></div><div class="field"><label>Giá vốn khung thép / bộ (VNĐ)</label><input id="costFrame" type="number" min="0" value="0"></div><div class="field"><label>Chi phí bổ sung / bộ (VNĐ)</label><input id="costExtra" type="number" min="0" value="0"></div><div class="field"><label>Tên hạng mục bổ sung</label><input id="extraLabel" placeholder="Ví dụ: hoàn thiện / hạng mục khác"></div><div class="field"><label>Biên lợi nhuận mục tiêu (%)</label><input id="margin" type="number" min="0" max="90" step="0.1" value="0"></div><div class="field"><label>Giá bán thang máy override (VNĐ, tùy chọn)</label><input id="overrideLift" type="number" min="0" placeholder="Để trống = tự tính"></div><div class="field"><label>Giá bán khung thép override (VNĐ, tùy chọn)</label><input id="overrideFrame" type="number" min="0" placeholder="Để trống = tự tính"></div><div class="field"><label>Giá bán hạng mục bổ sung override (VNĐ)</label><input id="overrideExtra" type="number" min="0" placeholder="Để trống = tự tính"></div><div class="field"><label>Đơn giá đầu vào</label><div class="note">Không xuất hiện trong PDF khách hàng.</div></div></div>
+<div class="cost-section"><div class="cost-section-title">01 · Giá vốn đầu vào <span>VNĐ / bộ thang</span></div><div class="cost-grid"><div class="field"><label>Giá vốn thang máy</label><input id="costLift" type="number" min="0" value="0" inputmode="numeric"></div><div class="field"><label>Giá vốn khung thép</label><input id="costFrame" type="number" min="0" value="0" inputmode="numeric"></div><div class="field"><label>Chi phí bổ sung</label><input id="costExtra" type="number" min="0" value="0" inputmode="numeric"></div><div class="field"><label>Tên hạng mục bổ sung</label><input id="extraLabel" placeholder="VD: hoàn thiện"></div></div></div><div class="cost-section"><div class="cost-section-title">02 · Chính sách lợi nhuận <span>%</span></div><div class="cost-grid cost-grid-margin"><div class="field"><label>Biên lợi nhuận mục tiêu</label><input id="margin" type="number" min="0" max="90" step="0.1" value="0" inputmode="decimal"></div><p class="cost-help">Để trống giá bán tùy chỉnh bên dưới để hệ thống tự tính theo giá vốn và biên lợi nhuận.</p></div></div><div class="cost-section"><div class="cost-section-title">03 · Giá bán tùy chỉnh <span>Không bắt buộc</span></div><div class="cost-grid"><div class="field"><label>Giá bán thang máy</label><input id="overrideLift" type="number" min="0" placeholder="Tự tính" inputmode="numeric"></div><div class="field"><label>Giá bán khung thép</label><input id="overrideFrame" type="number" min="0" placeholder="Tự tính" inputmode="numeric"></div><div class="field"><label>Giá bán hạng mục bổ sung</label><input id="overrideExtra" type="number" min="0" placeholder="Tự tính" inputmode="numeric"></div></div></div>
 <div class="totals"><div class="line"><span>Tổng giá vốn nội bộ</span><strong id="internalCost">0 đ</strong></div><div class="line"><span>Giá bán đề xuất trước VAT</span><strong id="internalSale">0 đ</strong></div><div class="line"><span>Lợi nhuận gộp dự kiến</span><strong id="internalProfit">0 đ</strong></div></div></div>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -760,12 +833,18 @@ function quotePrintNow(){
     return;
   }
 
-  // Keep window.print() in the original tap/click call stack for iPad Safari.
-  // A preparation error must not silently prevent the native print dialog.
+  // Build the multi-group print document exactly once, directly in the
+  // user's click call stack. Do not rebuild again from beforeprint on iOS Safari.
   try {
+    if(typeof window.prepareMultiGroupQuote==='function') {
+      var prepared=window.prepareMultiGroupQuote();
+      if(prepared===false) return;
+    }
     if(typeof window.printPrepare==='function') window.printPrepare();
   } catch(error) {
     console.error('GROVA quote print preparation failed:', error);
+    alert('Không thể chuẩn bị bản in. Dữ liệu đã chốt vẫn được giữ nguyên.\\n\\nChi tiết: '+(error&&error.message?error.message:'Lỗi không xác định')+'\\n\\nVui lòng gửi ảnh thông báo này để xử lý đúng lỗi.');
+    return;
   }
 
   try {
@@ -834,9 +913,9 @@ function quotePrintNow(){
 })();
 </script>
 <script>
-const $=id=>document.getElementById(id);const money=n=>Math.round(Number(n)||0).toLocaleString('vi-VN')+' đ';const num=id=>Math.max(0,Number($(id).value)||0);const val=id=>($(id).value||'').trim();
+const $=id=>document.getElementById(id);const money=n=>Math.round(Number(n)||0).toLocaleString('vi-VN')+' đ';const parseMoney=v=>Number(String(v??'').replace(/[^0-9-]/g,''))||0;const num=id=>Math.max(0,parseMoney($(id)?.value));const val=id=>(String($(id)?.value??'')).trim();
 
-const customizableSelectIds=['liftType','machineRoom','motor','controller','doorType','ceiling','floorFinish','handrail','counterweight','cableType','cabinRail','counterweightRail'];
+const customizableSelectIds=['liftType','machineRoom','motor','controller','doorOpening','doorType','ceiling','floorFinish','handrail','counterweight','cableType','cabinRail','counterweightRail'];
 function setupCustomChoices(){
   customizableSelectIds.forEach(id=>{
     const el=$(id); if(!el || el.dataset.customReady) return;
@@ -848,7 +927,7 @@ function setupCustomChoices(){
     const sync=()=>{
       const custom=el.value==='__custom__';
       manual.classList.toggle('active',custom);
-      print.textContent=custom?(manual.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');
+      print.textContent=custom?(manual.value.trim()||''):(el.options[el.selectedIndex]?.text||'');
     };
     el.addEventListener('change',sync); manual.addEventListener('input',sync); sync();
   });
@@ -877,63 +956,120 @@ function updateGallery(){
 }
 function spellNumber(n){n=Math.round(Number(n)||0);if(n===0)return'Không đồng.';const d=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];function block(x){let s='';let h=Math.floor(x/100),t=Math.floor(x%100/10),u=x%10;if(h)s+=d[h]+' trăm';else if(t||u)s+='không trăm';if(t>1)s+=' '+d[t]+' mươi'+(u===1?' mốt':u===5?' lăm':u?' '+d[u]:'');else if(t===1)s+=' mười'+(u===5?' lăm':u?' '+d[u]:'');else if(u)s+=' '+(h||t?(u===5?'lăm':d[u]):d[u]);return s.trim()}let units=['',' nghìn',' triệu',' tỷ',' nghìn tỷ'];let parts=[],i=0;while(n>0&&i<units.length){let b=n%1000;if(b)parts.unshift(block(b)+units[i]);n=Math.floor(n/1000);i++}return parts.join(' ').replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase())+' đồng.'}
 function price(cost){let m=Math.min(90,num('margin'))/100;return cost>0?(m===0?cost:cost/(1-m)):0}
+function paymentTotal(){return Number(String($('grandTotal')?.textContent||'0').replace(/[^0-9]/g,''))||0}
+function paymentRows(){return [...document.querySelectorAll('.installment-amount')]}
+function renderPaymentRows(reset=false){
+ const host=$('paymentEditor');if(!host)return;
+ const count=Number($('paymentPlan')?.value)||3,total=paymentTotal(),mode=$('paymentMode')?.value||'auto';
+ let old=paymentRows().map(e=>Number(e.value)||0);
+ if(reset||old.length!==count||mode==='auto'){
+   const rates=count===3?[35,60,5]:count===4?[10,25,60,5]:[];
+   if(rates.length){
+     let allocated=0;
+     old=rates.map((rate,i)=>{const amount=i===rates.length-1?total-allocated:Math.round(total*rate/100);allocated+=amount;return amount;});
+   }else{
+     const base=Math.floor(total/count);old=Array.from({length:count},(_,i)=>i===count-1?total-base*(count-1):base);
+   }
+ }
+ host.innerHTML='';
+ for(let i=0;i<count;i++){
+   const row=document.createElement('div');row.className='installment-row';
+   const label=document.createElement('label');label.textContent='Đợt '+(i+1);
+   const input=document.createElement('input');input.type='number';input.min='0';input.step='1000';input.className='installment-amount';input.inputMode='numeric';input.value=old[i]||0;input.setAttribute('aria-label','Số tiền đợt '+(i+1));
+   const note=document.createElement('input');note.type='text';note.className='installment-note';note.placeholder='Điều kiện thanh toán đợt '+(i+1);const notes=count===3?['Sau khi ký HĐ','Sau khi hàng về chân công trình','Sau khi hoàn thiện, bàn giao và đưa thang vào sử dụng']:['Sau khi ký HĐ','Theo tiến độ cung cấp/chuẩn bị hàng','Sau khi hàng về chân công trình','Sau khi hoàn thiện, bàn giao và đưa thang vào sử dụng'];note.value=notes[i]||'Theo thỏa thuận hợp đồng';
+   row.append(label,input,note);host.append(row);
+   input.addEventListener('input',syncPaymentFromRows);note.addEventListener('input',syncPaymentFromRows);
+ }
+ syncPaymentFromRows();
+}
+function syncPaymentFromRows(){
+ const payment=$('payment');if(!payment)return;
+ const rows=[...document.querySelectorAll('.installment-row')];
+ payment.value=rows.map((r,i)=>{const amount=Number(r.querySelector('.installment-amount')?.value)||0;const note=r.querySelector('.installment-note')?.value||'';return 'Đợt '+(i+1)+': '+Math.round(amount).toLocaleString('vi-VN')+' đ'+(note?' – '+note:'')+'.'}).join('\n');
+ payment.dataset.userEdited='1';validatePaymentPlan();
+}
 function updatePaymentPlan(forceGenerate=false){
-  const plan=$('paymentPlan')?.value||'3';
-  const total=Number(String($('grandTotal')?.textContent||'0').replace(/[^0-9]/g,''))||0;
-  const frameOn=!!$('includeFrame')?.checked;
-  const payment=$('payment');
-  if(!payment)return;
-  if(forceGenerate || !payment.dataset.userEdited){
-    const fmt=n=>Math.max(0,Math.round(n)).toLocaleString('vi-VN')+' đ';
-    let lines=[];
-    if(plan==='3'){
-      const balance=total-120000000;
-      lines=[
-        'Đợt 1: 100.000.000 đ sau khi ký hợp đồng.',
-        balance>=0?`Đợt 2: ${fmt(balance)} khi hàng về đến công trình.`:'Đợt 2: Điều chỉnh theo giá trị hợp đồng thực tế; cần xác nhận lại số tiền trước khi phát hành.',
-        'Đợt 3: 20.000.000 đ khi hoàn thành, bàn giao thang máy.'
-      ];
-    } else {
-      const second=frameOn?100000000:70000000;
-      const balance=total-30000000-second-20000000;
-      lines=[
-        'Đợt 1: 30.000.000 đ sau khi ký hợp đồng.',
-        `Đợt 2: ${fmt(second)} sau khi Chủ đầu tư xây xong phần thô.`,
-        balance>=0?`Đợt 3: ${fmt(balance)} khi hàng về đến công trình.`:'Đợt 3: Điều chỉnh theo giá trị hợp đồng thực tế; cần xác nhận lại số tiền trước khi phát hành.',
-        'Đợt 4: 20.000.000 đ khi hoàn thành, bàn giao thang máy.'
-      ];
-    }
-    payment.value=lines.join('\n');
-  }
-  validatePaymentPlan();
+ const payment=$('payment');if(!payment)return;
+ const mode=$('paymentMode')?.value||'auto';
+ if(mode==='auto')renderPaymentRows(true);
+ else if(!document.querySelector('.installment-amount'))renderPaymentRows(true);
+ else validatePaymentPlan();
 }
 function validatePaymentPlan(){
-  const box=$('paymentValidation'), payment=$('payment');
-  if(!box||!payment)return {ok:true,difference:0};
-  const total=Number(String($('grandTotal')?.textContent||'0').replace(/[^0-9]/g,''))||0;
-  const lines=payment.value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
-  const installmentLines=lines.filter(x=>/^đợt\s*\d+\s*:/i.test(x));
-  let amounts=[],unreadable=[];
-  installmentLines.forEach(line=>{
-    const m=line.match(/^đợt\s*\d+\s*:\s*([\d.\s,]+)\s*(?:đ|vnđ|vnd)?/i);
-    if(m){const n=Number(m[1].replace(/[.\s,]/g,''));if(Number.isFinite(n))amounts.push(n);else unreadable.push(line)}else unreadable.push(line);
-  });
-  const sum=amounts.reduce((a,b)=>a+b,0),difference=Math.round(sum-total);
-  box.classList.remove('ok');box.classList.add('show');
-  if(total<=0){box.innerHTML='<strong>Chưa thể xác nhận lịch thanh toán</strong>Nhập giá bán/giá trị báo giá trước khi phát hành.';return {ok:false,difference};}
-  if(unreadable.length || amounts.length!==installmentLines.length || !installmentLines.length){
-    box.innerHTML='<strong>Cần kiểm tra lịch thanh toán</strong>Một hoặc nhiều đợt chưa có số tiền cụ thể. Hãy nhập số tiền từng đợt trước khi xuất PDF.';return {ok:false,difference};
-  }
-  if(difference!==0){
-    box.innerHTML='<strong>Tổng thanh toán chưa khớp</strong>Tổng các đợt: '+money(sum)+' · Tổng báo giá: '+money(total)+' · Chênh lệch: '+money(Math.abs(difference))+(difference>0?' (các đợt đang vượt tổng báo giá).':' (các đợt còn thiếu).');
-    return {ok:false,difference};
-  }
-  box.classList.add('ok');box.innerHTML='<strong>Lịch thanh toán đã khớp</strong>Tổng các đợt bằng tổng thanh toán của báo giá: '+money(total)+'.';
-  return {ok:true,difference:0};
+ const box=$('paymentValidation'),payment=$('payment');
+ if(!box||!payment)return {ok:false,difference:0};
+ const total=paymentTotal();
+ const rows=paymentRows();
+ let amounts=rows.map(e=>Number(e.value));
+ if(!rows.length){
+   const lines=payment.value.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+   amounts=lines.filter(x=>/^đợt\s*\d+\s*:/i.test(x)).map(x=>{const m=x.match(/^đợt\s*\d+\s*:\s*([\d.\s,]+)/i);return m?Number(m[1].replace(/[.\s,]/g,'')):NaN;});
+ }
+ const valid=amounts.length>0&&amounts.every(n=>Number.isFinite(n)&&n>=0);
+ const sum=valid?amounts.reduce((x,y)=>x+y,0):0,diff=Math.round(sum-total);
+ box.classList.remove('ok');box.classList.add('show');
+ if(total<=0){box.innerHTML='<strong>Chưa thể xác nhận lịch thanh toán</strong>Nhập đầy đủ giá trị báo giá trước khi phát hành.';return {ok:false,difference:diff};}
+ if(!valid){box.innerHTML='<strong>Lịch thanh toán chưa hợp lệ</strong>Kiểm tra số tiền từng đợt; không chấp nhận dòng thiếu số tiền hoặc số âm.';return {ok:false,difference:diff};}
+ if(diff!==0){box.innerHTML='<strong>Tổng các đợt chưa khớp</strong>Đã nhập: '+money(sum)+' · Tổng cần thanh toán: '+money(total)+' · '+(diff>0?'Đang thừa ':'Còn thiếu ')+money(Math.abs(diff))+'.';return {ok:false,difference:diff};}
+ box.classList.add('ok');box.innerHTML='<strong>Lịch thanh toán hợp lệ</strong>Tổng các đợt khớp chính xác '+money(total)+'. Có thể xuất báo giá.';return {ok:true,difference:0};
 }
 
-function calculate(){let q=Math.max(1,num('quantity')||1),liftCost=num('costLift')*q,frameOn=$('includeFrame').checked,frameCost=frameOn?num('costFrame')*q:0,extraCost=num('costExtra')*q;let lift=val('overrideLift')!==''?num('overrideLift')*q:price(num('costLift'))*q;let frame=frameOn?(val('overrideFrame')!==''?num('overrideFrame')*q:price(num('costFrame'))*q):0;let extra=val('overrideExtra')!==''?num('overrideExtra')*q:price(num('costExtra'))*q;let subtotal=lift+frame+extra,vat=subtotal*num('vatRate')/100; $('saleLift').textContent=money(lift);$('saleFrame').textContent=money(frame);$('saleExtra').textContent=money(extra);$('clientQty').textContent=q;$('frameQty').textContent=q;$('frameSaleRow').classList.toggle('hidden',!frameOn);$('extraSaleRow').classList.toggle('hidden',extra<=0);$('extraNo').textContent=frameOn?'3':'2';$('extraName').textContent=val('extraLabel')||'Hạng mục bổ sung';$('subtotal').textContent=money(subtotal);$('vatAmount').textContent=money(vat);$('grandTotal').textContent=money(subtotal+vat);$('words').textContent=spellNumber(subtotal+vat);$('internalCost').textContent=money(liftCost+frameCost+extraCost);$('internalSale').textContent=money(subtotal);$('internalProfit').textContent=money(subtotal-liftCost-frameCost-extraCost);updatePaymentPlan(false);$('clientConfig').textContent=`${num('capacity')} kg · ${num('stops')} stop · ${num('speed')} m/phút`;$('clientEquipment').textContent=`Máy kéo ${$('motor').options[$('motor').selectedIndex]?.text||'Chưa chọn'}; tủ điều khiển ${$('controller').options[$('controller').selectedIndex]?.text||'Chưa chọn'}; cửa ${$('doorType').options[$('doorType').selectedIndex]?.text||'Chưa chọn'}`;$('appendixQuoteNo').textContent=val('quoteNo')||'BÁO GIÁ';$('appendixCustomer').textContent=val('customer')||'Khách hàng';$('specType').textContent=val('liftType');$('specCode').textContent=`ĐỨC ANH · ${num('capacity')} kg · ${num('stops')} stop`; $('specQty').textContent=q+' thang';$('specCapacity').textContent=num('capacity')+' kg';$('specSpeed').textContent=num('speed')+' m/phút';$('specStops').textContent=num('stops')+' stop';$('specDoors').textContent=num('doors')+' cửa';$('specRoom').textContent=choiceValue('machineRoom');$('specShaft').textContent=(num('shaftW')&&num('shaftD'))?`${num('shaftW')} × ${num('shaftD')} mm`:'Chưa nhập';$('specPitOh').textContent=`PIT ${num('pit')||'chưa nhập'} mm / OH ${num('oh')||'chưa nhập'} mm`;updateGallery();}
-function syncAll(){calculate();customizableSelectIds.forEach(id=>{const el=$(id),p=$(id+'Print'),m=$(id+'Custom');if(el&&p)p.textContent=el.value==='__custom__'?(m?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');if(m)m.classList.toggle('active',el.value==='__custom__');});}$('payment').addEventListener('input',function(){this.dataset.userEdited='1';validatePaymentPlan();});$('paymentPlan').addEventListener('change',function(){$('payment').dataset.userEdited='';updatePaymentPlan(true);});document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',syncAll));document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',syncAll));setupCustomChoices();function toggleInternal(){ $('internalPanel').classList.toggle('hidden') }
+function floor50(n){return Math.floor(n/50)*50;}
+function updateAutoDimensions(){
+ const sw=Number($('shaftW')?.value)||0,sd=Number($('shaftD')?.value)||0;
+ const door=$('doorSize'),cabin=$('cabinSize');
+ if(door&&door.dataset.manual!=='1'){
+  const w=sw>100?floor50((sw-100)/2):0;
+  door.value=w>0?`${w} × ${val('doorHeight')||''}`.replace(/ × $/,''):'';
+ }
+ if(cabin&&cabin.dataset.manual!=='1'){
+  const w=sw>400?floor50(sw-400):0,d=sd>600?floor50(sd-600):0;
+  const old=String(cabin.value||'').split(/[×xX]/).map(x=>x.trim());
+  const h=old.length>2?old[2]:'';
+  cabin.value=(w||d)?[`${w||""}`,`${d||""}`,h].filter((x,i)=>i<2||x).join(' × '):'';
+ }
+}
+function calculate(){
+ updateAutoDimensions();
+ const q=Math.max(1,num('quantity')||1);
+ const liftCost=num('costLift')*q;
+ const frameOn=!!$('includeFrame')?.checked;
+ const frameCost=frameOn?num('costFrame')*q:0;
+ const extraCost=num('costExtra')*q;
+ const lift=val('overrideLift')!==''?num('overrideLift')*q:price(num('costLift'))*q;
+ const frame=frameOn?(val('overrideFrame')!==''?num('overrideFrame')*q:price(num('costFrame'))*q):0;
+ const extra=val('overrideExtra')!==''?num('overrideExtra')*q:price(num('costExtra'))*q;
+ const subtotal=lift+frame+extra,vat=subtotal*num('vatRate')/100;
+ // Print/lock preparation may run while a print clone or a partially rebuilt
+ // appendix is active. Never let a missing output node abort the data freeze.
+ const put=(id,value)=>{const el=$(id);if(el)el.textContent=value;};
+ const toggle=(id,klass,on)=>{const el=$(id);if(el)el.classList.toggle(klass,on);};
+ put('saleLift',money(lift));put('saleFrame',money(frame));put('saleExtra',money(extra));
+ put('clientQty',q);put('frameQty',q);
+ toggle('frameSaleRow','hidden',!frameOn);toggle('extraSaleRow','hidden',extra<=0);
+ put('extraNo',frameOn?'3':'2');put('extraName',val('extraLabel')||'Hạng mục bổ sung');
+ put('subtotal',money(subtotal));put('vatAmount',money(vat));put('grandTotal',money(subtotal+vat));
+ put('words',spellNumber(subtotal+vat));put('internalCost',money(liftCost+frameCost+extraCost));
+ put('internalSale',money(subtotal));put('internalProfit',money(subtotal-liftCost-frameCost-extraCost));
+ updatePaymentPlan(false);
+ put('clientConfig',`${num('capacity')} kg · ${num('stops')} stop · ${num('speed')} m/phút`);
+ const motor=$('motor'),controller=$('controller'),doorType=$('doorType');
+ put('clientEquipment',`Máy kéo ${motor?.options?.[motor.selectedIndex]?.text||'Chưa chọn'}; tủ điều khiển ${controller?.options?.[controller.selectedIndex]?.text||'Chưa chọn'}; cửa ${doorType?.options?.[doorType.selectedIndex]?.text||'Chưa chọn'}`);
+ put('appendixQuoteNo',val('quoteNo')||'BÁO GIÁ');put('appendixCustomer',val('customer')||'Khách hàng');
+ put('specType',val('liftType'));put('specCode',`ĐỨC ANH · ${num('capacity')} kg · ${num('stops')} stop`);
+ put('specQty',q+' thang');put('specCapacity',num('capacity')+' kg');put('specSpeed',num('speed')+' m/phút');
+ put('specStops',num('stops')+' stop');put('specDoors',num('doors')+' cửa');
+ put('specDoorOpening',choiceValue('doorOpening'));put('specRoom',choiceValue('machineRoom'));
+ put('specShaft',(num('shaftW')&&num('shaftD'))?`${num('shaftW')} × ${num('shaftD')} mm`:'Chưa nhập');
+ put('specPitOh',`PIT ${num('pit')||'chưa nhập'} mm / OH ${num('oh')||'chưa nhập'} mm`);
+ updateGallery();
+}
+function syncAll(){calculate();customizableSelectIds.forEach(id=>{const el=$(id),p=$(id+'Print'),m=$(id+'Custom');if(!el)return;if(p)p.textContent=el.value==='__custom__'?(m?.value.trim()||''):(el.options[el.selectedIndex]?.text||'');if(m)m.classList.toggle('active',el.value==='__custom__');});}$('payment').addEventListener('input',function(){this.dataset.userEdited='1';validatePaymentPlan();});$('paymentPlan').addEventListener('change',function(){updatePaymentPlan(true);});$('paymentMode').addEventListener('change',function(){updatePaymentPlan(true);});['doorSize','cabinSize'].forEach(id=>{const el=$(id);if(el){el.dataset.manual='0';el.addEventListener('input',()=>{el.dataset.manual=el.value.trim()?'1':'0';});}});['shaftW','shaftD'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{['doorSize','cabinSize'].forEach(k=>{const x=$(k);if(x)x.dataset.manual='0';});updateAutoDimensions();});});document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',syncAll));document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',syncAll));setupCustomChoices();
+// Định dạng giá tiền bằng dấu chấm; lưu/hiển thị số thuần khi đang nhập để con trỏ không bị nhảy.
+const moneyInputIds=['costLift','costFrame','costExtra','overrideLift','overrideFrame','overrideExtra'];
+function formatMoneyInput(el){const digits=String(el.value||'').replace(/[^0-9]/g,'');el.value=digits?Number(digits).toLocaleString('vi-VN') : '';}
+moneyInputIds.forEach(id=>{const el=$(id);if(!el)return;el.type='text';el.inputMode='numeric';el.autocomplete='off';el.addEventListener('focus',()=>{el.value=String(el.value||'').replace(/[^0-9]/g,'');});el.addEventListener('blur',()=>{formatMoneyInput(el);syncAll();});});
+function toggleInternal(){ $('internalPanel').classList.toggle('hidden') }
 function saveDraft(){let data={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)data[el.id]=el.type==='checkbox'?el.checked:el.value});try{localStorage.setItem('ducAnhElevatorQuoteDraft',JSON.stringify(data));alert('Đã lưu nháp trên trình duyệt này.')}catch(e){alert('Không lưu được nháp trên trình duyệt.')}}
 function loadDraft(){try{let d=JSON.parse(localStorage.getItem('ducAnhElevatorQuoteDraft')||'null');if(!d){alert('Chưa có bản nháp đã lưu.');return}Object.keys(d).forEach(id=>{let el=$(id);if(el){if(el.type==='checkbox')el.checked=d[id];else el.value=d[id]}});syncAll();alert('Đã tải nháp.')}catch(e){alert('Không đọc được bản nháp.')}}
 function setupPlainTextPrint(){
@@ -942,7 +1078,7 @@ function setupPlainTextPrint(){
     el.dataset.printReady='1';
     const span=document.createElement('span'); span.className='field-print-value'; span.id=el.id+'FieldPrint';
     el.insertAdjacentElement('afterend',span);
-    const sync=()=>{ const value=(el.value||'').trim(); span.textContent=value || el.getAttribute('placeholder') || ''; };
+    const sync=()=>{ const value=(el.value||'').trim(); span.textContent=value; };
     el.addEventListener('input',sync); el.addEventListener('change',sync); sync();
   });
 }
@@ -950,14 +1086,789 @@ function printPrepare(){
   
   document.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea').forEach(el=>{
     const span=$(el.id+'FieldPrint');
-    if(span) span.textContent=(el.value||'').trim()||el.getAttribute('placeholder')||'';
+    if(span) span.textContent=(el.value||'').trim();
+    const row=el.closest('.spec-table tr');
+    if(row && !el.classList.contains('manual-choice') && !el.classList.contains('custom-choice-input')) row.classList.toggle('print-empty-row',!(el.value||'').trim());
   });
   customizableSelectIds.forEach(id=>{
     const el=$(id), out=$(id+'Print'), manual=$(id+'Custom');
-    if(el&&out) out.textContent=el.value==='__custom__'?(manual?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');
+    if(el&&out) out.textContent=el.value==='__custom__'?(manual?.value.trim()||''):(el.options[el.selectedIndex]?.text||'');
   });
 }
-$('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();if(!$('payment').value.trim())updatePaymentPlan(true);syncAll();
+$('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();updatePaymentPlan(true);syncAll();
 </script><script src="../js/pwa-pdf-fallback.js"></script>
 <script src="../js/online-signatures.js?v=1"></script>
+
+<!-- EXPERIMENTAL_MULTI_GROUP_V1: isolated multi-group workspace; original template remains untouched -->
+<style>
+#internalPanel::before{content:"THỨ TỰ NHẬP GIÁ: 1) Giá vốn từng bộ  2) Bật khung thép nếu có  3) Nhập chi phí bổ sung  4) Chọn biên lợi nhuận hoặc nhập giá bán tùy chỉnh  5) Kiểm tra VAT và tổng thanh toán.";display:block;padding:12px 14px;margin:0 0 14px;background:#f5f1e7;border-left:4px solid #b78b35;border-radius:8px;color:#5c5139;font-size:13px;line-height:1.55}
+#internalPanel input[type="text"]{max-width:100%;font-variant-numeric:tabular-nums}
+#internalPanel .cost-section{margin-top:12px}
+#multiGroupLab{max-width:1000px;margin:12px auto;padding:14px 16px;background:#fff;border:2px solid #b78b35;border-radius:10px;box-shadow:0 2px 12px #0000000d}
+#multiGroupLab h2{margin:0 0 6px;color:#80601f;font-size:16px}
+#multiGroupLab .lab-note{font-size:12px;color:#666;margin:0 0 12px}
+#multiGroupLab .multi-lab-controls{display:flex!important;gap:8px;flex-wrap:wrap;margin:10px 0}
+#multiGroupLab button{font-size:12px}
+#multiGroupLab button.active{background:#263b32}#multiGroupLab button.danger{background:#9b3d2d;color:#fff;border-color:#9b3d2d}
+#multiGroupLab .lab-groups{display:flex;gap:7px;flex-wrap:wrap}
+#multiGroupLab .lab-group{display:flex;gap:5px;align-items:center;border:1px solid #ddd;border-radius:7px;padding:5px;background:#fafafa}
+#multiGroupLab .lab-group small{color:#666}
+#multiGroupLab .lab-total{margin-top:12px;padding:10px;background:#f8f4e9;border-radius:7px;font-size:13px}
+#multiGroupLab .lab-total strong{color:#80601f}
+#multiGroupLab #labGroupTabs{display:none}
+.multi-group-meta{padding:10px 12px;margin:0 0 12px;background:#f8f4e9;border:1px solid #e6d8b5;border-radius:8px}
+.multi-group-meta h3{margin:0 0 5px;color:#80601f;font-size:13px}
+.multi-group-meta p{margin:0 0 9px;color:#66716b;font-size:12px;line-height:1.45}
+.multi-group-meta .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.multi-group-meta .grid{grid-template-columns:1fr}}
+@media print{#multiGroupLab{display:none!important}}
+</style>
+<section id="multiGroupLab" class="screen-only">
+  <h2>CHẾ ĐỘ THỬ NGHIỆM · BÁO GIÁ NHIỀU NHÓM THANG</h2>
+  <p class="lab-note">Mỗi cấu hình đại diện cho một loại thang có thông số riêng. Nếu nhiều thang giống hệt nhau, chỉ tăng số lượng trong cấu hình đó; chỉ tạo cấu hình mới khi thông số khác.</p>
+  <div class="lab-note" style="background:#f8f4e9;border-left:3px solid #b78b35;padding:9px 11px;border-radius:6px;margin-bottom:10px"><strong>Quy ước:</strong> Nhóm A, Nhóm B, Nhóm C… Mỗi nhóm đại diện cho một cấu hình thang có thông số riêng.</div>
+  <div id="labGroupTabs" class="lab-groups"></div>
+  <div class="multi-lab-controls">
+    <button type="button" id="labAddGroup">+ Thêm cấu hình thang mới</button>
+    <button type="button" class="secondary" id="labSaveGroup">Lưu cập nhật nhóm đang chọn</button>
+    <button type="button" class="secondary" id="labDeleteGroup">Xóa nhóm đang chọn</button>
+    <button type="button" class="danger" id="labClearAll">Xóa toàn bộ nhóm</button>
+  </div>
+  <div class="lab-total" id="labAggregate">Tổng hợp nhiều nhóm sẽ hiển thị tại đây.</div>
+  <div class="lab-freeze-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+    <button type="button" id="labFreezeBtn" class="primary" style="flex:1;min-width:220px">Chốt dữ liệu &amp; lưu bản in</button>
+    <button type="button" id="labUnlockBtn" class="secondary" style="display:none">Mở khóa chỉnh sửa</button>
+    <span id="labFreezeStatus" role="status" style="width:100%;font-size:13px;color:#52645a"></span>
+  </div>
+
+</section>
+<script>
+(function(){
+'use strict';
+const STORE='ducAnhElevatorMultiGroupTestV2';
+const labIds=['liftType','quantity','capacity','stops','speed','doors','shaftW','shaftD','pit','oh','machineRoom','motor','motorOrigin','controller','doorOpening','doorType','doorSize','cabinSize','leftWall','rightWall','rearWall','ceiling','floorFinish','handrail','buttonModel','power','counterweight','counterweightPosition','cableType','cableOrigin','cabinRail','cabinRailOrigin','counterweightRail','counterweightRailOrigin','safety','technicalNotes','includeFrame','costLift','costFrame','costExtra','extraLabel','margin','overrideLift','overrideFrame','overrideExtra'];
+const $=id=>document.getElementById(id),parseMoney=v=>Number(String(v??'').replace(/[^0-9-]/g,''))||0,money=n=>Math.round(n||0).toLocaleString('vi-VN')+' đ';
+let groups=[],active=1,nextId=1;
+let originalAppendixSheet=null, pristineAppendixTemplate=null, pristineGalleryTemplate=null;
+const FREEZE_STORE=STORE+'_FINAL_SNAPSHOT';
+let frozenSnapshot=null,quoteLocked=false;
+function collectWholeForm(){
+ const fields={};
+ document.querySelectorAll('input[id],select[id],textarea[id]').forEach(e=>{
+  if(e.closest('#quoteAuthGate'))return;
+  fields[e.id]={value:e.type==='checkbox'?e.checked:e.value,manual:e.dataset.manual||''};
+ });
+ return fields;
+}
+function applyWholeForm(fields){
+ Object.entries(fields||{}).forEach(([id,v])=>{
+  const e=$(id);if(!e)return;
+  if(e.type==='checkbox')e.checked=!!v.value;else e.value=v.value??'';
+  if(v.manual)e.dataset.manual=v.manual;
+ });
+}
+function setQuoteLocked(locked){
+ quoteLocked=!!locked;
+ document.querySelectorAll('.wrap input,.wrap select,.wrap textarea,#multiGroupLab input,#multiGroupLab select,#multiGroupLab textarea,#multiGroupLab button').forEach(e=>{
+  if(e.id==='labFreezeBtn'||e.id==='labUnlockBtn')return;
+  e.disabled=quoteLocked;
+ });
+ const save=$('labFreezeBtn'),unlock=$('labUnlockBtn'),status=$('labFreezeStatus');
+ if(save){save.disabled=quoteLocked;save.textContent=quoteLocked?'✓ Đã chốt dữ liệu':'Chốt dữ liệu & lưu bản in';}
+ if(unlock)unlock.style.display=quoteLocked?'inline-flex':'none';
+ if(status)status.textContent=quoteLocked?'✓ ĐÃ CHỐT: Nội dung báo giá và cấu hình đã được cố định. Xuất PDF sẽ dùng đúng bản đã lưu.':'Chưa chốt dữ liệu. Hãy kiểm tra các nhóm và bấm “Chốt dữ liệu & lưu bản in” trước khi xuất PDF.';
+}
+window.validateMultiGroupStep=function(step){
+ const issues=[];
+ const requiredByStep={
+  1:{liftType:'Loại thang',quantity:'Số lượng thang',capacity:'Tải trọng',stops:'Số điểm dừng',speed:'Tốc độ'},
+  2:{motor:'Máy kéo',controller:'Tủ điều khiển',doorOpening:'Kiểu mở cửa',doorType:'Mẫu cửa tầng',doorSize:'Kích thước cửa tầng',cabinSize:'Kích thước cabin',leftWall:'Vách hông trái',rightWall:'Vách hông phải',rearWall:'Vách sau cabin',ceiling:'Trần giả / chiếu sáng',floorFinish:'Sàn cabin',handrail:'Tay vịn',buttonModel:'Nút bấm',cableType:'Cáp',cabinRail:'Rail cabin'}
+ };
+ snapshot();
+ groups.forEach((g,index)=>{
+  const d=g.data||{},prefix=(g.name||('Nhóm '+(index+1)))+' — ';
+  Object.entries(requiredByStep[step]||{}).forEach(([id,label])=>{
+   if(!String(d[id]??'').trim())issues.push({id,label:prefix+label});
+  });
+  if(step===1&&(!Number.isFinite(Number(d.quantity))||Number(d.quantity)<1))issues.push({id:'quantity',label:prefix+'Số lượng phải từ 1 trở lên'});
+  if(step===2)['doorSize','cabinSize'].forEach(id=>{if(d[id]==='__custom__'&&!String(d[id+'Custom']||'').trim())issues.push({id,label:prefix+'Cần nhập kích thước tùy chỉnh'});});
+  if(step===3){
+   if(!(price(d,'overrideLift','costLift')>0))issues.push({id:'overrideLift',label:prefix+'Giá bán thang'});
+   if(d.includeFrame&&!(price(d,'overrideFrame','costFrame')>0))issues.push({id:'overrideFrame',label:prefix+'Giá khung thép'});
+  }
+ });
+ if(step===1&&!groups.length)issues.push({id:'labAddGroup',label:'Tạo ít nhất một nhóm thang'});
+ return issues;
+};
+function validateBeforeFreeze(){
+ const issues=[];
+ const whole=collectWholeForm();
+ const formValue=id=>String(whole[id]?.value??'').trim();
+ const groupLabels={
+  quantity:'Số lượng thang',capacity:'Tải trọng',stops:'Số điểm dừng',speed:'Tốc độ',
+  motor:'Máy kéo',controller:'Tủ điều khiển',doorOpening:'Kiểu mở cửa',doorType:'Mẫu cửa tầng',
+  doorSize:'Kích thước cửa tầng',cabinSize:'Kích thước cabin',leftWall:'Vách hông trái',
+  rightWall:'Vách hông phải',rearWall:'Vách sau cabin',ceiling:'Trần giả / chiếu sáng',
+  floorFinish:'Sàn cabin',handrail:'Tay vịn',buttonModel:'Nút bấm',cableType:'Cáp',
+  cabinRail:'Rail cabin'
+ };
+ if(!formValue('customer'))issues.push('Thông tin công trình: Tên khách hàng / đơn vị');
+ if(!formValue('address'))issues.push('Thông tin công trình: Địa chỉ công trình');
+ groups.forEach((g,index)=>{
+  const d=g.data||{};
+  const prefix=(g.name||('Cấu hình '+(index+1)))+' — ';
+  Object.entries(groupLabels).forEach(([id,label])=>{
+   if($(id) && !String(d[id]??'').trim())issues.push(prefix+label);
+  });
+  const q=Number(d.quantity);
+  if(!Number.isFinite(q)||q<1)issues.push(prefix+'Số lượng phải từ 1 trở lên');
+  const liftPrice=price(d,'overrideLift','costLift');
+  if(!(liftPrice>0))issues.push(prefix+'Giá bán thang (nhập giá bán hoặc giá vốn và biên lợi nhuận)');
+  if(d.includeFrame && !(price(d,'overrideFrame','costFrame')>0))issues.push(prefix+'Giá khung thép (đang bật hạng mục khung thép)');
+  ['doorSize','cabinSize'].forEach(id=>{
+   const custom=String(d[id+'Custom']??'').trim();
+   if(d[id]==='__custom__'&&!custom)issues.push(prefix+(id==='doorSize'?'Kích thước cửa tầng — nội dung tùy chỉnh':'Kích thước cabin — nội dung tùy chỉnh'));
+  });
+ });
+ const total=groups.reduce((sum,g)=>sum+calc(g).total,0);
+ if(!groups.length)issues.push('Chưa có cấu hình thang nào');
+ if(!(total>0))issues.push('Tổng giá bán phải lớn hơn 0');
+ return [...new Set(issues)];
+}
+function freezeQuote(){
+ if(quoteLocked)return;
+ snapshot();
+ if(typeof window.syncAll==='function')window.syncAll();
+ snapshot();
+ const issues=validateBeforeFreeze();
+ if(issues.length){
+  const message='CHƯA THỂ CHỐT DỮ LIỆU. Vui lòng bổ sung các thông tin bắt buộc sau:\\n\\n• '+issues.join('\\n• ')+'\\n\\nSau khi nhập đủ, hãy bấm chốt dữ liệu lại.';
+  const status=$('labFreezeStatus');
+  if(status)status.textContent='⚠ Chưa thể chốt: còn '+issues.length+' mục bắt buộc cần bổ sung.';
+  alert(message);
+  const first=issues[0];
+  const idMap={'Tên khách hàng / đơn vị':'customer','Địa chỉ công trình':'address'};
+  let target=null;
+  for(const [label,id] of Object.entries(idMap)){if(first.includes(label)){target=$(id);break;}}
+  if(!target){const match=first.match(/— (.+)$/);if(match){const labels={};Object.entries({quantity:'Số lượng thang',capacity:'Tải trọng',stops:'Số điểm dừng',speed:'Tốc độ',motor:'Máy kéo',controller:'Tủ điều khiển',doorOpening:'Kiểu mở cửa',doorType:'Mẫu cửa tầng',doorSize:'Kích thước cửa tầng',cabinSize:'Kích thước cabin',leftWall:'Vách hông trái',rightWall:'Vách hông phải',rearWall:'Vách sau cabin',ceiling:'Trần giả / chiếu sáng',floorFinish:'Sàn cabin',handrail:'Tay vịn',buttonModel:'Nút bấm',cableType:'Cáp',cabinRail:'Rail cabin'}).forEach(([id,l])=>labels[l]=id);const id=labels[match[1]];if(id)target=$(id);}}
+  if(target){target.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>target.focus?.(),250);}
+  return;
+ }
+ frozenSnapshot={version:2,createdAt:new Date().toISOString(),fields:collectWholeForm(),groups:JSON.parse(JSON.stringify(groups)),active,nextId};
+ try{localStorage.setItem(FREEZE_STORE,JSON.stringify(frozenSnapshot));}
+ catch(e){alert('Không thể lưu bản chốt trên thiết bị này. Hãy kiểm tra dung lượng trình duyệt rồi thử lại.');return;}
+ setQuoteLocked(true);
+ const status=$('labFreezeStatus');
+ const total=groups.reduce((sum,g)=>sum+calc(g).total,0);
+ const count=groups.reduce((sum,g)=>sum+calc(g).q,0);
+ if(status)status.textContent='✓ ĐÃ CHỐT THÀNH CÔNG · '+new Date(frozenSnapshot.createdAt).toLocaleString('vi-VN')+' · '+groups.length+' nhóm / '+count+' thang · Tổng trước VAT: '+money(total)+'. Bản in sẽ lấy đúng dữ liệu này.';
+ const save=$('labFreezeBtn');
+ if(save){save.textContent='✓ Đã chốt dữ liệu';save.style.background='#1f6b4d';save.style.color='#fff';}
+ alert('CHỐT DỮ LIỆU THÀNH CÔNG!\\n\\nĐã lưu '+groups.length+' nhóm / '+count+' thang.\\nTổng giá bán trước VAT: '+money(total)+'.\\n\\nBây giờ bạn có thể xuất PDF.');
+}
+function unlockQuote(){
+ if(!confirm('Mở khóa để chỉnh sửa? Bản chốt hiện tại sẽ bị hủy; bạn cần chốt lại trước khi xuất PDF.'))return;
+ frozenSnapshot=null;
+ try{localStorage.removeItem(FREEZE_STORE);}catch(e){}
+ setQuoteLocked(false);
+}
+function loadFrozenQuote(){
+ if(!quoteLocked||!frozenSnapshot)return false;
+ groups=JSON.parse(JSON.stringify(frozenSnapshot.groups||[]));
+ active=frozenSnapshot.active||groups[0]?.id||1;
+ nextId=frozenSnapshot.nextId||groups.length+1;
+ applyWholeForm(frozenSnapshot.fields);
+ const g=groups.find(x=>x.id===active)||groups[0];
+ if(g)restoreRaw(g.data);
+ return true;
+}
+
+const initialDefaults=capture();
+function capture(){const d={};labIds.forEach(id=>{const e=$(id);if(e)d[id]=e.type==='checkbox'?e.checked:e.value;const custom=$(id+'Custom');if(custom)d[id+'Custom']=custom.value;if(id==='doorSize'||id==='cabinSize')d[id+'__manual']=e?.dataset.manual==='1'?'1':'0';});return d;}
+function restoreRaw(d){labIds.forEach(id=>{const e=$(id);if(e&&Object.prototype.hasOwnProperty.call(d||{},id)){if(e.type==='checkbox')e.checked=!!d[id];else e.value=d[id];}const custom=$(id+'Custom');if(custom&&Object.prototype.hasOwnProperty.call(d||{},id+'Custom'))custom.value=d[id+'Custom'];if((id==='doorSize'||id==='cabinSize')&&e)e.dataset.manual=d?.[id+'__manual']||'0';});}
+function restore(d){restoreRaw(d);try{if(typeof window.syncAll==='function')window.syncAll();else if(typeof calculate==='function')calculate();}catch(err){console.error('Lỗi đồng bộ trường khi đổi cấu hình:',err);try{if(typeof calculate==='function')calculate();}catch(calcErr){console.error('Lỗi tính lại biểu mẫu:',calcErr);}}}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify({groups,active,nextId}));}catch(e){}}
+function snapshot(){const g=groups.find(x=>x.id===active);if(g)g.data=capture();persist();}
+function price(d,key,cost){const override=String(d[key]??'').trim();if(override!=='')return Math.max(0,parseMoney(override));const c=Math.max(0,parseMoney(d[cost])),m=Math.min(90,Math.max(0,Number(d.margin)||0))/100;return c?(m===0?c:c/(1-m)):0;}
+function calc(g){const d=g.data||{},q=Math.max(1,Number(d.quantity)||1),frame=!!d.includeFrame;const lift=price(d,'overrideLift','costLift')*q,fr=frame?price(d,'overrideFrame','costFrame')*q:0,extra=price(d,'overrideExtra','costExtra')*q;return {q,lift,frame:fr,extra,total:lift+fr+extra};}
+function persistAndRender(){snapshot();refreshSummary();}
+function groupLetter(index){let n=index+1,label='';while(n>0){n--;label=String.fromCharCode(65+(n%26))+label;n=Math.floor(n/26);}return label;}
+function syncGroupNames(){groups.forEach((g,i)=>{g.name='Nhóm '+groupLetter(i);});}
+function refreshSummary(){
+ syncGroupNames();
+ const tabs=$('labGroupTabs');
+ [...tabs.children].forEach((w,i)=>{const g=groups[i];if(!g)return;const b=w.querySelector('button'),small=w.querySelector('small');if(b)b.className=g.id===active?'active':'secondary';if(small)small.textContent='×'+calc(g).q;});
+ const sum=groups.reduce((a,g)=>a+calc(g).total,0);
+ $('labAggregate').innerHTML='<strong>Tổng giá bán trước VAT: '+money(sum)+'</strong><br>'+groups.map(g=>g.name+': '+money(calc(g).total)+' ('+calc(g).q+' thang)').join(' · ')+'<br><small>Đã liên kết tổng hợp với bảng báo giá và phụ lục khi xuất PDF.</small>';
+ buildQuoteRows();
+}
+function render(){
+ syncGroupNames();
+ const tabs=$('labGroupTabs');tabs.innerHTML='';
+ groups.forEach(g=>{const w=document.createElement('div');w.className='lab-group';const b=document.createElement('button');b.type='button';b.className=g.id===active?'active':'secondary';b.textContent=g.name;b.addEventListener('click',()=>{if(g.id===active)return;snapshot();active=g.id;restore(g.data);render();});const small=document.createElement('small');small.textContent='×'+calc(g).q;w.append(b,small);tabs.append(w);});
+ refreshSummary();
+}
+function setText(id,v){const e=$(id);if(e)e.textContent=v;}
+function buildQuoteRows(){
+ const body=document.querySelector('.sheet:first-of-type tbody');if(!body)return;
+ body.innerHTML='';
+ let rowNo=0;
+ groups.forEach(g=>{const d=g.data||{},p=calc(g);
+ const add=(name,detail,qty,amount)=>{rowNo++;const tr=document.createElement('tr');[String(rowNo)].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td);});const desc=document.createElement('td');const strong=document.createElement('strong');strong.textContent=g.name+' · '+name;desc.append(strong);if(detail){const br=document.createElement('br');const span=document.createElement('span');span.className='muted';span.textContent=detail;desc.append(br,span);}const unit=document.createElement('td');unit.textContent='Bộ';const q=document.createElement('td');q.className='num';q.textContent=qty;const amt=document.createElement('td');amt.className='num';amt.textContent=money(amount);tr.append(desc,unit,q,amt);body.append(tr);};
+ const detail=[d.capacity?d.capacity+' kg':'',d.stops?d.stops+' stop':'',d.speed?d.speed+' m/phút':'', 'Máy kéo '+(d.motor||'')+'; tủ '+(d.controller||'')+'; cửa '+(d.doorType||'')].filter(Boolean).join(' · ');
+ add('Thang máy Đức Anh',detail,p.q,p.lift);
+ if(p.frame)add('Khung thép định hình dựng hố thang','',p.q,p.frame);
+ if(p.extra)add(d.extraLabel||'Hạng mục bổ sung','',p.q,p.extra);
+ });
+ // Một nguồn tính tiền duy nhất cho toàn bộ nhóm thang: trước VAT -> VAT -> tổng thanh toán.
+ const subtotal=groups.reduce((a,g)=>a+calc(g).total,0);
+ const vatEl=$('vatRate');
+ const vatRate=vatEl?Math.max(0,Math.min(100,parseFloat(String(vatEl.value).replace(',','.'))||0)):0;
+ const vat=Math.round(subtotal*vatRate/100),total=subtotal+vat;
+ setText('subtotal',money(subtotal));setText('vatAmount',money(vat));setText('grandTotal',money(total));
+ if(typeof window.spellNumber==='function')setText('words',window.spellNumber(total));
+ const totalQty=groups.reduce((a,g)=>a+calc(g).q,0);setText('clientQty',totalQty);
+ if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
+}
+function syncGroupForPrint(g){
+ restoreRaw(g.data||{});
+ calculate();
+ if(typeof updateGallery==='function')updateGallery();
+ if(typeof printPrepare==='function')printPrepare();
+}
+function buildAppendices(){
+ const wrap=document.querySelector('.wrap');
+ if(!wrap)return;
+ // Giữ một bản mẫu nguyên thủy trong bộ nhớ. Không lấy phụ lục đã được render
+ // ở lần in trước làm mẫu cho lần in sau.
+ if(!originalAppendixSheet){
+  originalAppendixSheet=[...wrap.querySelectorAll('.sheet')].find(el=>el.querySelector('#specQty'));
+  if(!originalAppendixSheet)return;
+  pristineAppendixTemplate=originalAppendixSheet.cloneNode(true);
+ }
+ const gallery=$('imageGallerySheet');
+ if(!gallery)return;
+ if(!pristineGalleryTemplate)pristineGalleryTemplate=gallery.cloneNode(true);
+ wrap.querySelectorAll('.multi-generated-appendix,.multi-generated-gallery').forEach(e=>e.remove());
+ const current=capture(), appendixSnapshots=[], gallerySnapshots=[];
+ const text=(root,id,value)=>{const el=root.querySelector('#'+id);if(el)el.textContent=value;};
+ const optionText=(id,value,d)=>{
+  const el=$(id);
+  if(!el)return value||'';
+  const opt=[...el.options].find(o=>o.value===String(value));
+  if(opt && value!=='__custom__' && value!=='custom')return opt.textContent;
+  if(value==='__custom__'||value==='custom')return String(d[id+'Custom']||'').trim();
+  return value||'';
+ };
+ groups.forEach(g=>{
+  const d=g.data||{};
+  // Luôn dựng từ dữ liệu của đúng nhóm, không phụ thuộc nhóm đang mở.
+  const appendix=pristineAppendixTemplate.cloneNode(true);
+  text(appendix,'specType',d.liftType||'Chưa nhập');
+  text(appendix,'specCode','ĐỨC ANH · '+(d.capacity||'Chưa nhập')+' kg · '+(d.stops||'Chưa nhập')+' stop');
+  text(appendix,'specQty',calc(g).q+' thang');
+  text(appendix,'specCapacity',(d.capacity||'Chưa nhập')+' kg');
+  text(appendix,'specSpeed',(d.speed||'Chưa nhập')+' m/phút');
+  text(appendix,'specStops',(d.stops||'Chưa nhập')+' stop');
+  text(appendix,'specDoors',(d.doors||'Chưa nhập')+' cửa');
+  text(appendix,'specDoorOpening',optionText('doorOpening',d.doorOpening,d));
+  text(appendix,'specRoom',optionText('machineRoom',d.machineRoom,d));
+  text(appendix,'specShaft',d.shaftW&&d.shaftD?d.shaftW+' × '+d.shaftD+' mm':'');
+  text(appendix,'specPitOh',(d.pit||d.oh)?'PIT '+(d.pit||'—')+' mm / OH '+(d.oh||'—')+' mm':'');
+  if(!(d.shaftW&&d.shaftD))appendix.querySelector('#specShaft')?.closest('tr')?.classList.add('print-empty-row');
+  if(!(d.pit||d.oh))appendix.querySelector('#specPitOh')?.closest('tr')?.classList.add('print-empty-row');
+  // Xóa các bản sao chữ in sinh từ nhóm đang mở trước khi dựng phụ lục riêng.
+  appendix.querySelectorAll('.field-print-value,.print-value').forEach(el=>el.remove());
+  // Mỗi control chỉ được chuyển thành đúng MỘT giá trị tĩnh lấy từ dữ liệu nhóm d.
+  [...appendix.querySelectorAll('input[id],select[id],textarea[id]')].forEach(input=>{
+   const id=input.id;
+   const raw=Object.prototype.hasOwnProperty.call(d,id)?d[id]:'';
+   let value='';
+   if(input.tagName==='SELECT') value=optionText(id,raw,d);
+   else if(input.type==='checkbox') value=raw?'Có':'Không';
+   else value=String(raw??'').trim();
+   const span=document.createElement('span');
+   span.className='field-print-value';
+   span.textContent=value;
+   const row=input.closest('tr');
+   if(row && !value && !input.classList.contains('manual-choice') && !input.classList.contains('custom-choice-input'))row.classList.add('print-empty-row');
+   input.replaceWith(span);
+  });
+  const h=appendix.querySelector('.hero h1');if(h)h.textContent='PHỤ LỤC ĐẶC TÍNH KỸ THUẬT · '+g.name;
+  // Tránh ID trùng lặp làm syncAll/printPrepare ghi đè phụ lục của nhóm khác.
+  appendix.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  appendixSnapshots.push(appendix);
+  const galleryCopy=pristineGalleryTemplate.cloneNode(true);
+  const gh=galleryCopy.querySelector('.hero h1');if(gh)gh.textContent='HÌNH ẢNH THIẾT BỊ & VẬT LIỆU · '+g.name;
+  const gp=galleryCopy.querySelector('.hero p');if(gp)gp.textContent='Hình ảnh tham khảo theo cấu hình '+g.name;
+  // Dựng thư viện ảnh từ lựa chọn riêng của nhóm này, không sao chép ảnh nhóm đang mở.
+  const galleryLabels={
+   motor:optionText('motor',d.motor,d),
+   controller:optionText('controller',d.controller,d),
+   doorType:optionText('doorType',d.doorType,d),
+   ceiling:optionText('ceiling',d.ceiling,d),
+   floorFinish:optionText('floorFinish',d.floorFinish,d),
+   handrail:optionText('handrail',d.handrail,d),
+   buttonModel:optionText('buttonModel',d.buttonModel,d)
+  };
+  Object.keys(galleryMeta).forEach(key=>{
+   const pair=galleryMeta[key],img=galleryCopy.querySelector('#'+pair[0]),cap=galleryCopy.querySelector('#'+pair[1]);
+   const card=img&&img.closest('.gallery-card'),file=galleryFiles[key]&&galleryFiles[key][d[key]];
+   if(cap)cap.textContent=galleryLabels[key]||'';
+   if(img){
+    img.onerror=()=>{if(card)card.style.display='none';};
+    if(file){img.src=galleryBase+file;if(card)card.style.display='';}
+    else{img.removeAttribute('src');if(card)card.style.display='none';}
+   }
+  });
+  const gc=galleryCopy.querySelector('#galleryCustomer');if(gc)gc.textContent=String(current.customer||'Khách hàng');
+  galleryCopy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+  gallerySnapshots.push(galleryCopy);
+ });
+ if(appendixSnapshots.length){
+  originalAppendixSheet.innerHTML=appendixSnapshots[0].innerHTML;
+  appendixSnapshots.slice(1).forEach(copy=>{copy.classList.add('multi-generated-appendix');wrap.insertBefore(copy,gallery);});
+ }
+ if(gallerySnapshots.length){
+  gallery.innerHTML=gallerySnapshots[0].innerHTML;
+  gallerySnapshots.slice(1).forEach(copy=>{copy.removeAttribute('id');copy.classList.add('multi-generated-gallery');wrap.appendChild(copy);});
+ }
+ // Khôi phục biểu mẫu nhập liệu mà không gọi syncAll sau khi phụ lục đã được chèn.
+ restoreRaw(current);
+}
+function prepareOutput(){
+ if(!quoteLocked||!loadFrozenQuote()){
+  alert('Bạn cần bấm “Chốt dữ liệu & lưu bản in” trước khi xuất PDF.');
+  return false;
+ }
+ let stage='khôi phục dữ liệu đã chốt';
+ const current=groups.find(g=>g.id===active)?.data||capture();
+ try{
+  // Đồng bộ phần báo giá tổng khi dữ liệu đã chốt còn nguyên trong bộ nhớ.
+  stage='đồng bộ bảng báo giá tổng';
+  if(typeof window.syncAll==='function')window.syncAll();
+  const qty=groups.reduce((a,g)=>a+calc(g).q,0);
+  if($('quantity'))$('quantity').value=qty;
+  if(typeof window.syncAll==='function')window.syncAll();
+  buildQuoteRows();
+  setText('clientQty',qty);
+  if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
+  // Phải dựng phụ lục sau lần sync cuối cùng. Nếu syncAll chạy sau bước này,
+  // nó sẽ ghi đè thông số nhóm 1 lên phụ lục đầu tiên.
+  stage='tạo phụ lục riêng cho từng nhóm thang';
+  buildAppendices();
+  // Khôi phục biểu mẫu nhập liệu; tuyệt đối không gọi calculate/syncAll nữa
+  // vì chúng sẽ ghi đè nội dung phụ lục vừa tạo.
+  stage='hoàn tất các giá trị hiển thị khi in';
+  restoreRaw(current);
+  if(typeof window.printPrepare==='function')window.printPrepare();
+  return true;
+ }catch(error){
+  try{restoreRaw(current);}catch(restoreError){console.error('Không khôi phục được biểu mẫu sau lỗi in:',restoreError);}
+  console.error('Lỗi chuẩn bị báo giá tại bước:',stage,error);
+  throw new Error(stage+': '+(error&&error.message?error.message:String(error)));
+ }
+}
+$('labAddGroup').addEventListener('click',function(event){
+   event.preventDefault();
+   try{snapshot();}catch(err){console.error('Không lưu được cấu hình hiện tại:',err);}
+   const data=JSON.parse(JSON.stringify(initialDefaults));
+   data.quantity='1';
+   ['shaftW','shaftD','pit','oh','doorSize','cabinSize'].forEach(id=>{if(Object.prototype.hasOwnProperty.call(data,id))data[id]='';});
+   ['doorSize','cabinSize'].forEach(id=>{data[id+'__manual']='0';});
+   const id=Math.max(0,...groups.map(g=>Number(g.id)||0))+1;
+   nextId=id+1;
+   const g={id,name:'Nhóm '+groupLetter(groups.length),data};
+   groups.push(g);active=id;
+   persist();render();restore(g.data);
+   const firstStep=document.querySelector('.workflow-head');
+   if(firstStep)firstStep.scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ $('labSaveGroup').addEventListener('click',()=>{snapshot();render();alert('Đã lưu nhóm trên trình duyệt này.');});
+$('labDeleteGroup').addEventListener('click',()=>{if(groups.length===1){alert('Cần giữ lại ít nhất một nhóm thang.');return;}groups=groups.filter(g=>g.id!==active);active=groups[0].id;restore(groups[0].data);persist();render();});
+$('labClearAll').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ các nhóm thang đã tạo và đưa biểu mẫu về cấu hình mặc định? Thao tác này không thể hoàn tác.'))return;groups=[{id:1,name:'Nhóm A',data:JSON.parse(JSON.stringify(initialDefaults))}];active=1;nextId=2;try{localStorage.removeItem(STORE);}catch(e){}restore(groups[0].data);persist();render();alert('Đã xóa toàn bộ nhóm. Biểu mẫu đã được đưa về cấu hình mặc định.');});
+document.querySelectorAll('#multiGroupLab button').forEach(()=>{});
+let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
+if(saved&&Array.isArray(saved.groups)&&saved.groups.length){groups=saved.groups;active=saved.active||groups[0].id;nextId=saved.nextId||groups.length+1;restore((groups.find(g=>g.id===active)||groups[0]).data);}
+else{groups=[{id:1,name:'Nhóm A',data:capture()}];active=1;nextId=2;persist();}
+syncGroupNames();
+render();
+// Bind directly to the button and expose a guarded entry point. This also
+// makes failures visible instead of silently leaving the quote un-frozen.
+window.freezeMultiGroupQuote=function(){
+ const status=$('labFreezeStatus');
+ try{
+  if(status)status.textContent='Đang chốt và lưu toàn bộ dữ liệu…';
+  freezeQuote();
+  if(!quoteLocked && status && !status.textContent.includes('Không thể lưu')) {
+   status.textContent='Chưa chốt được dữ liệu. Vui lòng kiểm tra thông tin và thử lại.';
+  }
+ }catch(error){
+  console.error('GROVA freeze quote failed:',error);
+  if(status)status.textContent='✕ Chốt dữ liệu thất bại: '+(error&&error.message?error.message:'Lỗi không xác định')+'. Chưa được phép xuất PDF.';
+  alert('CHỐT DỮ LIỆU THẤT BẠI.\\n'+(error&&error.message?error.message:'Lỗi không xác định')+'\\n\\nBản in chưa được chốt.');
+ }
+};
+$('labFreezeBtn').onclick=window.freezeMultiGroupQuote;
+$('labUnlockBtn').onclick=unlockQuote;
+try{frozenSnapshot=JSON.parse(localStorage.getItem(FREEZE_STORE)||'null');}catch(e){frozenSnapshot=null;}
+if(frozenSnapshot&&frozenSnapshot.version===1){quoteLocked=true;loadFrozenQuote();render();setQuoteLocked(true);}
+document.querySelectorAll('input,select,textarea').forEach(e=>{if(!e.closest('#multiGroupLab')){const update=()=>{snapshot();refreshSummary();};e.addEventListener('input',update);e.addEventListener('change',update);}});
+const vatControl=$('vatRate');if(vatControl){vatControl.addEventListener('input',refreshSummary);vatControl.addEventListener('change',refreshSummary);}
+// Printing is prepared once by quotePrintNow() in the original user click handler.
+ // Never rebuild appendices from beforeprint: iOS Safari may fire that event
+ // more than once while generating the native print preview.
+window.prepareMultiGroupQuote=prepareOutput;
+})();
+</script>
+
+
+<style id="quote-entry-mobile-layout">
+/* Compact, full-width quotation entry controls */
+@media screen {
+  .wrap > .sheet:first-child .grid { gap: 10px 14px; }
+  .wrap > .sheet:first-child .field { min-width: 0; }
+  .wrap > .sheet:first-child .field input,
+  .wrap > .sheet:first-child .field select,
+  .wrap > .sheet:first-child .field textarea {
+    display:block; width:100%; max-width:100%; min-width:0;
+    min-height:42px; height:42px; padding:9px 11px;
+    border:1px solid #dce2dd; border-radius:9px;
+    background:#fff; color:#262626; font:14px/1.35 Arial,sans-serif;
+    box-shadow:0 1px 2px #00000008;
+  }
+  .wrap > .sheet:first-child .field textarea { height:auto; min-height:76px; }
+  .wrap > .sheet:first-child .field label {
+    font-size:11px; line-height:1.3; letter-spacing:.15px;
+    margin:0 0 5px; min-height:0;
+  }
+  .wrap > .sheet:first-child .section { margin-top:18px; }
+  .wrap > .sheet:first-child .section h2 { margin-bottom:9px; }
+}
+@media screen and (max-width:650px) {
+  .wrap > .sheet:first-child { padding:18px 14px; }
+  .wrap > .sheet:first-child .grid {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px 10px;
+  }
+  .wrap > .sheet:first-child .field { min-width:0; }
+  .wrap > .sheet:first-child .field[style*="grid-column:1/-1"] { grid-column:1/-1 !important; }
+  .wrap > .sheet:first-child .field input,
+  .wrap > .sheet:first-child .field select { font-size:14px; }
+  .wrap > .sheet:first-child .field label { font-size:10px; min-height:27px; }
+  .wrap > .sheet:first-child .hero { padding:19px 0 12px; }
+  .wrap > .sheet:first-child .hero h1 { font-size:21px; line-height:1.2; }
+  .wrap > .sheet:first-child .section { margin-top:17px; }
+}
+@media screen and (max-width:360px) {
+  .wrap > .sheet:first-child .grid { grid-template-columns:1fr; }
+}
+@media print {
+  #quote-entry-mobile-layout { display:none!important; }
+}
+</style>
+
+<style id="quote-summary-mobile-layout">
+/* Mobile-only layout for the quotation summary; A4 print table stays unchanged. */
+@media screen and (max-width:650px) {
+  .wrap > .sheet:first-child .section:has(#subtotal) .table-wrap {
+    overflow:visible;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) table {
+    display:block;
+    width:100%;
+    border:0;
+    border-collapse:separate;
+    font-size:13px;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) thead {
+    display:none;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) tbody {
+    display:grid;
+    gap:9px;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) tbody tr {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-areas:
+      "desc desc desc"
+      "unit qty amount";
+    align-items:center;
+    gap:7px 10px;
+    padding:11px 12px;
+    border:1px solid #d8e0da;
+    border-radius:10px;
+    background:#fff;
+    box-shadow:0 1px 3px #00000008;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) tbody td {
+    min-width:0;
+    border:0;
+    padding:0;
+    text-align:left;
+    overflow-wrap:anywhere;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) tbody td:nth-child(1) {
+    display:none;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) tbody td:nth-child(2) {
+    grid-area:desc;
+    line-height:1.45;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) tbody td:nth-child(3) {
+    grid-area:unit;
+    color:#68736d;
+    font-size:11px;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) tbody td:nth-child(3)::before {
+    content:"ĐVT: ";
+    font-weight:700;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) tbody td:nth-child(4) {
+    grid-area:qty;
+    white-space:nowrap;
+    font-size:12px;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) tbody td:nth-child(4)::before {
+    content:"SL: ";
+    font-weight:700;
+    color:#68736d;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) tbody td:nth-child(5) {
+    grid-area:amount;
+    text-align:right;
+    white-space:nowrap;
+    font-weight:700;
+    color:#80601f;
+    font-size:13px;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) .totals {
+    width:100%;
+    margin-top:12px;
+    padding:11px 12px;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) .totals .grand {
+    font-size:17px;
+    gap:8px;
+  }
+  .wrap > .sheet:first-child .section:has(#subtotal) .totals .grand span:last-child {
+    text-align:right;
+    white-space:nowrap;
+  }
+}
+@media print {
+  #quote-summary-mobile-layout { display:none!important; }
+}
+</style>
+
+
+
+<style id="grova-professional-pdf-layout">
+@media print{
+  /* Security: internal costing must never be emitted, even when workflow sections are force-shown for printing. */
+  #internalPanel,
+  #internalPanel *,
+  .internal,
+  .internal.screen-only{display:none!important;visibility:hidden!important}
+  /* Compact the cover sheet: labels and values share rows, with a clear 3-column rhythm. */
+  .wrap>.sheet:first-child>.grid{
+    display:grid!important;
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:3px 12px!important;
+    margin-bottom:4px!important
+  }
+  .wrap>.sheet:first-child>.grid>.field{
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    align-content:start;
+    min-width:0;
+    padding:3px 0!important;
+    border-bottom:1px solid #e6e8e5
+  }
+  .wrap>.sheet:first-child>.grid>.field[style*="grid-column:1/-1"]{
+    grid-column:1/-1!important
+  }
+  .wrap>.sheet:first-child>.grid .field label{
+    font-size:8px!important;
+    line-height:1.15!important;
+    margin:0 0 1px!important;
+    color:#737b75!important
+  }
+  .wrap>.sheet:first-child>.grid .field input,
+  .wrap>.sheet:first-child>.grid .field select,
+  .wrap>.sheet:first-child>.grid .field .field-print-value{
+    font-size:10px!important;
+    line-height:1.2!important;
+    padding:0!important;
+    min-height:0!important;
+    border:0!important;
+    background:transparent!important;
+    overflow-wrap:anywhere
+  }
+  .wrap>.sheet:first-child>.hero{padding:7px 0 5px!important}
+  .wrap>.sheet:first-child>.hero h1{font-size:18px!important}
+  .wrap>.sheet:first-child>.section{margin-top:7px!important}
+  .wrap>.sheet:first-child>.section h2{font-size:10.5px!important;margin:5px 0 4px!important;padding-bottom:3px!important}
+  /* Technical appendix: fit the complete specification table and notes on one clean A4 page where possible. */
+  .wrap>.sheet:nth-of-type(2){break-after:page!important;page-break-after:always!important}
+  .wrap>.sheet:nth-of-type(2)>.brand{padding-bottom:4px!important}
+  .wrap>.sheet:nth-of-type(2)>.hero{padding:5px 0 4px!important}
+  .wrap>.sheet:nth-of-type(2)>.hero h1{font-size:16px!important;margin-bottom:2px!important}
+  .wrap>.sheet:nth-of-type(2)>.hero p{font-size:8.5px!important}
+  .wrap>.sheet:nth-of-type(2)>.section{margin-top:5px!important}
+  .wrap>.sheet:nth-of-type(2)>.section h2{font-size:9.5px!important;margin:4px 0 3px!important;padding-bottom:2px!important}
+  .wrap>.sheet:nth-of-type(2) .spec-table{font-size:9px!important;line-height:1.12!important}
+  .wrap>.sheet:nth-of-type(2) .spec-table th,
+  .wrap>.sheet:nth-of-type(2) .spec-table td{padding:2.5px 5px!important;line-height:1.12!important}
+  .wrap>.sheet:nth-of-type(2) .spec-table td:first-child{width:30%!important}
+  .wrap>.sheet:nth-of-type(2) .field-print-value{font-size:9px!important;line-height:1.12!important}
+  .wrap>.sheet:nth-of-type(2) .note{font-size:7.5px!important;line-height:1.15!important;margin:3px 0!important}
+  .wrap>.sheet:nth-of-type(2) .foot{font-size:7px!important;margin-top:5px!important;padding-top:3px!important}
+  .wrap>.sheet:nth-of-type(2) .section:last-child,
+  .wrap>.sheet:nth-of-type(2) .section:last-child .field{break-inside:avoid!important;page-break-inside:avoid!important}
+  /* Do not print blank UI panels or workflow-only elements. */
+  #multiGroupLab,.toolbar,.workflow-head,.workflow-progress,.workflow-caption,.workflow-actions{display:none!important}
+}
+@media screen{
+  #internalPanel{break-inside:avoid}
+}
+</style>
+
+<!-- FIVE_STEP_QUOTE_WORKFLOW_V1 -->
+<style id="five-step-quote-workflow">
+#multiGroupLab{position:relative}
+#multiGroupLab .workflow-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+#multiGroupLab .workflow-title{font-size:16px;font-weight:800;color:#80601f}
+#multiGroupLab .workflow-progress{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+#multiGroupLab .workflow-step{border:1px solid #d9dfda;border-radius:8px;padding:8px 5px;background:#f8faf8;color:#65716a;text-align:center;font-size:11px;line-height:1.3}
+#multiGroupLab .workflow-step b{display:block;font-size:13px;margin-bottom:3px}
+#multiGroupLab .workflow-step.current{background:#eaf2ed;border:2px solid #17604a;color:#174b3a;font-weight:700}
+#multiGroupLab .workflow-step.done{background:#f4f0e4;border-color:#d9c18a;color:#765b24}
+#multiGroupLab .workflow-caption{font-size:12px;color:#66716b;margin:0 0 10px}
+#multiGroupLab .workflow-actions{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+#multiGroupLab .workflow-actions button{min-height:40px}
+#multiGroupLab .workflow-actions .next{background:#17604a}
+.wizard-hidden{display:none!important}
+@media(max-width:520px){
+ #multiGroupLab{padding:11px}
+ #multiGroupLab .workflow-step{padding:7px 2px;font-size:9px}
+ #multiGroupLab .workflow-step b{font-size:12px}
+ #multiGroupLab .workflow-actions button{flex:1;padding:10px 7px}
+}
+@media print{#multiGroupLab{display:none!important}.wizard-hidden{display:block!important}}
+ .lab-actions{display:none!important;}
+</style>
+<script>
+(function(){
+'use strict';
+const lab=document.getElementById('multiGroupLab');
+const wrap=document.querySelector('.wrap');
+if(!lab||!wrap)return;
+// Keep the workflow controls at the top of the page on mobile and desktop.
+wrap.parentNode.insertBefore(lab,wrap);
+const steps=[
+ {title:'Thông tin công trình',desc:'Nhập thông tin chung của khách hàng và công trình. Loại thang và số lượng sẽ khai báo riêng ở bước 2.',els:()=>[wrap.querySelector('.sheet:first-child > .grid')]},
+ {title:'Cấu hình kỹ thuật',desc:'Hoàn tất thông số hố thang, tải trọng, tầng, PIT/OH và kích thước cửa/cabin cho từng nhóm.',els:()=>[...wrap.querySelectorAll('.sheet:first-child > .section, .sheet:nth-child(2) > .section')].filter(e=>{const h=e.querySelector('h2');return h&&(/01\s*[·.-]/.test(h.textContent)||/05\s*[·.-]/.test(h.textContent));})},
+ {title:'Thiết bị & hoàn thiện',desc:'Chọn máy kéo, tủ điều khiển, cửa tầng, vật liệu cabin và các thiết bị tương ứng.',els:()=>[...wrap.querySelectorAll('.sheet:nth-child(2) > .section, #imageGallerySheet')].filter(e=>{const h=e.querySelector('h2');return e.id==='imageGallerySheet'||(h&&/06\s*[·.-]/.test(h.textContent));})},
+ {title:'Giá vốn & giá bán',desc:'Nhập giá vốn, chi phí bổ sung, biên lợi nhuận hoặc giá bán tùy chỉnh cho nhóm đang chọn.',els:()=>[document.getElementById('internalPanel')]},
+ {title:'Tổng hợp & phát hành',desc:'Kiểm tra tổng giá các nhóm, VAT, tổng thanh toán, phạm vi cung cấp và điều khoản trước khi xuất PDF.',els:()=>[...wrap.querySelectorAll('.sheet:first-child > .section')].filter(e=>{const h=e.querySelector('h2');return h&&(/02\s*[·.-]/.test(h.textContent)||/03\s*[·.-]/.test(h.textContent)||/04\s*[·.-]/.test(h.textContent));})}
+];
+let current=0;
+const head=document.createElement('div');head.className='workflow-head';
+head.innerHTML='<div class="workflow-title">QUY TRÌNH LẬP BÁO GIÁ · 5 BƯỚC</div><span class="pill" id="workflowCounter">Bước 1 / 5</span>';
+// Chuyển loại thang và số lượng sang dữ liệu riêng của từng nhóm ở bước 2.
+const typeField=wrap.querySelector('#liftType')?.closest('.field');
+const qtyField=wrap.querySelector('#quantity')?.closest('.field');
+const techSec=[...wrap.querySelectorAll('.sheet:first-child > .section')].find(e=>(e.querySelector('h2')?.textContent||'').includes('01'));
+if(typeField&&qtyField&&techSec){
+ const groupMeta=document.createElement('div');groupMeta.className='multi-group-meta';
+ groupMeta.innerHTML='<h3>PHÂN LOẠI NHÓM THANG</h3><p>Chọn loại thang và số lượng cho cấu hình đang chọn. Mỗi loại thang khác nhau cần tạo một nhóm riêng.</p>';
+ const row=document.createElement('div');row.className='grid';row.append(typeField,qtyField);groupMeta.append(row);techSec.insertBefore(groupMeta,techSec.firstChild);
+}
+const progress=document.createElement('div');progress.className='workflow-progress';progress.id='workflowProgress';
+const caption=document.createElement('p');caption.className='workflow-caption';caption.id='workflowCaption';
+const actions=document.createElement('div');actions.className='workflow-actions';
+actions.innerHTML='<button type="button" class="secondary" id="workflowPrev">← Quay lại</button><button type="button" class="next" id="workflowNext">Tiếp tục →</button>';
+lab.insertBefore(actions,lab.querySelector('.lab-total'));
+lab.insertBefore(caption,actions);
+lab.insertBefore(progress,caption);
+lab.insertBefore(head,progress);
+steps.forEach((s,i)=>{const b=document.createElement('div');b.className='workflow-step';b.innerHTML='<b>0'+(i+1)+'</b>'+s.title.replace(' & ',' &amp; ');progress.append(b);});
+function getEls(){return steps.map(s=>s.els().filter(Boolean));}
+function saveActive(){if(typeof window.prepareMultiGroupQuote==='function'){/* no output preparation here; group script snapshots on every field edit */}}
+function validateWizardStep(step){
+ const issues=[];
+ const val=id=>String($(id)?.value??'').trim();
+ if(step===0){
+  if(!val('customer'))issues.push({id:'customer',label:'Tên khách hàng / đơn vị'});
+  if(!val('address'))issues.push({id:'address',label:'Địa chỉ công trình'});
+ }
+ if(step>=1&&step<=3){
+  if(typeof window.validateMultiGroupStep!=='function')return [{id:'labGroupTabs',label:'Không thể kiểm tra dữ liệu nhóm. Vui lòng tải lại trang.'}];
+  issues.push(...window.validateMultiGroupStep(step));
+ }
+ return issues;
+}
+function showStep(n){
+ current=Math.max(0,Math.min(4,n));
+ const groupActions=document.querySelector('#multiGroupLab .multi-lab-controls');
+ const groupTabs=document.getElementById('labGroupTabs');
+ // Group selection must remain available while editing equipment and pricing.
+ // Creating/deleting a configuration is restricted to step 2 (technical setup).
+ const canManageGroups=current===1;
+ const canSwitchGroups=current>=1&&current<=3;
+ if(groupActions)groupActions.style.display=canSwitchGroups?'flex':'none';
+ if(groupTabs)groupTabs.style.display=canSwitchGroups?'flex':'none';
+ const addBtn=document.getElementById('labAddGroup');
+ const saveBtn=document.getElementById('labSaveGroup');
+ const deleteBtn=document.getElementById('labDeleteGroup');
+ const clearBtn=document.getElementById('labClearAll');
+ if(addBtn)addBtn.style.display=canManageGroups?'':'none';
+ if(deleteBtn)deleteBtn.style.display=canManageGroups?'':'none';
+ if(clearBtn)clearBtn.style.display=canManageGroups?'':'none';
+ if(saveBtn)saveBtn.style.display=canSwitchGroups?'':'none';
+ const groups=getEls();
+ const all=new Set(groups.flat());
+ all.forEach(el=>el.classList.add('wizard-hidden'));
+ groups[current].forEach(el=>el.classList.remove('wizard-hidden'));
+ // Keep the company identity visible on every step.
+ const brand=wrap.querySelector('.sheet:first-child > .brand');
+ const hero=wrap.querySelector('.sheet:first-child > .hero');
+ if(brand)brand.classList.remove('wizard-hidden');
+ if(hero)hero.classList.remove('wizard-hidden');
+ [...progress.children].forEach((el,i)=>{el.classList.toggle('current',i===current);el.classList.toggle('done',i<current);});
+ document.getElementById('workflowCounter').textContent='Bước '+(current+1)+' / 5';
+ caption.innerHTML='<strong>'+steps[current].title+'</strong> — '+steps[current].desc;
+ document.getElementById('workflowPrev').disabled=current===0;
+ document.getElementById('workflowPrev').style.opacity=current===0?'.45':'1';
+ document.getElementById('workflowNext').textContent=current===4?'Quay lại đầu quy trình':'Tiếp tục →';
+ if(current===4){
+  const summary=document.getElementById('labAggregate');
+  if(summary)summary.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }else lab.scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.getElementById('workflowPrev').addEventListener('click',()=>showStep(current-1));
+document.getElementById('workflowNext').addEventListener('click',()=>{
+ if(current===4){showStep(0);return;}
+ if(typeof window.syncAll==='function')window.syncAll();
+ const issues=validateWizardStep(current);
+ if(issues.length){
+  const message='CHƯA THỂ SANG BƯỚC TIẾP THEO. Vui lòng hoàn thành các mục bắt buộc:\\n\\n• '+issues.map(x=>x.label).join('\\n• ');
+  const status=$('labFreezeStatus');
+  if(status)status.textContent='⚠ Còn '+issues.length+' mục bắt buộc ở bước '+(current+1)+'.';
+  alert(message);
+  const target=$(issues[0].id);
+  if(target){target.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>target.focus?.(),250);}
+  return;
+ }
+ showStep(current+1);
+});
+ window.showMultiQuoteStep=showStep;
+// Re-evaluate group-specific sections after the original multi-group module has initialized.
+showStep(0);
+// Print CSS temporarily reveals every workflow section without changing the active screen step.
+})();
+</script>
+
 </body></html>
