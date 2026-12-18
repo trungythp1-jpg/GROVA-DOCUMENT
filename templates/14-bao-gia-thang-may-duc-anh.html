@@ -781,6 +781,65 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
   .gallery-thankyou strong { font-size:13px; }
 }
 
+
+/* FINAL PRINT PAGINATION OVERRIDE — prevent blank pages and let appendices flow. */
+@media print {
+  .wrap > .sheet,
+  .wrap > .sheet.technical-appendix,
+  .wrap > .sheet.multi-generated-appendix,
+  .wrap > #imageGallerySheet,
+  .wrap > .sheet.multi-generated-gallery {
+    display:block !important;
+    visibility:visible !important;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    overflow:visible !important;
+    break-before:auto !important;
+    page-break-before:auto !important;
+    break-inside:auto !important;
+    page-break-inside:auto !important;
+    break-after:page !important;
+    page-break-after:always !important;
+  }
+  .wrap > .sheet:last-of-type {
+    break-after:auto !important;
+    page-break-after:auto !important;
+  }
+  .technical-appendix .section,
+  .technical-appendix .table-wrap,
+  .technical-appendix table,
+  .technical-appendix tbody {
+    height:auto !important;
+    max-height:none !important;
+    overflow:visible !important;
+    break-inside:auto !important;
+    page-break-inside:auto !important;
+  }
+  .technical-appendix tr {
+    break-inside:avoid !important;
+    page-break-inside:avoid !important;
+  }
+  #imageGallerySheet,
+  .multi-generated-gallery {
+    break-inside:auto !important;
+    page-break-inside:auto !important;
+  }
+  #imageGallerySheet .gallery-grid,
+  .multi-generated-gallery .gallery-grid {
+    display:grid !important;
+    grid-template-rows:none !important;
+    grid-auto-rows:auto !important;
+    break-inside:auto !important;
+    page-break-inside:auto !important;
+  }
+  #imageGallerySheet .gallery-card,
+  .multi-generated-gallery .gallery-card {
+    break-inside:avoid !important;
+    page-break-inside:avoid !important;
+  }
+}
+
 </style>
 
 
