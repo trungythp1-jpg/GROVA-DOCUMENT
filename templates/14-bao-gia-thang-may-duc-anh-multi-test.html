@@ -1094,7 +1094,7 @@ const STORE='ducAnhElevatorMultiGroupTestV2';
 const labIds=['liftType','quantity','capacity','stops','speed','doors','shaftW','shaftD','pit','oh','machineRoom','motor','motorOrigin','controller','doorOpening','doorType','doorSize','cabinSize','leftWall','rightWall','rearWall','ceiling','floorFinish','handrail','buttonModel','power','counterweight','counterweightPosition','cableType','cableOrigin','cabinRail','cabinRailOrigin','counterweightRail','counterweightRailOrigin','safety','technicalNotes','includeFrame','costLift','costFrame','costExtra','extraLabel','margin','overrideLift','overrideFrame','overrideExtra'];
 const $=id=>document.getElementById(id),parseMoney=v=>Number(String(v??'').replace(/[^0-9-]/g,''))||0,money=n=>Math.round(n||0).toLocaleString('vi-VN')+' đ';
 let groups=[],active=1,nextId=1;
-let originalAppendixSheet=null, pristineAppendixTemplate=null;
+let originalAppendixSheet=null, pristineAppendixTemplate=null, pristineGalleryTemplate=null;
 const FREEZE_STORE=STORE+'_FINAL_SNAPSHOT';
 let frozenSnapshot=null,quoteLocked=false;
 function collectWholeForm(){
@@ -1289,6 +1289,7 @@ function buildAppendices(){
  }
  const gallery=$('imageGallerySheet');
  if(!gallery)return;
+ if(!pristineGalleryTemplate)pristineGalleryTemplate=gallery.cloneNode(true);
  wrap.querySelectorAll('.multi-generated-appendix,.multi-generated-gallery').forEach(e=>e.remove());
  const current=capture(), appendixSnapshots=[], gallerySnapshots=[];
  const text=(root,id,value)=>{const el=root.querySelector('#'+id);if(el)el.textContent=value;};
@@ -1347,7 +1348,7 @@ function buildAppendices(){
   // Tránh ID trùng lặp làm syncAll/printPrepare ghi đè phụ lục của nhóm khác.
   appendix.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
   appendixSnapshots.push(appendix);
-  const galleryCopy=gallery.cloneNode(true);
+  const galleryCopy=pristineGalleryTemplate.cloneNode(true);
   const gh=galleryCopy.querySelector('.hero h1');if(gh)gh.textContent='HÌNH ẢNH THIẾT BỊ & VẬT LIỆU · '+g.name;
   const gp=galleryCopy.querySelector('.hero p');if(gp)gp.textContent='Hình ảnh tham khảo theo cấu hình '+g.name;
   // Dựng thư viện ảnh từ lựa chọn riêng của nhóm này, không sao chép ảnh nhóm đang mở.
