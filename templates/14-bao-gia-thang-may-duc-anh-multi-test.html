@@ -1682,6 +1682,43 @@ lab.insertBefore(head,progress);
 steps.forEach((s,i)=>{const b=document.createElement('div');b.className='workflow-step';b.innerHTML='<b>0'+(i+1)+'</b>'+s.title.replace(' & ',' &amp; ');progress.append(b);});
 function getEls(){return steps.map(s=>s.els().filter(Boolean));}
 function saveActive(){if(typeof window.prepareMultiGroupQuote==='function'){/* no output preparation here; group script snapshots on every field edit */}}
+function validateWizardStep(step){
+ const issues=[];
+ const val=id=>String($(id)?.value??'').trim();
+ if(step===0){
+  if(!val('customer'))issues.push({id:'customer',label:'Tên khách hàng / đơn vị'});
+  if(!val('address'))issues.push({id:'address',label:'Địa chỉ công trình'});
+ }
+ const checkGroup=(ids,labels)=>{
+  snapshot();
+  groups.forEach((g,index)=>{
+   const d=g.data||{},prefix=(g.name||('Nhóm '+(index+1)))+' — ';
+   ids.forEach(id=>{
+    if(!String(d[id]??'').trim())issues.push({id,label:prefix+labels[id]});
+   });
+  });
+ };
+ if(step===1){
+  checkGroup(['liftType','quantity','capacity','stops','speed'],{liftType:'Loại thang',quantity:'Số lượng thang',capacity:'Tải trọng',stops:'Số điểm dừng',speed:'Tốc độ'});
+  groups.forEach((g,index)=>{const q=Number(g.data?.quantity);if(!Number.isFinite(q)||q<1)issues.push({id:'quantity',label:(g.name||('Nhóm '+(index+1)))+' — Số lượng phải từ 1 trở lên'});});
+ }
+ if(step===2){
+  checkGroup(['motor','controller','doorOpening','doorType','doorSize','cabinSize','leftWall','rightWall','rearWall','ceiling','floorFinish','handrail','buttonModel','cableType','cabinRail'],{
+   motor:'Máy kéo',controller:'Tủ điều khiển',doorOpening:'Kiểu mở cửa',doorType:'Mẫu cửa tầng',doorSize:'Kích thước cửa tầng',cabinSize:'Kích thước cabin',leftWall:'Vách hông trái',rightWall:'Vách hông phải',rearWall:'Vách sau cabin',ceiling:'Trần giả / chiếu sáng',floorFinish:'Sàn cabin',handrail:'Tay vịn',buttonModel:'Nút bấm',cableType:'Cáp',cabinRail:'Rail cabin'
+  });
+  groups.forEach((g,index)=>['doorSize','cabinSize'].forEach(id=>{if(g.data?.[id]==='__custom__'&&!String(g.data?.[id+'Custom']||'').trim())issues.push({id,label:(g.name||('Nhóm '+(index+1)))+' — cần nhập nội dung kích thước tùy chỉnh'});}));
+ }
+ if(step===3){
+  snapshot();
+  groups.forEach((g,index)=>{
+   const d=g.data||{},prefix=(g.name||('Nhóm '+(index+1)))+' — ';
+   if(!(price(d,'overrideLift','costLift')>0))issues.push({id:'overrideLift',label:prefix+'Giá bán thang (hoặc giá vốn và biên lợi nhuận)'});
+   if(d.includeFrame&&!(price(d,'overrideFrame','costFrame')>0))issues.push({id:'overrideFrame',label:prefix+'Giá khung thép'});
+  });
+  if(!groups.length)issues.push({id:'labAddGroup',label:'Tạo ít nhất một nhóm thang'});
+ }
+ return issues;
+}
 function showStep(n){
  current=Math.max(0,Math.min(4,n));
  const groupActions=document.querySelector('#multiGroupLab .multi-lab-controls');
@@ -1721,7 +1758,21 @@ function showStep(n){
  }else lab.scrollIntoView({behavior:'smooth',block:'start'});
 }
 document.getElementById('workflowPrev').addEventListener('click',()=>showStep(current-1));
-document.getElementById('workflowNext').addEventListener('click',()=>showStep(current===4?0:current+1));
+document.getElementById('workflowNext').addEventListener('click',()=>{
+ if(current===4){showStep(0);return;}
+ if(typeof window.syncAll==='function')window.syncAll();
+ const issues=validateWizardStep(current);
+ if(issues.length){
+  const message='CHƯA THỂ SANG BƯỚC TIẾP THEO. Vui lòng hoàn thành các mục bắt buộc:\\n\\n• '+issues.map(x=>x.label).join('\\n• ');
+  const status=$('labFreezeStatus');
+  if(status)status.textContent='⚠ Còn '+issues.length+' mục bắt buộc ở bước '+(current+1)+'.';
+  alert(message);
+  const target=$(issues[0].id);
+  if(target){target.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>target.focus?.(),250);}
+  return;
+ }
+ showStep(current+1);
+});
  window.showMultiQuoteStep=showStep;
 // Re-evaluate group-specific sections after the original multi-group module has initialized.
 showStep(0);
