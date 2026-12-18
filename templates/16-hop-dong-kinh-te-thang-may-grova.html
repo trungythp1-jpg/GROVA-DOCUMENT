@@ -164,6 +164,73 @@ header.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 }
 @media(max-width:650px){.spec-table{font-size:10px}.spec-table td,.spec-table th{padding:5px 4px}.spec-table td:first-child{width:36%}.spec-table.spec td:first-child{width:8%}.spec-table.spec td:nth-child(2){width:32%}}
 
+
+/* GROVA layout refinement: technical-spec heading and key equipment images */
+.spec-start{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:0!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  text-align:center!important;
+  padding:13px 12px 11px!important;
+  margin:0 0 12px!important;
+  border:1px solid #cbd9d0!important;
+  border-bottom:4px solid var(--green)!important;
+  border-radius:8px 8px 2px 2px!important;
+  background:linear-gradient(180deg,#f4f8f5 0%,#ffffff 100%)!important;
+}
+.spec-start>strong{
+  display:block!important;
+  width:100%!important;
+  text-align:center!important;
+  color:var(--green)!important;
+  font-size:24px!important;
+  font-weight:800!important;
+  letter-spacing:1.15px!important;
+  line-height:1.25!important;
+  margin:0!important;
+}
+.spec-start>div{display:none!important}
+.library-picker[data-library="machine"] .chosen-photo,
+.library-picker[data-library="controller"] .chosen-photo{
+  display:block!important;
+  width:auto!important;
+  max-width:100%!important;
+  height:150px!important;
+  max-height:150px!important;
+  object-fit:contain!important;
+  margin:12px auto!important;
+}
+@media print{
+  .spec-start{
+    display:flex!important;
+    padding:5mm 3mm 4mm!important;
+    margin:0 0 4mm!important;
+    border:1px solid #aebdb3!important;
+    border-bottom:2.5pt solid var(--green)!important;
+    border-radius:5px 5px 1px 1px!important;
+    background:#f4f8f5!important;
+    break-after:avoid!important;
+    page-break-after:avoid!important;
+  }
+  .spec-start>strong{
+    font-size:17pt!important;
+    letter-spacing:.8px!important;
+    line-height:1.2!important;
+  }
+  .library-picker[data-library="machine"] .chosen-photo{
+    width:auto!important;height:28mm!important;max-height:28mm!important;
+    max-width:100%!important;object-fit:contain!important;margin:2mm auto!important;
+  }
+  .library-picker[data-library="controller"] .chosen-photo{
+    width:auto!important;height:25mm!important;max-height:25mm!important;
+    max-width:100%!important;object-fit:contain!important;margin:2mm auto!important;
+  }
+}
+
 </style>
 </head>
 <body>
