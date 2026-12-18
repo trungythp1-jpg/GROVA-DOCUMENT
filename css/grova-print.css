@@ -1,0 +1,66 @@
+/* GROVA DOCUMENT — shared A4 PDF/print geometry.
+   The browser's native print dialog remains the transport, but every template
+   now uses one page box and one content width on iPhone, iPad and desktop. */
+@page {
+  size: A4 portrait !important;
+  margin: 20mm 15mm 20mm 27mm !important;
+}
+@media print {
+  *, *::before, *::after { box-sizing: border-box !important; }
+  html, body {
+    width: auto !important; min-width: 0 !important; max-width: none !important;
+    height: auto !important; min-height: 0 !important; max-height: none !important;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important;
+    background: #fff !important; transform: none !important; zoom: 1 !important;
+    -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+  }
+  .toolbar, .topbar, .topbar-actions, .app-topbar, .control-panel,
+  .form-panel, .preview-heading, .preview-title, .preview-toolbar,
+  .toolbar-note, .print-btn, .back-btn, .no-print, .screen-only,
+  .entry-panel, .entry-actions, .contract-sign-action,
+  .contract-sign-modal, #grovaPdfPreviewOverlay {
+    display: none !important;
+  }
+  .wrap, .workspace, .preview-area, .preview-panel, .preview-container,
+  .document-wrap, .page, .paper-wrap, .panel, #contract {
+    display: block !important; width: auto !important; min-width: 0 !important;
+    max-width: none !important; height: auto !important; min-height: 0 !important;
+    max-height: none !important; margin: 0 !important; padding: 0 !important;
+    overflow: visible !important; transform: none !important; box-shadow: none !important;
+  }
+  .sheet, .paper, .document, #documentPreview, #paper,
+  article.paper, #contract > .sheet {
+    display: block !important; position: relative !important;
+    width: auto !important; min-width: 0 !important; max-width: none !important;
+    height: auto !important; min-height: 0 !important; max-height: none !important;
+    margin: 0 !important; padding: 0 !important; overflow: visible !important;
+    transform: none !important; zoom: 1 !important; box-shadow: none !important;
+    background: #fff !important; border-radius: 0 !important;
+    break-after: auto; page-break-after: auto;
+  }
+  .sheet + .sheet, .paper + .paper { break-before: auto; page-break-before: auto; }
+  .sheet:last-child, .paper:last-child, .document:last-child {
+    break-after: auto !important; page-break-after: auto !important;
+    margin-bottom: 0 !important;
+  }
+  table { max-width: 100% !important; border-collapse: collapse; }
+  thead { display: table-header-group; }
+  tfoot { display: table-footer-group; }
+  tr, img, .signature, .signatures, .signature-grid,
+  .signature-box, .signature-block, .gallery-card {
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  p, li, h1, h2, h3, h4 { orphans: 3; widows: 3; }
+  img { max-width: 100%; }
+  input, select, textarea { max-width: 100%; }
+  .grova-cover {
+    width: 100% !important; min-width: 0 !important; max-width: none !important;
+    height: 257mm !important; min-height: 257mm !important; max-height: 257mm !important;
+    margin: 0 !important; padding: 13mm 15mm 10mm !important;
+    box-sizing: border-box !important; overflow: hidden !important;
+    border: 0 !important; break-after: page !important; page-break-after: always !important;
+  }
+  .grova-cover .cover-bottom { margin-top: auto !important; }
+  .grova-cover .cover-project-card,
+  .grova-cover .cover-elevator-block { break-inside: avoid !important; page-break-inside: avoid !important; }
+}
