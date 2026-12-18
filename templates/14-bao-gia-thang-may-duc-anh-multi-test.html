@@ -790,7 +790,7 @@ function quotePrintNow(){
     if(typeof window.printPrepare==='function') window.printPrepare();
   } catch(error) {
     console.error('GROVA quote print preparation failed:', error);
-    alert('Không thể chuẩn bị bản in. Dữ liệu đã chốt vẫn được giữ nguyên. Vui lòng tải lại trang và thử lại.');
+    alert('Không thể chuẩn bị bản in. Dữ liệu đã chốt vẫn được giữ nguyên.\\n\\nChi tiết: '+(error&&error.message?error.message:'Lỗi không xác định')+'\\n\\nVui lòng gửi ảnh thông báo này để xử lý đúng lỗi.');
     return;
   }
 
@@ -1367,15 +1367,33 @@ function prepareOutput(){
   alert('Bạn cần bấm “Chốt dữ liệu & lưu bản in” trước khi xuất PDF.');
   return false;
  }
+ let stage='khôi phục dữ liệu đã chốt';
  const current=groups.find(g=>g.id===active)?.data||capture();
- if(typeof window.syncAll==='function')window.syncAll();
- buildQuoteRows();buildAppendices();restoreRaw(current);
- const qty=groups.reduce((a,g)=>a+calc(g).q,0);
- if($('quantity'))$('quantity').value=qty;
- if(typeof window.syncAll==='function')window.syncAll();
- buildQuoteRows();setText('clientQty',qty);
- if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
- return true;
+ try{
+  // Đồng bộ phần báo giá tổng khi dữ liệu đã chốt còn nguyên trong bộ nhớ.
+  stage='đồng bộ bảng báo giá tổng';
+  if(typeof window.syncAll==='function')window.syncAll();
+  const qty=groups.reduce((a,g)=>a+calc(g).q,0);
+  if($('quantity'))$('quantity').value=qty;
+  if(typeof window.syncAll==='function')window.syncAll();
+  buildQuoteRows();
+  setText('clientQty',qty);
+  if(typeof window.updatePaymentPlan==='function')window.updatePaymentPlan(false);
+  // Phải dựng phụ lục sau lần sync cuối cùng. Nếu syncAll chạy sau bước này,
+  // nó sẽ ghi đè thông số nhóm 1 lên phụ lục đầu tiên.
+  stage='tạo phụ lục riêng cho từng nhóm thang';
+  buildAppendices();
+  // Khôi phục biểu mẫu nhập liệu; tuyệt đối không gọi calculate/syncAll nữa
+  // vì chúng sẽ ghi đè nội dung phụ lục vừa tạo.
+  stage='hoàn tất các giá trị hiển thị khi in';
+  restoreRaw(current);
+  if(typeof window.printPrepare==='function')window.printPrepare();
+  return true;
+ }catch(error){
+  try{restoreRaw(current);}catch(restoreError){console.error('Không khôi phục được biểu mẫu sau lỗi in:',restoreError);}
+  console.error('Lỗi chuẩn bị báo giá tại bước:',stage,error);
+  throw new Error(stage+': '+(error&&error.message?error.message:String(error)));
+ }
 }
 $('labAddGroup').addEventListener('click',function(event){
    event.preventDefault();
