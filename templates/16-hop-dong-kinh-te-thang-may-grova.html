@@ -231,6 +231,16 @@ header.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   }
 }
 
+
+/* GROVA: tăng khoảng ký tên ở trang cuối, ưu tiên đủ chỗ ký tay khi in A4 */
+.signatures{margin-top:48px!important;gap:42px!important}
+.signatures .signature-space{height:88px!important;min-height:88px!important}
+.signatures .contract-sign-name{min-height:22px!important}
+@media print{
+  .signatures{margin-top:8mm!important;gap:12mm!important;break-inside:avoid!important;page-break-inside:avoid!important}
+  .signatures .signature-space{height:24mm!important;min-height:24mm!important}
+  .signatures .contract-sign-name{min-height:6mm!important}
+}
 </style>
 </head>
 <body>
