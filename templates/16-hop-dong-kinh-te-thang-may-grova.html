@@ -307,47 +307,12 @@ header.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 
 </style>
   <link rel="stylesheet" href="../css/grova-print.css?v=20261218b">
-<style id="grova-cover-one-page-redesign">
+
+<style id="grova-cover-customer-only">
 @media print {
-  @page { size:A4 portrait; margin:20mm 15mm 20mm 27mm; }
-  #contract > #grovaContractCover {
-    display:block!important; position:relative!important; box-sizing:border-box!important;
-    width:168mm!important; min-width:168mm!important; max-width:168mm!important;
-    height:257mm!important; min-height:257mm!important; max-height:257mm!important;
-    margin:0!important; padding:0!important; overflow:hidden!important;
-    border:0!important; box-shadow:none!important; transform:none!important;
-    break-before:auto!important; page-break-before:auto!important;
-    break-after:page!important; page-break-after:always!important;
-    break-inside:avoid!important; page-break-inside:avoid!important;
-    color:#20382e!important; background:#fff!important;
-  }
-  #grovaContractCover * { box-sizing:border-box!important; }
-  #grovaContractCover .cover-redesign-top {display:flex!important;justify-content:space-between!important;align-items:flex-start!important;border-bottom:1.2px solid #285d49!important;padding:0 0 5mm!important}
-  #grovaContractCover .cover-redesign-brand {display:flex!important;align-items:center!important;gap:4mm!important;min-width:0!important}
-  #grovaContractCover .cover-redesign-brand img {display:block!important;width:36mm!important;height:17mm!important;object-fit:contain!important}
-  #grovaContractCover .cover-redesign-brand strong {display:block!important;font:700 9pt/1.3 Arial,sans-serif!important;color:#285d49!important}
-  #grovaContractCover .cover-redesign-brand span {display:block!important;margin-top:1.5mm!important;font:600 6pt/1.3 Arial,sans-serif!important;letter-spacing:.5px!important;color:#77877e!important}
-  #grovaContractCover .cover-redesign-meta {font:700 6.5pt/1.3 Arial,sans-serif!important;letter-spacing:1.2px!important;color:#8a7747!important;padding-top:2mm!important}
-  #grovaContractCover .cover-redesign-title {text-align:center!important;margin:17mm 0 11mm!important}
-  #grovaContractCover .cover-redesign-title>div {font:700 25pt/1.15 Georgia,"Times New Roman",serif!important;letter-spacing:.2px!important;color:#1e4938!important}
-  #grovaContractCover .cover-redesign-title>span {display:block!important;margin-top:3mm!important;font:700 10pt/1.3 Arial,sans-serif!important;color:#62786c!important}
-  #grovaContractCover .cover-redesign-customer {text-align:center!important;margin:0 8mm 9mm!important;padding:0 0 6mm!important;border-bottom:1px solid #dce5df!important}
-  #grovaContractCover .cover-redesign-customer small,
-  #grovaContractCover .cover-redesign-project small {display:block!important;font:700 7pt/1.2 Arial,sans-serif!important;letter-spacing:1.5px!important;color:#a18a50!important;margin-bottom:2.5mm!important}
-  #grovaContractCover .cover-redesign-customer strong {display:block!important;font:700 17pt/1.2 Georgia,"Times New Roman",serif!important;color:#203c30!important;overflow-wrap:anywhere!important}
-  #grovaContractCover .cover-redesign-customer span {display:block!important;margin-top:2mm!important;font:600 6pt/1.2 Arial,sans-serif!important;letter-spacing:1px!important;color:#849187!important}
-  #grovaContractCover .cover-redesign-project {padding:5mm 7mm!important;margin:0 0 8mm!important;background:#f2f6f3!important;border-left:2px solid #285d49!important}
-  #grovaContractCover .cover-redesign-project>strong {display:block!important;font:700 14pt/1.25 Georgia,"Times New Roman",serif!important;color:#203c30!important;overflow-wrap:anywhere!important}
-  #grovaContractCover .cover-redesign-address-label {display:block!important;margin-top:3mm!important;font:700 6pt/1.2 Arial,sans-serif!important;letter-spacing:1px!important;color:#78877e!important}
-  #grovaContractCover .cover-redesign-project>span:last-child {display:block!important;margin-top:1mm!important;font:400 9pt/1.3 Georgia,"Times New Roman",serif!important;color:#34483d!important;overflow-wrap:anywhere!important}
-  #grovaContractCover .cover-redesign-specs {display:grid!important;grid-template-columns:1fr 1fr!important;column-gap:10mm!important;row-gap:4mm!important;padding:0 2mm!important}
-  #grovaContractCover .cover-redesign-section {grid-column:1/-1!important;font:700 7pt/1.2 Arial,sans-serif!important;letter-spacing:1.3px!important;color:#a18a50!important;margin-bottom:1mm!important}
-  #grovaContractCover .cover-redesign-specs>div:not(.cover-redesign-section) {padding:0 0 2mm!important;border-bottom:1px solid #dce5df!important}
-  #grovaContractCover .cover-redesign-specs small {display:block!important;font:700 6pt/1.2 Arial,sans-serif!important;color:#87948b!important;letter-spacing:.8px!important}
-  #grovaContractCover .cover-redesign-specs strong {display:block!important;margin-top:1mm!important;font:700 10pt/1.25 Georgia,"Times New Roman",serif!important;color:#28513f!important}
-  #grovaContractCover .cover-redesign-footer {position:absolute!important;left:0!important;right:0!important;bottom:0!important;text-align:center!important}
-  #grovaContractCover .cover-redesign-footer>strong {display:block!important;font:700 8pt/1.2 Arial,sans-serif!important;letter-spacing:1.2px!important;color:#64786d!important;padding-bottom:3mm!important}
-  #grovaContractCover .cover-redesign-footer>div {display:flex!important;justify-content:space-between!important;border-top:1px solid #cbd8cf!important;padding-top:2.5mm!important;font:700 6pt/1.2 Arial,sans-serif!important;letter-spacing:.7px!important;color:#7a8a80!important}
+  .cover-customer-name { margin:0 12mm 6mm!important; padding:3mm 0 4mm!important; text-align:center!important; border-bottom:1px solid #dce5df!important; break-inside:avoid!important; page-break-inside:avoid!important; }
+  .cover-customer-name span { display:block!important; margin-bottom:1.5mm!important; font:700 6.5pt/1.2 Arial,sans-serif!important; letter-spacing:1.3px!important; color:#9b8752!important; }
+  .cover-customer-name strong { display:block!important; font:700 13pt/1.2 Georgia,"Times New Roman",serif!important; color:#203c30!important; overflow-wrap:anywhere!important; }
 }
 </style>
 </head>
@@ -360,40 +325,42 @@ header.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 <div id="entryStatus" role="status" class="entry-status">Chưa kiểm tra thông tin.</div>
 </section>
 <div class="wrap" id="contract">
-<section class="sheet cover grova-cover" id="grovaContractCover">
-  <div class="cover-redesign-top">
-    <div class="cover-redesign-brand">
-      <img src="../data/grova_logo.png" alt="GROVA HOLDINGS">
-      <div><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong><span>GIẢI PHÁP THANG MÁY &amp; DỊCH VỤ KỸ THUẬT</span></div>
-    </div>
-    <div class="cover-redesign-meta">HỒ SƠ HỢP ĐỒNG</div>
-  </div>
-  <div class="cover-redesign-title">
-    <div>HỢP ĐỒNG KINH TẾ</div>
-    <span>Số: <span class="field edit" contenteditable="true" id="contractNo">2026/HĐKT-GROVA</span></span>
-  </div>
-  <div class="cover-redesign-customer">
-    <small>KHÁCH HÀNG</small>
+<section class="sheet cover grova-cover">
+  <div class="cover-topline"><span class="cover-brand-label">GROVA HOLDINGS</span><span class="cover-document-label">HỒ SƠ HỢP ĐỒNG</span></div>
+  <header class="cover-brand">
+    <img class="brand-logo" src="../data/grova_logo.png" alt="GROVA HOLDINGS">
+    <div class="cover-brand-copy"><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong><span>GIẢI PHÁP THANG MÁY &amp; DỊCH VỤ KỸ THUẬT</span></div>
+  </header>
+  <div class="cover-rule"></div>
+  <div class="cover-title-block">
+    <div class="cover-kicker">HỢP ĐỒNG</div>
+  <div class="cover-customer-name">
+    <span>KHÁCH HÀNG</span>
     <strong id="coverCustomerName">Tên khách hàng</strong>
-    <span>ĐẠI DIỆN BÊN A</span>
   </div>
-  <div class="cover-redesign-project">
-    <small>THÔNG TIN CÔNG TRÌNH</small>
-    <strong class="field edit" contenteditable="true" id="projectName" data-placeholder="Nhập tên công trình"></strong>
-    <span class="cover-redesign-address-label">ĐỊA ĐIỂM LẮP ĐẶT</span>
-    <span class="field edit" contenteditable="true" id="projectAddress" data-placeholder="Nhập địa chỉ công trình"></span>
+    <h1>HỢP ĐỒNG KINH TẾ</h1>
+    <div class="cover-contract-no">Số: <span class="field edit" contenteditable="true" id="contractNo">2026/HĐKT-GROVA</span></div>
   </div>
-  <div class="cover-redesign-specs">
-    <div class="cover-redesign-section">THÔNG SỐ THANG MÁY</div>
-    <div><small>LOẠI THANG</small><strong class="field edit" contenteditable="true" id="elevatorType">Thang khách</strong></div>
-    <div><small>TẢI TRỌNG</small><strong><span class="field edit" contenteditable="true" id="loadCapacity">450</span> KG</strong></div>
-    <div><small>SỐ TẦNG</small><strong class="field edit" contenteditable="true" id="floorCount">4</strong></div>
-    <div><small>TỐC ĐỘ</small><strong><span class="field edit" contenteditable="true" id="speed">60</span> m/phút</strong></div>
-    <div><small>SỐ LƯỢNG</small><strong class="field edit" contenteditable="true" id="quantity">1</strong></div>
+  <div class="cover-project-card">
+    <div class="cover-section-label">THÔNG TIN CÔNG TRÌNH</div>
+    <div class="cover-project-name"><span class="field edit" contenteditable="true" id="projectName" data-placeholder="Nhập tên công trình"></span></div>
+    <div class="cover-project-address-label">ĐỊA ĐIỂM THỰC HIỆN</div>
+    <div class="cover-project-address"><span class="field edit" contenteditable="true" id="projectAddress" data-placeholder="Nhập địa chỉ công trình"></span></div>
   </div>
-  <div class="cover-redesign-footer">
-    <strong>HẢI PHÒNG · NĂM <span class="field edit" contenteditable="true" id="contractYear">2026</span></strong>
-    <div><span>GROVA HOLDINGS</span><span>GROVA.COM</span><span>TRANG 01</span></div>
+  <div class="cover-elevator-block">
+    <div class="cover-section-label">THÔNG TIN THIẾT BỊ</div>
+    <div class="cover-spec-grid">
+      <div class="cover-spec"><span>Loại thang</span><strong class="field edit" contenteditable="true" id="elevatorType">Thang khách</strong></div>
+      <div class="cover-spec"><span>Tải trọng</span><strong class="field edit" contenteditable="true" id="loadCapacity">0 KG</strong></div>
+      <div class="cover-spec"><span>Số tầng</span><strong class="field edit" contenteditable="true" id="floorCount">0</strong></div>
+      <div class="cover-spec"><span>Tốc độ</span><strong class="field edit" contenteditable="true" id="speed">60 m/phút</strong></div>
+      <div class="cover-spec cover-spec-wide"><span>Số lượng</span><strong class="field edit" contenteditable="true" id="quantity">0</strong></div>
+    </div>
+  </div>
+  <div class="cover-bottom">
+    <div class="cover-year">HẢI PHÒNG · NĂM <span contenteditable="true" class="field edit" id="contractYear">2026</span></div>
+    <div class="cover-bottom-rule"></div>
+    <div class="cover-footer"><span>GROVA HOLDINGS</span><span>GROVA.COM</span><span>TRANG 01</span></div>
   </div>
 </section>
 <section class="sheet">
