@@ -1123,6 +1123,28 @@ function setQuoteLocked(locked){
  if(unlock)unlock.style.display=quoteLocked?'inline-flex':'none';
  if(status)status.textContent=quoteLocked?'✓ ĐÃ CHỐT: Nội dung báo giá và cấu hình đã được cố định. Xuất PDF sẽ dùng đúng bản đã lưu.':'Chưa chốt dữ liệu. Hãy kiểm tra các nhóm và bấm “Chốt dữ liệu & lưu bản in” trước khi xuất PDF.';
 }
+window.validateMultiGroupStep=function(step){
+ const issues=[];
+ const requiredByStep={
+  1:{liftType:'Loại thang',quantity:'Số lượng thang',capacity:'Tải trọng',stops:'Số điểm dừng',speed:'Tốc độ'},
+  2:{motor:'Máy kéo',controller:'Tủ điều khiển',doorOpening:'Kiểu mở cửa',doorType:'Mẫu cửa tầng',doorSize:'Kích thước cửa tầng',cabinSize:'Kích thước cabin',leftWall:'Vách hông trái',rightWall:'Vách hông phải',rearWall:'Vách sau cabin',ceiling:'Trần giả / chiếu sáng',floorFinish:'Sàn cabin',handrail:'Tay vịn',buttonModel:'Nút bấm',cableType:'Cáp',cabinRail:'Rail cabin'}
+ };
+ snapshot();
+ groups.forEach((g,index)=>{
+  const d=g.data||{},prefix=(g.name||('Nhóm '+(index+1)))+' — ';
+  Object.entries(requiredByStep[step]||{}).forEach(([id,label])=>{
+   if(!String(d[id]??'').trim())issues.push({id,label:prefix+label});
+  });
+  if(step===1&&(!Number.isFinite(Number(d.quantity))||Number(d.quantity)<1))issues.push({id:'quantity',label:prefix+'Số lượng phải từ 1 trở lên'});
+  if(step===2)['doorSize','cabinSize'].forEach(id=>{if(d[id]==='__custom__'&&!String(d[id+'Custom']||'').trim())issues.push({id,label:prefix+'Cần nhập kích thước tùy chỉnh'});});
+  if(step===3){
+   if(!(price(d,'overrideLift','costLift')>0))issues.push({id:'overrideLift',label:prefix+'Giá bán thang'});
+   if(d.includeFrame&&!(price(d,'overrideFrame','costFrame')>0))issues.push({id:'overrideFrame',label:prefix+'Giá khung thép'});
+  }
+ });
+ if(step===1&&!groups.length)issues.push({id:'labAddGroup',label:'Tạo ít nhất một nhóm thang'});
+ return issues;
+};
 function validateBeforeFreeze(){
  const issues=[];
  const whole=collectWholeForm();
@@ -1689,33 +1711,9 @@ function validateWizardStep(step){
   if(!val('customer'))issues.push({id:'customer',label:'Tên khách hàng / đơn vị'});
   if(!val('address'))issues.push({id:'address',label:'Địa chỉ công trình'});
  }
- const checkGroup=(ids,labels)=>{
-  snapshot();
-  groups.forEach((g,index)=>{
-   const d=g.data||{},prefix=(g.name||('Nhóm '+(index+1)))+' — ';
-   ids.forEach(id=>{
-    if(!String(d[id]??'').trim())issues.push({id,label:prefix+labels[id]});
-   });
-  });
- };
- if(step===1){
-  checkGroup(['liftType','quantity','capacity','stops','speed'],{liftType:'Loại thang',quantity:'Số lượng thang',capacity:'Tải trọng',stops:'Số điểm dừng',speed:'Tốc độ'});
-  groups.forEach((g,index)=>{const q=Number(g.data?.quantity);if(!Number.isFinite(q)||q<1)issues.push({id:'quantity',label:(g.name||('Nhóm '+(index+1)))+' — Số lượng phải từ 1 trở lên'});});
- }
- if(step===2){
-  checkGroup(['motor','controller','doorOpening','doorType','doorSize','cabinSize','leftWall','rightWall','rearWall','ceiling','floorFinish','handrail','buttonModel','cableType','cabinRail'],{
-   motor:'Máy kéo',controller:'Tủ điều khiển',doorOpening:'Kiểu mở cửa',doorType:'Mẫu cửa tầng',doorSize:'Kích thước cửa tầng',cabinSize:'Kích thước cabin',leftWall:'Vách hông trái',rightWall:'Vách hông phải',rearWall:'Vách sau cabin',ceiling:'Trần giả / chiếu sáng',floorFinish:'Sàn cabin',handrail:'Tay vịn',buttonModel:'Nút bấm',cableType:'Cáp',cabinRail:'Rail cabin'
-  });
-  groups.forEach((g,index)=>['doorSize','cabinSize'].forEach(id=>{if(g.data?.[id]==='__custom__'&&!String(g.data?.[id+'Custom']||'').trim())issues.push({id,label:(g.name||('Nhóm '+(index+1)))+' — cần nhập nội dung kích thước tùy chỉnh'});}));
- }
- if(step===3){
-  snapshot();
-  groups.forEach((g,index)=>{
-   const d=g.data||{},prefix=(g.name||('Nhóm '+(index+1)))+' — ';
-   if(!(price(d,'overrideLift','costLift')>0))issues.push({id:'overrideLift',label:prefix+'Giá bán thang (hoặc giá vốn và biên lợi nhuận)'});
-   if(d.includeFrame&&!(price(d,'overrideFrame','costFrame')>0))issues.push({id:'overrideFrame',label:prefix+'Giá khung thép'});
-  });
-  if(!groups.length)issues.push({id:'labAddGroup',label:'Tạo ít nhất một nhóm thang'});
+ if(step>=1&&step<=3){
+  if(typeof window.validateMultiGroupStep!=='function')return [{id:'labGroupTabs',label:'Không thể kiểm tra dữ liệu nhóm. Vui lòng tải lại trang.'}];
+  issues.push(...window.validateMultiGroupStep(step));
  }
  return issues;
 }
