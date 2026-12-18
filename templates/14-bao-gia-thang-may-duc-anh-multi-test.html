@@ -1332,9 +1332,11 @@ function buildAppendices(){
    }
    // Select trong bản in hiển thị nhãn đã chọn thay vì giao diện điều khiển.
    if(input.tagName==='SELECT'){
+    // Chỉ giữ một giá trị in: span thay cho select; bỏ mirror cũ để không in lặp đôi.
     const span=document.createElement('span');
     span.className='field-print-value';
     span.textContent=optionText(id,d[id],d);
+    if(mirror)mirror.remove();
     input.replaceWith(span);
    }else if(input.tagName==='INPUT'||input.tagName==='TEXTAREA'){
     const span=appendix.querySelector('#'+id+'FieldPrint');
@@ -1348,6 +1350,27 @@ function buildAppendices(){
   const galleryCopy=gallery.cloneNode(true);
   const gh=galleryCopy.querySelector('.hero h1');if(gh)gh.textContent='HÌNH ẢNH THIẾT BỊ & VẬT LIỆU · '+g.name;
   const gp=galleryCopy.querySelector('.hero p');if(gp)gp.textContent='Hình ảnh tham khảo theo cấu hình '+g.name;
+  // Dựng thư viện ảnh từ lựa chọn riêng của nhóm này, không sao chép ảnh nhóm đang mở.
+  const galleryLabels={
+   motor:optionText('motor',d.motor,d),
+   controller:optionText('controller',d.controller,d),
+   doorType:optionText('doorType',d.doorType,d),
+   ceiling:optionText('ceiling',d.ceiling,d),
+   floorFinish:optionText('floorFinish',d.floorFinish,d),
+   handrail:optionText('handrail',d.handrail,d),
+   buttonModel:optionText('buttonModel',d.buttonModel,d)
+  };
+  Object.keys(galleryMeta).forEach(key=>{
+   const pair=galleryMeta[key],img=galleryCopy.querySelector('#'+pair[0]),cap=galleryCopy.querySelector('#'+pair[1]);
+   const card=img&&img.closest('.gallery-card'),file=galleryFiles[key]&&galleryFiles[key][d[key]];
+   if(cap)cap.textContent=galleryLabels[key]||'';
+   if(img){
+    img.onerror=()=>{if(card)card.style.display='none';};
+    if(file){img.src=galleryBase+file;if(card)card.style.display='';}
+    else{img.removeAttribute('src');if(card)card.style.display='none';}
+   }
+  });
+  const gc=galleryCopy.querySelector('#galleryCustomer');if(gc)gc.textContent=String(current.customer||'Khách hàng');
   galleryCopy.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
   gallerySnapshots.push(galleryCopy);
  });
