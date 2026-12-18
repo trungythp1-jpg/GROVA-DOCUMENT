@@ -662,6 +662,8 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 #internalPanel .totals .line{font-size:13px;gap:10px}
 #internalPanel .totals .line strong{white-space:nowrap}
 @media(max-width:650px){#internalPanel{padding:12px}#internalPanel .cost-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#internalPanel .cost-grid-margin{grid-template-columns: minmax(100px,.8fr) 1.2fr}#internalPanel .field label{font-size:9px;min-height:25px}#internalPanel .field input{height:40px;font-size:14px;padding:8px}#internalPanel .totals .line{font-size:12px}}
+
+@media print{.spec-table tr.print-empty-row{display:none!important}}
 </style>
 
 
@@ -741,8 +743,8 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 <tr><td>Xuất xứ rail đối trọng</td><td><input id="counterweightRailOrigin" value="Trung Quốc" placeholder="Nhập xuất xứ rail đối trọng"></td></tr>
 <tr><td>Thiết bị an toàn</td><td><textarea id="safety" rows="2">Photocell cửa, hệ thống cứu hộ / liên lạc khẩn cấp, chuông báo quá tải và các thiết bị an toàn theo cấu hình được duyệt.</textarea></td></tr>
 <tr><td>Ghi chú kỹ thuật</td><td><textarea id="technicalNotes" rows="3" placeholder="Ghi chú hoặc yêu cầu riêng của công trình"></textarea></td></tr>
-</tbody></table></div><p class="note">Mẫu ảnh chỉ mang tính tham khảo theo lựa chọn hiện tại. Kích thước và cấu hình cuối cùng phải theo bản vẽ, hồ sơ kỹ thuật và xác nhận của hai bên.</p></div>
-<div class="foot">THANG MÁY ĐỨC ANH · PHỤ LỤC KỸ THUẬT · Tài liệu dự thảo, cấu hình cuối cùng theo hồ sơ được duyệt</div>
+</tbody></table></div></div>
+<div class="foot">THANG MÁY ĐỨC ANH · PHỤ LỤC KỸ THUẬT</div>
 </section>
 <section class="sheet" id="imageGallerySheet">
 <header class="brand"><div class="brand-left"><img class="brand-logo" src="../data/Logo-DucAnh.png" alt="Thang Máy Đức Anh"><div class="tagline">THƯ VIỆN HÌNH ẢNH CẤU HÌNH</div></div><div class="company"><strong>BÁO GIÁ</strong><br><span id="galleryCustomer">Khách hàng</span></div></header>
@@ -755,7 +757,7 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 <figure class="gallery-card" data-gallery="floorFinish"><img id="imgFloor" alt="Sàn cabin"><figcaption><strong>Sàn cabin</strong><span id="capFloor"></span></figcaption></figure>
 <figure class="gallery-card" data-gallery="handrail"><img id="imgHandrail" alt="Tay vịn cabin"><figcaption><strong>Tay vịn cabin</strong><span id="capHandrail"></span></figcaption></figure>
 <figure class="gallery-card" data-gallery="buttonModel"><img id="imgButton" alt="Nút bấm"><figcaption><strong>Nút bấm</strong><span id="capButton"></span></figcaption></figure>
-</div><p class="note" style="margin-top:12px">Hình ảnh minh họa lựa chọn. Mẫu mã, màu sắc và thông số cuối cùng cần được xác nhận trước khi sản xuất/lắp đặt.</p><div class="foot">THANG MÁY ĐỨC ANH · THƯ VIỆN HÌNH ẢNH · Ảnh tham khảo theo cấu hình đã chọn</div>
+</div><div class="foot">THANG MÁY ĐỨC ANH · THƯ VIỆN HÌNH ẢNH · Ảnh tham khảo theo cấu hình đã chọn</div>
 </section>
 <div class="internal screen-only" id="internalPanel"><h3>GIÁ VỐN NỘI BỘ — KHÔNG IN TRÊN BẢN GỬI KHÁCH</h3><p class="note">Đơn giá đầu vào, giá vốn và biên lợi nhuận chỉ phục vụ tính giá nội bộ. Khi xuất PDF, toàn bộ khu vực này được ẩn.</p>
 <div class="checkrow"><input type="checkbox" id="includeFrame"><label for="includeFrame">Bao gồm khung thép (tùy chọn)</label></div>
@@ -874,7 +876,7 @@ function setupCustomChoices(){
     const sync=()=>{
       const custom=el.value==='__custom__';
       manual.classList.toggle('active',custom);
-      print.textContent=custom?(manual.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');
+      print.textContent=custom?(manual.value.trim()||''):(el.options[el.selectedIndex]?.text||'');
     };
     el.addEventListener('change',sync); manual.addEventListener('input',sync); sync();
   });
@@ -1011,7 +1013,7 @@ function calculate(){
  put('specPitOh',`PIT ${num('pit')||'chưa nhập'} mm / OH ${num('oh')||'chưa nhập'} mm`);
  updateGallery();
 }
-function syncAll(){calculate();customizableSelectIds.forEach(id=>{const el=$(id),p=$(id+'Print'),m=$(id+'Custom');if(!el)return;if(p)p.textContent=el.value==='__custom__'?(m?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');if(m)m.classList.toggle('active',el.value==='__custom__');});}$('payment').addEventListener('input',function(){this.dataset.userEdited='1';validatePaymentPlan();});$('paymentPlan').addEventListener('change',function(){updatePaymentPlan(true);});$('paymentMode').addEventListener('change',function(){updatePaymentPlan(true);});['doorSize','cabinSize'].forEach(id=>{const el=$(id);if(el){el.dataset.manual='0';el.addEventListener('input',()=>{el.dataset.manual=el.value.trim()?'1':'0';});}});['shaftW','shaftD'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{['doorSize','cabinSize'].forEach(k=>{const x=$(k);if(x)x.dataset.manual='0';});updateAutoDimensions();});});document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',syncAll));document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',syncAll));setupCustomChoices();
+function syncAll(){calculate();customizableSelectIds.forEach(id=>{const el=$(id),p=$(id+'Print'),m=$(id+'Custom');if(!el)return;if(p)p.textContent=el.value==='__custom__'?(m?.value.trim()||''):(el.options[el.selectedIndex]?.text||'');if(m)m.classList.toggle('active',el.value==='__custom__');});}$('payment').addEventListener('input',function(){this.dataset.userEdited='1';validatePaymentPlan();});$('paymentPlan').addEventListener('change',function(){updatePaymentPlan(true);});$('paymentMode').addEventListener('change',function(){updatePaymentPlan(true);});['doorSize','cabinSize'].forEach(id=>{const el=$(id);if(el){el.dataset.manual='0';el.addEventListener('input',()=>{el.dataset.manual=el.value.trim()?'1':'0';});}});['shaftW','shaftD'].forEach(id=>{const el=$(id);if(el)el.addEventListener('input',()=>{['doorSize','cabinSize'].forEach(k=>{const x=$(k);if(x)x.dataset.manual='0';});updateAutoDimensions();});});document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',syncAll));document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',syncAll));setupCustomChoices();
 // Định dạng giá tiền bằng dấu chấm; lưu/hiển thị số thuần khi đang nhập để con trỏ không bị nhảy.
 const moneyInputIds=['costLift','costFrame','costExtra','overrideLift','overrideFrame','overrideExtra'];
 function formatMoneyInput(el){const digits=String(el.value||'').replace(/[^0-9]/g,'');el.value=digits?Number(digits).toLocaleString('vi-VN') : '';}
@@ -1025,7 +1027,7 @@ function setupPlainTextPrint(){
     el.dataset.printReady='1';
     const span=document.createElement('span'); span.className='field-print-value'; span.id=el.id+'FieldPrint';
     el.insertAdjacentElement('afterend',span);
-    const sync=()=>{ const value=(el.value||'').trim(); span.textContent=value || el.getAttribute('placeholder') || ''; };
+    const sync=()=>{ const value=(el.value||'').trim(); span.textContent=value; };
     el.addEventListener('input',sync); el.addEventListener('change',sync); sync();
   });
 }
@@ -1033,11 +1035,13 @@ function printPrepare(){
   
   document.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea').forEach(el=>{
     const span=$(el.id+'FieldPrint');
-    if(span) span.textContent=(el.value||'').trim()||el.getAttribute('placeholder')||'';
+    if(span) span.textContent=(el.value||'').trim();
+    const row=el.closest('.spec-table tr');
+    if(row && !el.classList.contains('manual-choice') && !el.classList.contains('custom-choice-input')) row.classList.toggle('print-empty-row',!(el.value||'').trim());
   });
   customizableSelectIds.forEach(id=>{
     const el=$(id), out=$(id+'Print'), manual=$(id+'Custom');
-    if(el&&out) out.textContent=el.value==='__custom__'?(manual?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');
+    if(el&&out) out.textContent=el.value==='__custom__'?(manual?.value.trim()||''):(el.options[el.selectedIndex]?.text||'');
   });
 }
 $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();updatePaymentPlan(true);syncAll();
@@ -1295,11 +1299,11 @@ function buildAppendices(){
  const text=(root,id,value)=>{const el=root.querySelector('#'+id);if(el)el.textContent=value;};
  const optionText=(id,value,d)=>{
   const el=$(id);
-  if(!el)return value||'Chưa nhập';
+  if(!el)return value||'';
   const opt=[...el.options].find(o=>o.value===String(value));
-  if(opt)return opt.textContent;
-  if(value==='__custom__')return String(d[id+'Custom']||'').trim()||'Chưa nhập';
-  return value||'Chưa nhập';
+  if(opt && value!=='__custom__' && value!=='custom')return opt.textContent;
+  if(value==='__custom__'||value==='custom')return String(d[id+'Custom']||'').trim();
+  return value||'';
  };
  groups.forEach(g=>{
   const d=g.data||{};
@@ -1314,8 +1318,10 @@ function buildAppendices(){
   text(appendix,'specDoors',(d.doors||'Chưa nhập')+' cửa');
   text(appendix,'specDoorOpening',optionText('doorOpening',d.doorOpening,d));
   text(appendix,'specRoom',optionText('machineRoom',d.machineRoom,d));
-  text(appendix,'specShaft',d.shaftW&&d.shaftD?d.shaftW+' × '+d.shaftD+' mm':'Chưa nhập');
-  text(appendix,'specPitOh','PIT '+(d.pit||'chưa nhập')+' mm / OH '+(d.oh||'chưa nhập')+' mm');
+  text(appendix,'specShaft',d.shaftW&&d.shaftD?d.shaftW+' × '+d.shaftD+' mm':'');
+  text(appendix,'specPitOh',(d.pit||d.oh)?'PIT '+(d.pit||'—')+' mm / OH '+(d.oh||'—')+' mm':'');
+  if(!(d.shaftW&&d.shaftD))appendix.querySelector('#specShaft')?.closest('tr')?.classList.add('print-empty-row');
+  if(!(d.pit||d.oh))appendix.querySelector('#specPitOh')?.closest('tr')?.classList.add('print-empty-row');
   // Xóa các bản sao chữ in sinh từ nhóm đang mở trước khi dựng phụ lục riêng.
   appendix.querySelectorAll('.field-print-value,.print-value').forEach(el=>el.remove());
   // Mỗi control chỉ được chuyển thành đúng MỘT giá trị tĩnh lấy từ dữ liệu nhóm d.
@@ -1325,10 +1331,12 @@ function buildAppendices(){
    let value='';
    if(input.tagName==='SELECT') value=optionText(id,raw,d);
    else if(input.type==='checkbox') value=raw?'Có':'Không';
-   else value=String(raw??'').trim()||input.getAttribute('placeholder')||'';
+   else value=String(raw??'').trim();
    const span=document.createElement('span');
    span.className='field-print-value';
    span.textContent=value;
+   const row=input.closest('tr');
+   if(row && !value && !input.classList.contains('manual-choice') && !input.classList.contains('custom-choice-input'))row.classList.add('print-empty-row');
    input.replaceWith(span);
   });
   const h=appendix.querySelector('.hero h1');if(h)h.textContent='PHỤ LỤC ĐẶC TÍNH KỸ THUẬT · '+g.name;
