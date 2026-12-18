@@ -1316,33 +1316,20 @@ function buildAppendices(){
   text(appendix,'specRoom',optionText('machineRoom',d.machineRoom,d));
   text(appendix,'specShaft',d.shaftW&&d.shaftD?d.shaftW+' × '+d.shaftD+' mm':'Chưa nhập');
   text(appendix,'specPitOh','PIT '+(d.pit||'chưa nhập')+' mm / OH '+(d.oh||'chưa nhập')+' mm');
-  // Đồng bộ tất cả trường thiết bị/hoàn thiện, kể cả select và textarea.
-  appendix.querySelectorAll('input[id],select[id],textarea[id]').forEach(input=>{
+  // Xóa các bản sao chữ in sinh từ nhóm đang mở trước khi dựng phụ lục riêng.
+  appendix.querySelectorAll('.field-print-value,.print-value').forEach(el=>el.remove());
+  // Mỗi control chỉ được chuyển thành đúng MỘT giá trị tĩnh lấy từ dữ liệu nhóm d.
+  [...appendix.querySelectorAll('input[id],select[id],textarea[id]')].forEach(input=>{
    const id=input.id;
-   if(Object.prototype.hasOwnProperty.call(d,id)){
-    const value=d[id]??'';
-    if(input.type==='checkbox')input.checked=!!value;
-    else input.value=String(value);
-   }
-   const mirror=appendix.querySelector('#'+id+'FieldPrint');
-   if(mirror){
-    let value='';
-    if(input.tagName==='SELECT')value=optionText(id,d[id],d);
-    else value=String(d[id]??'').trim()||input.getAttribute('placeholder')||'';
-    mirror.textContent=value;
-   }
-   // Select trong bản in hiển thị nhãn đã chọn thay vì giao diện điều khiển.
-   if(input.tagName==='SELECT'){
-    // Chỉ giữ một giá trị in: span thay cho select; bỏ mirror cũ để không in lặp đôi.
-    const span=document.createElement('span');
-    span.className='field-print-value';
-    span.textContent=optionText(id,d[id],d);
-    if(mirror)mirror.remove();
-    input.replaceWith(span);
-   }else if(input.tagName==='INPUT'||input.tagName==='TEXTAREA'){
-    const span=appendix.querySelector('#'+id+'FieldPrint');
-    if(span)span.textContent=String(d[id]??'').trim()||input.getAttribute('placeholder')||'';
-   }
+   const raw=Object.prototype.hasOwnProperty.call(d,id)?d[id]:'';
+   let value='';
+   if(input.tagName==='SELECT') value=optionText(id,raw,d);
+   else if(input.type==='checkbox') value=raw?'Có':'Không';
+   else value=String(raw??'').trim()||input.getAttribute('placeholder')||'';
+   const span=document.createElement('span');
+   span.className='field-print-value';
+   span.textContent=value;
+   input.replaceWith(span);
   });
   const h=appendix.querySelector('.hero h1');if(h)h.textContent='PHỤ LỤC ĐẶC TÍNH KỸ THUẬT · '+g.name;
   // Tránh ID trùng lặp làm syncAll/printPrepare ghi đè phụ lục của nhóm khác.
