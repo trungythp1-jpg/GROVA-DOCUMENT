@@ -643,8 +643,6 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
     line-height: 1.25 !important;
   }
 }
-
-@media print{.spec-table tr.print-empty-row{display:none!important}}
 </style>
 
 
@@ -723,8 +721,8 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 <tr><td>Xuất xứ rail đối trọng</td><td><input id="counterweightRailOrigin" value="Trung Quốc" placeholder="Nhập xuất xứ rail đối trọng"></td></tr>
 <tr><td>Thiết bị an toàn</td><td><textarea id="safety" rows="2">Photocell cửa, hệ thống cứu hộ / liên lạc khẩn cấp, chuông báo quá tải và các thiết bị an toàn theo cấu hình được duyệt.</textarea></td></tr>
 <tr><td>Ghi chú kỹ thuật</td><td><textarea id="technicalNotes" rows="3" placeholder="Ghi chú hoặc yêu cầu riêng của công trình"></textarea></td></tr>
-</tbody></table></div></div>
-<div class="foot">THANG MÁY ĐỨC ANH · PHỤ LỤC KỸ THUẬT</div>
+</tbody></table></div><p class="note">Mẫu ảnh chỉ mang tính tham khảo theo lựa chọn hiện tại. Kích thước và cấu hình cuối cùng phải theo bản vẽ, hồ sơ kỹ thuật và xác nhận của hai bên.</p></div>
+<div class="foot">THANG MÁY ĐỨC ANH · PHỤ LỤC KỸ THUẬT · Tài liệu dự thảo, cấu hình cuối cùng theo hồ sơ được duyệt</div>
 </section>
 <section class="sheet" id="imageGallerySheet">
 <header class="brand"><div class="brand-left"><img class="brand-logo" src="../data/Logo-DucAnh.png" alt="Thang Máy Đức Anh"><div class="tagline">THƯ VIỆN HÌNH ẢNH CẤU HÌNH</div></div><div class="company"><strong>BÁO GIÁ</strong><br><span id="galleryCustomer">Khách hàng</span></div></header>
@@ -737,7 +735,7 @@ body.quote-auth-pending .wrap,body.quote-auth-pending .toolbar{visibility:hidden
 <figure class="gallery-card" data-gallery="floorFinish"><img id="imgFloor" alt="Sàn cabin"><figcaption><strong>Sàn cabin</strong><span id="capFloor"></span></figcaption></figure>
 <figure class="gallery-card" data-gallery="handrail"><img id="imgHandrail" alt="Tay vịn cabin"><figcaption><strong>Tay vịn cabin</strong><span id="capHandrail"></span></figcaption></figure>
 <figure class="gallery-card" data-gallery="buttonModel"><img id="imgButton" alt="Nút bấm"><figcaption><strong>Nút bấm</strong><span id="capButton"></span></figcaption></figure>
-</div><div class="foot">THANG MÁY ĐỨC ANH · THƯ VIỆN HÌNH ẢNH · Ảnh tham khảo theo cấu hình đã chọn</div>
+</div><p class="note" style="margin-top:12px">Hình ảnh minh họa lựa chọn. Mẫu mã, màu sắc và thông số cuối cùng cần được xác nhận trước khi sản xuất/lắp đặt.</p><div class="foot">THANG MÁY ĐỨC ANH · THƯ VIỆN HÌNH ẢNH · Ảnh tham khảo theo cấu hình đã chọn</div>
 </section>
 <div class="internal screen-only" id="internalPanel"><h3>GIÁ VỐN NỘI BỘ — KHÔNG IN TRÊN BẢN GỬI KHÁCH</h3><p class="note">Đơn giá đầu vào, giá vốn và biên lợi nhuận chỉ phục vụ tính giá nội bộ. Khi xuất PDF, toàn bộ khu vực này được ẩn.</p>
 <div class="checkrow"><input type="checkbox" id="includeFrame"><label for="includeFrame">Bao gồm khung thép (tùy chọn)</label></div>
@@ -879,9 +877,34 @@ function updateGallery(){
 }
 function spellNumber(n){n=Math.round(Number(n)||0);if(n===0)return'Không đồng.';const d=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];function block(x){let s='';let h=Math.floor(x/100),t=Math.floor(x%100/10),u=x%10;if(h)s+=d[h]+' trăm';else if(t||u)s+='không trăm';if(t>1)s+=' '+d[t]+' mươi'+(u===1?' mốt':u===5?' lăm':u?' '+d[u]:'');else if(t===1)s+=' mười'+(u===5?' lăm':u?' '+d[u]:'');else if(u)s+=' '+(h||t?(u===5?'lăm':d[u]):d[u]);return s.trim()}let units=['',' nghìn',' triệu',' tỷ',' nghìn tỷ'];let parts=[],i=0;while(n>0&&i<units.length){let b=n%1000;if(b)parts.unshift(block(b)+units[i]);n=Math.floor(n/1000);i++}return parts.join(' ').replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase())+' đồng.'}
 function price(cost){let m=Math.min(90,num('margin'))/100;return cost>0?(m===0?cost:cost/(1-m)):0}
-function updatePaymentPlan(){
-  // Không tự sinh số tiền/đợt thanh toán. Người lập báo giá tự nhập nội dung.
-  // Tính lại giá bán chỉ cập nhật trạng thái kiểm tra, không được ghi đè textarea.
+function updatePaymentPlan(forceGenerate=false){
+  const plan=$('paymentPlan')?.value||'3';
+  const total=Number(String($('grandTotal')?.textContent||'0').replace(/[^0-9]/g,''))||0;
+  const frameOn=!!$('includeFrame')?.checked;
+  const payment=$('payment');
+  if(!payment)return;
+  if(forceGenerate || !payment.dataset.userEdited){
+    const fmt=n=>Math.max(0,Math.round(n)).toLocaleString('vi-VN')+' đ';
+    let lines=[];
+    if(plan==='3'){
+      const balance=total-120000000;
+      lines=[
+        'Đợt 1: 100.000.000 đ sau khi ký hợp đồng.',
+        balance>=0?`Đợt 2: ${fmt(balance)} khi hàng về đến công trình.`:'Đợt 2: Điều chỉnh theo giá trị hợp đồng thực tế; cần xác nhận lại số tiền trước khi phát hành.',
+        'Đợt 3: 20.000.000 đ khi hoàn thành, bàn giao thang máy.'
+      ];
+    } else {
+      const second=frameOn?100000000:70000000;
+      const balance=total-30000000-second-20000000;
+      lines=[
+        'Đợt 1: 30.000.000 đ sau khi ký hợp đồng.',
+        `Đợt 2: ${fmt(second)} sau khi Chủ đầu tư xây xong phần thô.`,
+        balance>=0?`Đợt 3: ${fmt(balance)} khi hàng về đến công trình.`:'Đợt 3: Điều chỉnh theo giá trị hợp đồng thực tế; cần xác nhận lại số tiền trước khi phát hành.',
+        'Đợt 4: 20.000.000 đ khi hoàn thành, bàn giao thang máy.'
+      ];
+    }
+    payment.value=lines.join('\n');
+  }
   validatePaymentPlan();
 }
 function validatePaymentPlan(){
@@ -910,7 +933,7 @@ function validatePaymentPlan(){
 }
 
 function calculate(){let q=Math.max(1,num('quantity')||1),liftCost=num('costLift')*q,frameOn=$('includeFrame').checked,frameCost=frameOn?num('costFrame')*q:0,extraCost=num('costExtra')*q;let lift=val('overrideLift')!==''?num('overrideLift')*q:price(num('costLift'))*q;let frame=frameOn?(val('overrideFrame')!==''?num('overrideFrame')*q:price(num('costFrame'))*q):0;let extra=val('overrideExtra')!==''?num('overrideExtra')*q:price(num('costExtra'))*q;let subtotal=lift+frame+extra,vat=subtotal*num('vatRate')/100; $('saleLift').textContent=money(lift);$('saleFrame').textContent=money(frame);$('saleExtra').textContent=money(extra);$('clientQty').textContent=q;$('frameQty').textContent=q;$('frameSaleRow').classList.toggle('hidden',!frameOn);$('extraSaleRow').classList.toggle('hidden',extra<=0);$('extraNo').textContent=frameOn?'3':'2';$('extraName').textContent=val('extraLabel')||'Hạng mục bổ sung';$('subtotal').textContent=money(subtotal);$('vatAmount').textContent=money(vat);$('grandTotal').textContent=money(subtotal+vat);$('words').textContent=spellNumber(subtotal+vat);$('internalCost').textContent=money(liftCost+frameCost+extraCost);$('internalSale').textContent=money(subtotal);$('internalProfit').textContent=money(subtotal-liftCost-frameCost-extraCost);updatePaymentPlan(false);$('clientConfig').textContent=`${num('capacity')} kg · ${num('stops')} stop · ${num('speed')} m/phút`;$('clientEquipment').textContent=`Máy kéo ${$('motor').options[$('motor').selectedIndex]?.text||'Chưa chọn'}; tủ điều khiển ${$('controller').options[$('controller').selectedIndex]?.text||'Chưa chọn'}; cửa ${$('doorType').options[$('doorType').selectedIndex]?.text||'Chưa chọn'}`;$('appendixQuoteNo').textContent=val('quoteNo')||'BÁO GIÁ';$('appendixCustomer').textContent=val('customer')||'Khách hàng';$('specType').textContent=val('liftType');$('specCode').textContent=`ĐỨC ANH · ${num('capacity')} kg · ${num('stops')} stop`; $('specQty').textContent=q+' thang';$('specCapacity').textContent=num('capacity')+' kg';$('specSpeed').textContent=num('speed')+' m/phút';$('specStops').textContent=num('stops')+' stop';$('specDoors').textContent=num('doors')+' cửa';$('specRoom').textContent=choiceValue('machineRoom');$('specShaft').textContent=(num('shaftW')&&num('shaftD'))?`${num('shaftW')} × ${num('shaftD')} mm`:'Chưa nhập';$('specPitOh').textContent=`PIT ${num('pit')||'chưa nhập'} mm / OH ${num('oh')||'chưa nhập'} mm`;updateGallery();}
-function syncAll(){calculate();customizableSelectIds.forEach(id=>{const el=$(id),p=$(id+'Print'),m=$(id+'Custom');if(el&&p)p.textContent=el.value==='__custom__'?(m?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');if(m)m.classList.toggle('active',el.value==='__custom__');});}$('payment').addEventListener('input',validatePaymentPlan);$('paymentPlan').addEventListener('change',validatePaymentPlan);document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',syncAll));document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',syncAll));setupCustomChoices();function toggleInternal(){ $('internalPanel').classList.toggle('hidden') }
+function syncAll(){calculate();customizableSelectIds.forEach(id=>{const el=$(id),p=$(id+'Print'),m=$(id+'Custom');if(el&&p)p.textContent=el.value==='__custom__'?(m?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');if(m)m.classList.toggle('active',el.value==='__custom__');});}$('payment').addEventListener('input',function(){this.dataset.userEdited='1';validatePaymentPlan();});$('paymentPlan').addEventListener('change',function(){$('payment').dataset.userEdited='';updatePaymentPlan(true);});document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('input',syncAll));document.querySelectorAll('input,select,textarea').forEach(el=>el.addEventListener('change',syncAll));setupCustomChoices();function toggleInternal(){ $('internalPanel').classList.toggle('hidden') }
 function saveDraft(){let data={};document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id)data[el.id]=el.type==='checkbox'?el.checked:el.value});try{localStorage.setItem('ducAnhElevatorQuoteDraft',JSON.stringify(data));alert('Đã lưu nháp trên trình duyệt này.')}catch(e){alert('Không lưu được nháp trên trình duyệt.')}}
 function loadDraft(){try{let d=JSON.parse(localStorage.getItem('ducAnhElevatorQuoteDraft')||'null');if(!d){alert('Chưa có bản nháp đã lưu.');return}Object.keys(d).forEach(id=>{let el=$(id);if(el){if(el.type==='checkbox')el.checked=d[id];else el.value=d[id]}});syncAll();alert('Đã tải nháp.')}catch(e){alert('Không đọc được bản nháp.')}}
 function setupPlainTextPrint(){
@@ -919,7 +942,7 @@ function setupPlainTextPrint(){
     el.dataset.printReady='1';
     const span=document.createElement('span'); span.className='field-print-value'; span.id=el.id+'FieldPrint';
     el.insertAdjacentElement('afterend',span);
-    const sync=()=>{ const value=(el.value||'').trim(); span.textContent=value; };
+    const sync=()=>{ const value=(el.value||'').trim(); span.textContent=value || el.getAttribute('placeholder') || ''; };
     el.addEventListener('input',sync); el.addEventListener('change',sync); sync();
   });
 }
@@ -927,19 +950,14 @@ function printPrepare(){
   
   document.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea').forEach(el=>{
     const span=$(el.id+'FieldPrint');
-    if(span) span.textContent=(el.value||'').trim();
-    const row=el.closest('.spec-table tr');
-    if(row && !el.classList.contains('manual-choice')) row.classList.toggle('print-empty-row',!(el.value||'').trim());
+    if(span) span.textContent=(el.value||'').trim()||el.getAttribute('placeholder')||'';
   });
   customizableSelectIds.forEach(id=>{
     const el=$(id), out=$(id+'Print'), manual=$(id+'Custom');
-    if(el&&out) out.textContent=el.value==='__custom__'?(manual?.value.trim()||''):(el.options[el.selectedIndex]?.text||'');
-    const row=el?.closest('tr');
-    if(row && el.value==='__custom__' && !(manual?.value||'').trim()) row.classList.add('print-empty-row');
-    else if(row) row.classList.remove('print-empty-row');
+    if(el&&out) out.textContent=el.value==='__custom__'?(manual?.value.trim()||'Chưa nhập'):(el.options[el.selectedIndex]?.text||'');
   });
 }
-$('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();syncAll();
+$('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();if(!$('payment').value.trim())updatePaymentPlan(true);syncAll();
 </script><script src="../js/pwa-pdf-fallback.js"></script>
 <script src="../js/online-signatures.js?v=1"></script>
 </body></html>
