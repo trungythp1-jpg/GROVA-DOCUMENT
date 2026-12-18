@@ -928,6 +928,8 @@ function printPrepare(){
   document.querySelectorAll('input:not([type=checkbox]):not([type=radio]),textarea').forEach(el=>{
     const span=$(el.id+'FieldPrint');
     if(span) span.textContent=(el.value||'').trim();
+    const row=el.closest('.spec-table tr');
+    if(row && !el.classList.contains('manual-choice')) row.classList.toggle('print-empty-row',!(el.value||'').trim());
   });
   customizableSelectIds.forEach(id=>{
     const el=$(id), out=$(id+'Print'), manual=$(id+'Custom');
