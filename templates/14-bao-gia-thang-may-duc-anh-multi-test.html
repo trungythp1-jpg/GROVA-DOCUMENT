@@ -1075,7 +1075,7 @@ $('quoteDate').value=new Date().toISOString().slice(0,10);setupPlainTextPrint();
 <section id="multiGroupLab" class="screen-only">
   <h2>CHẾ ĐỘ THỬ NGHIỆM · BÁO GIÁ NHIỀU NHÓM THANG</h2>
   <p class="lab-note">Mỗi cấu hình đại diện cho một loại thang có thông số riêng. Nếu nhiều thang giống hệt nhau, chỉ tăng số lượng trong cấu hình đó; chỉ tạo cấu hình mới khi thông số khác.</p>
-  <div class="lab-note" style="background:#f8f4e9;border-left:3px solid #b78b35;padding:9px 11px;border-radius:6px;margin-bottom:10px"><strong>Ví dụ:</strong> Cấu hình 1: Thang 1–2, 630 kg, 6 stop, số lượng 2. Cấu hình 2: Thang 3, 450 kg, 4 stop, số lượng 1.</div>
+  <div class="lab-note" style="background:#f8f4e9;border-left:3px solid #b78b35;padding:9px 11px;border-radius:6px;margin-bottom:10px"><strong>Quy ước:</strong> Nhóm A, Nhóm B, Nhóm C… Mỗi nhóm đại diện cho một cấu hình thang có thông số riêng.</div>
   <div id="labGroupTabs" class="lab-groups"></div>
   <div class="multi-lab-controls">
     <button type="button" id="labAddGroup">+ Thêm cấu hình thang mới</button>
@@ -1241,7 +1241,10 @@ function snapshot(){const g=groups.find(x=>x.id===active);if(g)g.data=capture();
 function price(d,key,cost){const override=String(d[key]??'').trim();if(override!=='')return Math.max(0,parseMoney(override));const c=Math.max(0,parseMoney(d[cost])),m=Math.min(90,Math.max(0,Number(d.margin)||0))/100;return c?(m===0?c:c/(1-m)):0;}
 function calc(g){const d=g.data||{},q=Math.max(1,Number(d.quantity)||1),frame=!!d.includeFrame;const lift=price(d,'overrideLift','costLift')*q,fr=frame?price(d,'overrideFrame','costFrame')*q:0,extra=price(d,'overrideExtra','costExtra')*q;return {q,lift,frame:fr,extra,total:lift+fr+extra};}
 function persistAndRender(){snapshot();refreshSummary();}
+function groupLetter(index){let n=index+1,label='';while(n>0){n--;label=String.fromCharCode(65+(n%26))+label;n=Math.floor(n/26);}return label;}
+function syncGroupNames(){groups.forEach((g,i)=>{g.name='Nhóm '+groupLetter(i);});}
 function refreshSummary(){
+ syncGroupNames();
  const tabs=$('labGroupTabs');
  [...tabs.children].forEach((w,i)=>{const g=groups[i];if(!g)return;const b=w.querySelector('button'),small=w.querySelector('small');if(b)b.className=g.id===active?'active':'secondary';if(small)small.textContent='×'+calc(g).q;});
  const sum=groups.reduce((a,g)=>a+calc(g).total,0);
@@ -1421,9 +1424,9 @@ $('labAddGroup').addEventListener('click',function(event){
    data.quantity='1';
    ['shaftW','shaftD','pit','oh','doorSize','cabinSize'].forEach(id=>{if(Object.prototype.hasOwnProperty.call(data,id))data[id]='';});
    ['doorSize','cabinSize'].forEach(id=>{data[id+'__manual']='0';});
-   const id=Math.max(nextId,...groups.map(g=>Number(g.id)||0))+1;
+   const id=Math.max(0,...groups.map(g=>Number(g.id)||0))+1;
    nextId=id+1;
-   const g={id,name:'Cấu hình thang '+id,data};
+   const g={id,name:'Nhóm '+groupLetter(groups.length),data};
    groups.push(g);active=id;
    persist();render();restore(g.data);
    const firstStep=document.querySelector('.workflow-head');
@@ -1431,11 +1434,12 @@ $('labAddGroup').addEventListener('click',function(event){
  });
  $('labSaveGroup').addEventListener('click',()=>{snapshot();render();alert('Đã lưu nhóm trên trình duyệt này.');});
 $('labDeleteGroup').addEventListener('click',()=>{if(groups.length===1){alert('Cần giữ lại ít nhất một nhóm thang.');return;}groups=groups.filter(g=>g.id!==active);active=groups[0].id;restore(groups[0].data);persist();render();});
-$('labClearAll').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ các nhóm thang đã tạo và đưa biểu mẫu về cấu hình mặc định? Thao tác này không thể hoàn tác.'))return;groups=[{id:1,name:'Cấu hình thang 1',data:JSON.parse(JSON.stringify(initialDefaults))}];active=1;nextId=2;try{localStorage.removeItem(STORE);}catch(e){}restore(groups[0].data);persist();render();alert('Đã xóa toàn bộ nhóm. Biểu mẫu đã được đưa về cấu hình mặc định.');});
+$('labClearAll').addEventListener('click',()=>{if(!confirm('Xóa toàn bộ các nhóm thang đã tạo và đưa biểu mẫu về cấu hình mặc định? Thao tác này không thể hoàn tác.'))return;groups=[{id:1,name:'Nhóm A',data:JSON.parse(JSON.stringify(initialDefaults))}];active=1;nextId=2;try{localStorage.removeItem(STORE);}catch(e){}restore(groups[0].data);persist();render();alert('Đã xóa toàn bộ nhóm. Biểu mẫu đã được đưa về cấu hình mặc định.');});
 document.querySelectorAll('#multiGroupLab button').forEach(()=>{});
 let saved=null;try{saved=JSON.parse(localStorage.getItem(STORE)||'null');}catch(e){}
 if(saved&&Array.isArray(saved.groups)&&saved.groups.length){groups=saved.groups;active=saved.active||groups[0].id;nextId=saved.nextId||groups.length+1;restore((groups.find(g=>g.id===active)||groups[0]).data);}
-else{groups=[{id:1,name:'Cấu hình thang 1',data:capture()}];active=1;nextId=2;persist();}
+else{groups=[{id:1,name:'Nhóm A',data:capture()}];active=1;nextId=2;persist();}
+syncGroupNames();
 render();
 // Bind directly to the button and expose a guarded entry point. This also
 // makes failures visible instead of silently leaving the quote un-frozen.
