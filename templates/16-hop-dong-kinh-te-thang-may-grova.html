@@ -84,6 +84,59 @@ header.brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
   .sheet.cover .footer{left:10mm!important;right:10mm!important;bottom:4mm!important}
 }
 .entry-panel>h2{text-align:left;font-size:22px;margin:0 0 8px;color:var(--green)}.entry-intro{padding:12px 14px;border-left:4px solid var(--gold);background:#f8f6ef;border-radius:7px;font-size:14px;line-height:1.55}.req-mark{color:#b42318;font-weight:800}.entry-progress{margin:12px 0 16px;padding:12px 14px;border:1px solid #d8e2dc;border-radius:9px;background:#f7faf8;display:grid;gap:6px;font-size:13px}.entry-progress-track{height:7px;background:#e2e9e4;border-radius:99px;overflow:hidden}.entry-progress-track i{display:block;width:0;height:100%;background:#24745a;border-radius:99px;transition:width .2s}.entry-section{margin:14px 0;padding:14px;border:1px solid #d5dfd8;border-radius:11px;background:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.entry-section-head{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid #e2e9e4;margin-bottom:2px}.entry-section-number{display:flex;align-items:center;justify-content:center;flex:0 0 34px;height:34px;border-radius:9px;background:#eaf2ed;color:#185c46;font-weight:800}.entry-section-title{font-size:16px;font-weight:800;color:#185c46;line-height:1.3}.entry-section-help{font-size:12px;color:#68766e;margin-top:3px;line-height:1.4}.entry-section>.entry-item,.entry-section>.entry-equipment{min-width:0}.entry-section>.entry-item[style*="grid-column"],.entry-section>.entry-equipment{grid-column:1/-1!important}.entry-section .entry-item{background:#fbfcfb;border-color:#dce4de;padding:11px}.entry-section .entry-item label{font-size:13px;line-height:1.35;color:#34453b}.entry-section .entry-item input,.entry-section .entry-item select{min-height:43px;font-size:16px;padding:10px 11px}.entry-section .entry-item.missing{border:1.5px solid #b42318;background:#fff6f5}.entry-section .entry-item.missing label:after{content:" · CẦN BỔ SUNG";color:#b42318;font-size:10px}.entry-section .entry-equipment{margin:0!important}.entry-section .entry-equipment h3{font-size:15px}.entry-section .entry-equipment-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.entry-section-note{grid-column:1/-1;font-size:12px;color:#68766e}.entry-panel .entry-actions{position:sticky;top:0;z-index:20;padding:8px;background:rgba(255,255,255,.96);border-bottom:1px solid #e1e7e2;border-radius:8px}#entryStatus{padding:12px;border-radius:8px;background:#f3f6f4}@media(max-width:650px){.entry-panel{margin:8px;padding:12px}.entry-panel>h2{font-size:19px}.entry-section{grid-template-columns:1fr;padding:11px;gap:9px}.entry-section-head{gap:8px}.entry-section-title{font-size:15px}.entry-section>.entry-item,.entry-section>.entry-equipment{grid-column:1/-1!important}.entry-section .entry-equipment-grid{grid-template-columns:1fr}.entry-panel .entry-actions{position:relative;top:auto}}
+
+/* GROVA desktop entry layout: sections stack vertically to prevent
+   side-by-side cards from stretching and leaving large empty areas. */
+@media (min-width: 900px) {
+  .entry-panel {
+    width: calc(100% - 40px);
+    max-width: 1360px;
+    margin: 18px auto 28px;
+    padding: 22px 26px;
+  }
+  #entryFields.entry-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) !important;
+    align-items: start;
+    gap: 14px;
+  }
+  #entryFields > .entry-section {
+    width: 100%;
+    min-width: 0;
+    grid-column: 1 / -1;
+    align-content: start;
+    grid-auto-rows: max-content;
+    gap: 12px 14px;
+    padding: 18px;
+    margin: 0;
+  }
+  #entryFields > .entry-section > .entry-section-head {
+    align-self: start;
+    margin-bottom: 4px;
+  }
+  #entryFields > .entry-section > .entry-item {
+    align-self: start;
+    min-width: 0;
+  }
+  #entryFields > .entry-section > .entry-equipment {
+    grid-column: 1 / -1 !important;
+    min-width: 0;
+  }
+  #entryFields > .entry-section .entry-equipment-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  #entryFields > .entry-section .entry-equipment-grid > .entry-item {
+    min-width: 0;
+    align-self: start;
+  }
+}
+@media (min-width: 900px) and (max-width: 1100px) {
+  #entryFields > .entry-section .entry-equipment-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 </style>
 </head>
 <body>
