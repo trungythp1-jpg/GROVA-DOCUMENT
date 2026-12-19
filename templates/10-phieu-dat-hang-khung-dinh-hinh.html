@@ -101,6 +101,7 @@ td.label-cell{overflow-wrap:anywhere}
 </head>
 <body>
 <div class="toolbar">
+  <button class="secondary" type="button" onclick="history.length>1?history.back():location.href='../index.html'">← Quay lại</button>
   <button class="primary" type="button" onclick="document.getElementById('signDay').value=new Date().getDate();document.getElementById('signMonth').value=new Date().getMonth()+1;document.getElementById('signYear').value=new Date().getFullYear();window.print()">Xuất PDF / In</button>
   <button class="secondary" type="button" onclick="resetForm()">Xóa nội dung nhập</button>
 </div>
