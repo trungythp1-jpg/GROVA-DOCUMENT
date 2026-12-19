@@ -275,6 +275,18 @@ window.GROVA_DATA = {
     },
 
     {
+      id: "21",
+      code: "BG-LNCT",
+      name: "Biểu Giá Lợi Nhuận Công Trình",
+      title: "BIỂU GIÁ LỢI NHUẬN CÔNG TRÌNH",
+      description: "Tính giá vốn, giá bán đề xuất và lợi nhuận theo từng thang máy trong công trình.",
+      category: "Kế toán",
+      icon: "📊",
+      file: "./templates/21-bieu-gia-loi-nhuan-cong-trinh.html",
+      enabled: true
+    },
+
+    {
       id: "19",
       code: "PT-GROVA",
       name: "Phiếu thu GROVA",
