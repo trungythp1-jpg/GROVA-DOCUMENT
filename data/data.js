@@ -287,6 +287,42 @@ window.GROVA_DATA = {
     },
 
     {
+      id: "22",
+      code: "BBNT-TM",
+      name: "Biên bản nghiệm thu và bàn giao thang máy",
+      title: "BIÊN BẢN NGHIỆM THU VÀ BÀN GIAO THANG MÁY",
+      description: "Nghiệm thu thiết bị, kiểm định, hồ sơ, hướng dẫn vận hành, bàn giao và ghi nhận mốc bảo hành theo hợp đồng thang máy GROVA.",
+      category: "Nghiệm thu",
+      icon: "🛗",
+      file: "./templates/22-bien-ban-nghiem-thu-ban-giao-thang-may.html",
+      enabled: true
+    },
+
+    {
+      id: "23",
+      code: "BBTLHĐ-TM",
+      name: "Biên bản thanh lý hợp đồng thang máy",
+      title: "BIÊN BẢN THANH LÝ HỢP ĐỒNG THANG MÁY",
+      description: "Quyết toán giá trị hợp đồng, phát sinh, VAT, thanh toán, công nợ và nghĩa vụ bảo hành/bảo trì còn hiệu lực.",
+      category: "Hợp đồng",
+      icon: "📑",
+      file: "./templates/23-bien-ban-thanh-ly-hop-dong-thang-may.html",
+      enabled: true
+    },
+
+    {
+      id: "24",
+      code: "TTCD-TM",
+      name: "Thỏa thuận chấm dứt hợp đồng thang máy trước thời hạn",
+      title: "THỎA THUẬN CHẤM DỨT HỢP ĐỒNG THANG MÁY TRƯỚC THỜI HẠN",
+      description: "Ghi nhận căn cứ chấm dứt, khối lượng đã thực hiện, thiết bị đã đặt mua, chi phí có chứng từ, đối trừ và hoàn trả.",
+      category: "Hợp đồng",
+      icon: "📄",
+      file: "./templates/24-thoa-thuan-cham-dut-hop-dong-thang-may.html",
+      enabled: true
+    },
+
+    {
       id: "19",
       code: "PT-GROVA",
       name: "Phiếu thu GROVA",
