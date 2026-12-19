@@ -6463,6 +6463,8 @@
      REPORTS
   ======================================================= */
 
+  let reportProjectLimit = 10;
+
   function renderReports() {
 
     if (!hasPermission("reports", "view")) {
@@ -6470,180 +6472,86 @@
       return;
     }
 
-    const projects =
-      getProjects();
+    const projects = getProjects();
+    const customers = getCustomers();
 
-    const customers =
-      getCustomers();
+    const completed = projects.filter(
+      (project) => project.status === "Hoàn thành"
+    ).length;
 
-    const employees =
-      getEmployees();
-
-    const history =
-      getHistory();
-
-    const completed =
-      projects.filter(
-        (project) =>
-          project.status ===
-          "Hoàn thành"
-      ).length;
-
-    const active =
-      projects.filter(
-        (project) =>
-          project.status ===
-          "Đang thi công"
-      ).length;
+    const active = projects.filter(
+      (project) => project.status === "Đang thi công"
+    ).length;
 
     if ($("#reportCards")) {
-
       $("#reportCards").innerHTML = `
-
-        <div class="report-card">
-
-          <small>
-            Công trình
-          </small>
-
-          <strong>
-            ${projects.length}
-          </strong>
-
-        </div>
-
-        <div class="report-card">
-
-          <small>
-            Đang thi công
-          </small>
-
-          <strong>
-            ${active}
-          </strong>
-
-        </div>
-
-        <div class="report-card">
-
-          <small>
-            Hoàn thành
-          </small>
-
-          <strong>
-            ${completed}
-          </strong>
-
-        </div>
-
-        <div class="report-card">
-
-          <small>
-            Khách hàng
-          </small>
-
-          <strong>
-            ${customers.length}
-          </strong>
-
-        </div>
-
+        <div class="report-card"><small>Công trình</small><strong>${projects.length}</strong></div>
+        <div class="report-card"><small>Đang thi công</small><strong>${active}</strong></div>
+        <div class="report-card"><small>Hoàn thành</small><strong>${completed}</strong></div>
+        <div class="report-card"><small>Khách hàng</small><strong>${customers.length}</strong></div>
       `;
-
     }
 
-    if ($("#reportProjects")) {
+    if (!$("#reportProjects")) return;
 
-      if (!projects.length) {
+    if (!projects.length) {
+      $("#reportProjects").innerHTML = emptyState(
+        "Chưa có dữ liệu công trình",
+        "Thêm công trình để xem báo cáo.",
+        "▥"
+      );
+      return;
+    }
 
-        $("#reportProjects").innerHTML =
-          emptyState(
-            "Chưa có dữ liệu công trình",
-            "Thêm công trình để xem báo cáo.",
-            "▥"
-          );
+    const visibleProjects = projects.slice(0, reportProjectLimit);
+    const remaining = Math.max(0, projects.length - visibleProjects.length);
 
-        return;
-
-      }
-
-      $("#reportProjects").innerHTML = `
-
-        <h3>
-          Tổng hợp công trình
-        </h3>
-
-        <table class="report-table">
-
-          <thead>
-
+    $("#reportProjects").innerHTML = `
+      <div class="report-list-heading">
+        <h3>Tổng hợp công trình</h3>
+        <small>${visibleProjects.length}/${projects.length}</small>
+      </div>
+      <table class="report-table">
+        <thead>
+          <tr>
+            <th>Công trình</th>
+            <th>Khách hàng</th>
+            <th>Trạng thái</th>
+            <th>Ngày bắt đầu</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${visibleProjects.map((project) => `
             <tr>
-
-              <th>Công trình</th>
-
-              <th>Khách hàng</th>
-
-              <th>Trạng thái</th>
-
-              <th>Ngày bắt đầu</th>
-
+              <td title="${escapeHTML(project.name || "")}">${escapeHTML(project.name || "-")}</td>
+              <td title="${escapeHTML(project.customer || "-")}">${escapeHTML(project.customer || "-")}</td>
+              <td><span class="status ${slugStatus(project.status)}">${escapeHTML(project.status || "Chuẩn bị")}</span></td>
+              <td>${escapeHTML(project.startDate ? formatDate(project.startDate) : "-")}</td>
             </tr>
+          `).join("")}
+        </tbody>
+      </table>
+      ${remaining > 0 ? `
+        <div class="report-load-more">
+          <button id="reportLoadMore" class="secondary" type="button">Xem thêm 10 công trình · còn ${remaining}</button>
+        </div>
+      ` : (projects.length > 10 ? `
+        <div class="report-load-more">
+          <button id="reportShowLess" class="secondary" type="button">Thu gọn danh sách</button>
+        </div>
+      ` : "")}
+    `;
 
-          </thead>
+    $("#reportLoadMore")?.addEventListener("click", () => {
+      reportProjectLimit = Math.min(reportProjectLimit + 10, projects.length);
+      renderReports();
+    });
 
-          <tbody>
-
-            ${projects
-              .map(
-                (project) => `
-
-                  <tr>
-
-                    <td>
-                      ${escapeHTML(
-                        project.name || ""
-                      )}
-                    </td>
-
-                    <td>
-                      ${escapeHTML(
-                        project.customer || "-"
-                      )}
-                    </td>
-
-                    <td>
-                      <span class="status ${slugStatus(project.status)}">
-                        ${escapeHTML(
-                          project.status ||
-                          "Chuẩn bị"
-                        )}
-                      </span>
-                    </td>
-
-                    <td>
-                      ${escapeHTML(
-                        project.startDate
-                          ? formatDate(
-                              project.startDate
-                            )
-                          : "-"
-                      )}
-                    </td>
-
-                  </tr>
-
-                `
-              )
-              .join("")}
-
-          </tbody>
-
-        </table>
-
-      `;
-
-    }
-
+    $("#reportShowLess")?.addEventListener("click", () => {
+      reportProjectLimit = 10;
+      renderReports();
+      $("#reportProjects")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
   }
 
 
