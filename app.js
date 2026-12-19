@@ -8460,14 +8460,13 @@
 
   function handleInput(event) {
 
+    const id = event.target?.id || "";
+
     if (id === "templatePickerSearch" || id === "templatePickerCategory") {
       const templates = getTemplates().filter((template) => hasDocumentTemplatePermission(template.id, "create"));
       renderTemplatePickerList(templates);
       return;
     }
-
-    const id =
-      event.target.id;
 
     if (
       id ===
