@@ -16,9 +16,9 @@ button{border:0;border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:
 .control-panel{background:#fff;border:1px solid #d9e1de;border-radius:14px;padding:18px;height:max-content;box-shadow:0 4px 16px rgba(0,0,0,.05);position:sticky;top:78px}
 .panel-title{font-size:17px;font-weight:800;margin-bottom:16px;color:#075a43}
 .form-group{margin-bottom:15px}.form-label{display:block;margin-bottom:6px;font-size:13px;font-weight:700}
-.form-input,.form-textarea{width:100%;border:1px solid #cfd9d5;border-radius:8px;padding:10px;font:13px Arial,sans-serif;outline:none;background:#fff}
-.form-textarea{resize:vertical;min-height:88px}.form-input:focus,.form-textarea:focus{border-color:#0b7a5a;box-shadow:0 0 0 3px rgba(11,122,90,.08)}
-.panel select{background:#fff;color:#17231e;cursor:pointer}.hint{font-size:11px;line-height:1.5;color:#68736f;margin-top:14px}
+.form-input,.form-textarea,.form-select{display:block;width:100%;max-width:100%;min-width:0;min-height:44px;border:1px solid #cfd9d5;border-radius:8px;padding:11px 12px;font:14px Arial,sans-serif;outline:none;background:#fff;color:#17231e}
+.form-textarea{resize:vertical;min-height:100px;line-height:1.45}.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:#0b7a5a;box-shadow:0 0 0 3px rgba(11,122,90,.08)}
+.form-select{cursor:pointer;appearance:auto}.form-group label{display:block;max-width:100%}.form-group label .form-select{margin-top:7px}.form-group input{max-width:100%}#otherSubjectWrap{margin-top:10px}#otherSubject{margin-top:7px}.hint{font-size:11px;line-height:1.5;color:#68736f;margin-top:14px}
 .preview-area{min-width:0}.document-wrap{overflow:auto;padding:8px 4px 24px}
 .document{position:relative;width:210mm;height:297mm;max-width:none;margin:0 auto;background:#fff;box-shadow:0 5px 22px rgba(0,0,0,.13);overflow:hidden}
 .cover-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -26,7 +26,7 @@ button{border:0;border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:
 .contract-no{left:27.5%;top:39.0%;width:45%;height:5.0%;font-family:Georgia,serif;font-size:clamp(17px,1.8vw,27px);font-weight:700;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;overflow:hidden;padding:0 2%;}
 .subject{left:15%;top:43.7%;width:70%;height:9.4%;font-family:Georgia,serif;font-size:clamp(18px,2.05vw,30px);font-weight:700;line-height:1.15;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow:hidden;padding:0 3%;}
 .party-b{left:18%;top:79.0%;width:64%;height:4.8%;font-size:18px;font-weight:700;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center}
-@media(max-width:900px){.workspace{grid-template-columns:1fr;width:calc(100% - 20px)}.control-panel{position:static}.document{margin:0 auto}}
+@media(max-width:900px){html,body{max-width:100%;overflow-x:hidden}.topbar{height:auto;min-height:60px;padding:8px 10px;gap:8px}.topbar-left{min-width:0;gap:8px}.topbar-title{font-size:16px;line-height:1.2}.top-actions{flex:0 0 auto}.topbar button{padding:10px 11px;font-size:13px}.workspace{display:grid;grid-template-columns:minmax(0,1fr);width:calc(100% - 20px);max-width:100%;margin:12px auto;gap:16px}.control-panel{position:static;width:100%;min-width:0;padding:16px}.form-group{width:100%;min-width:0}.form-input,.form-select,.form-textarea{font-size:16px;min-height:48px}.document{margin:0 auto}}
 </style>
 </head>
 <body>
@@ -48,8 +48,8 @@ button{border:0;border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:
     </div>
 
     <div class="form-group">
-      <label>NỘI DUNG HỢP ĐỒNG
-  <select id="subject">
+      <label class="form-label">NỘI DUNG HỢP ĐỒNG
+  <select id="subject" class="form-select">
     <option value="">-- CHỌN NỘI DUNG HỢP ĐỒNG --</option>
     <option value="CUNG CẤP KHUNG THANG MÁY">1. CUNG CẤP KHUNG THANG MÁY</option>
     <option value="CUNG CẤP KHUNG THANG MÁY VÀ KÍNH THANG MÁY">2. CUNG CẤP KHUNG THANG MÁY VÀ KÍNH THANG MÁY</option>
@@ -62,8 +62,8 @@ button{border:0;border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:
     <option value="__OTHER__">KHÁC / NHẬP NỘI DUNG</option>
   </select>
 </label>
-<label id="otherSubjectWrap" style="display:none">NỘI DUNG KHÁC
-  <input id="otherSubject" type="text" placeholder="NHẬP NỘI DUNG HỢP ĐỒNG">
+<label id="otherSubjectWrap" style="display:none" class="form-label">NỘI DUNG KHÁC
+  <input id="otherSubject" class="form-input" type="text" autocomplete="off" placeholder="Nhập nội dung hợp đồng">
 </label>
       
     </div>
@@ -98,6 +98,16 @@ const fields={
   subject:document.getElementById("subject"),
   partyB:document.getElementById("partyB")
 };
+const otherSubjectWrap=document.getElementById("otherSubjectWrap");
+const otherSubjectInput=document.getElementById("otherSubject");
+function getSubjectValue(){
+  return fields.subject.value === "__OTHER__" ? otherSubjectInput.value.trim() : fields.subject.value.trim();
+}
+function updateOtherSubjectVisibility(){
+  const isOther=fields.subject.value === "__OTHER__";
+  otherSubjectWrap.style.display=isOther ? "block" : "none";
+  if(!isOther) otherSubjectInput.value="";
+}
 const previews={
   contractNo:document.getElementById("previewNo"),
   subject:document.getElementById("previewSubject"),
@@ -105,41 +115,32 @@ const previews={
 };
 
 
-function fitSubjectText(){
-  const el = preview.subject;
-  if (!el) return;
-  const text = el.textContent.trim();
-  if (!text) return;
-  let size = 30;
-  const minSize = 18;
-  el.style.fontSize = size + 'px';
-  el.style.lineHeight = '1.15';
-  while ((el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth) && size > minSize){
-    size -= 1;
-    el.style.fontSize = size + 'px';
-  }
-}
-
 function sync(){
   previews.contractNo.textContent=fields.contractNo.value.trim();
-  previews.subject.textContent=fields.subject.value.trim();
+  previews.subject.textContent=getSubjectValue();
   previews.partyB.textContent=fields.partyB.value.trim();
   try{
     localStorage.setItem("GROVA_CONTRACT_COVER_V1",JSON.stringify({
       contractNo:fields.contractNo.value,
       subject:fields.subject.value,
+      otherSubject:otherSubjectInput.value,
       partyB:fields.partyB.value
     }));
   }catch(e){}
   requestAnimationFrame(()=>{fitSubject();fitParty();});
 }
-Object.values(fields).forEach(el=>el.addEventListener("input",sync));
+fields.contractNo.addEventListener("input",sync);
+fields.partyB.addEventListener("input",sync);
+fields.subject.addEventListener("change",()=>{updateOtherSubjectVisibility();sync();if(fields.subject.value === "__OTHER__") otherSubjectInput.focus();});
+otherSubjectInput.addEventListener("input",sync);
 try{
   const saved=JSON.parse(localStorage.getItem("GROVA_CONTRACT_COVER_V1")||"null");
   if(saved){
     fields.contractNo.value=saved.contractNo||"";
     fields.subject.value=saved.subject||"";
+    otherSubjectInput.value=saved.otherSubject||"";
     fields.partyB.value=saved.partyB||"";
+    updateOtherSubjectVisibility();
   }
 }catch(e){}
 sync();
@@ -209,7 +210,7 @@ async function exportPDF(){
   function totalHeight(lines,lh){return lines.length*lh;}
 
   drawText(fields.contractNo.value.trim(),15,39.85,70,4.4,58,"center");
-  drawText(fields.subject.value.trim(),14,44.9,72,9.2,62,"center");
+  drawText(getSubjectValue(),14,44.9,72,9.2,62,"center");
   drawText(fields.partyB.value.trim(),18,79.0,64,4.8,58,"center");
 
   const {jsPDF}=window.jspdf;
