@@ -58,4 +58,5 @@ window.GROVA_DOCUMENT_STATE.reserveOfficialNumber=reserveOfficialNumber;
 async function ensureNumber(){return await window.GROVA_DOCUMENT_STATE.reserveOfficialNumber()}
 async function exportPDF(){try{await ensureNumber();update();window.print()}catch(e){alert("Chưa thể cấp số văn bản chính thức: "+(e.message||e)+". Vui lòng mở mẫu từ GROVA DOCUMENT và kiểm tra quyền tạo văn bản.")}}
 (function init(){window.GROVA_DOCUMENT_STATE=window.GROVA_DOCUMENT_STATE||{};window.GROVA_DOCUMENT_STATE.templateId=CFG.id;window.GROVA_DOCUMENT_STATE.documentCode=CFG.code;window.GROVA_DOCUMENT_STATE.documentNo=null;window.GROVA_DOCUMENT_STATE.isOfficial=false;const params=new URLSearchParams(location.search);const official=params.get("grovaDocumentNo");if(official){window.GROVA_DOCUMENT_STATE.documentNo=official;window.GROVA_DOCUMENT_STATE.isOfficial=true}buildFields();loadDraft();update()})();
-</script></body></html>
+</script><script src="../js/pwa-pdf-fallback.js"></script>
+</body></html>
