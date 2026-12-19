@@ -3157,91 +3157,65 @@
      NEW DOCUMENT MODAL
   ======================================================= */
 
-  function openTemplatePicker() {
+  function renderTemplatePickerList(templates) {
+    const query = ($("#templatePickerSearch")?.value || "").trim().toLocaleLowerCase("vi");
+    const category = $("#templatePickerCategory")?.value || "Tất cả";
+    const filtered = templates.filter((template) => {
+      const haystack = [template.name, template.title, template.description, template.code, template.id, template.category]
+        .filter(Boolean).join(" ").toLocaleLowerCase("vi");
+      return (!query || haystack.includes(query)) && (category === "Tất cả" || template.category === category);
+    });
+    const list = $("#templatePickerList");
+    const count = $("#templatePickerCount");
+    if (count) count.textContent = `Hiển thị ${filtered.length}/${templates.length} mẫu văn bản`;
+    if (!list) return;
+    list.innerHTML = filtered.length ? filtered.map((template) => `
+      <button type="button" class="template-option" data-picker-template-id="${escapeHTML(template.id)}">
+        <span class="template-option-icon">${escapeHTML(template.icon || "📄")}</span>
+        <span class="template-option-content">
+          <b>${escapeHTML(template.name || template.title || "")}</b>
+          <span>${escapeHTML(template.description || template.category || "")}</span>
+        </span>
+        <span class="template-option-arrow" aria-hidden="true">›</span>
+      </button>
+    `).join("") : `<div class="template-picker-empty"><b>Không tìm thấy mẫu phù hợp</b><span>Thử từ khóa khác hoặc chọn “Tất cả danh mục”.</span></div>`;
+  }
 
+  function openTemplatePicker() {
     if (!hasPermission("documents", "create")) {
       showPermissionDenied("documents");
       return;
     }
-
-    const templates =
-      getTemplates().filter((template) => hasDocumentTemplatePermission(template.id, "create"));
-
+    const templates = getTemplates().filter((template) => hasDocumentTemplatePermission(template.id, "create"));
     if (!templates.length) {
-
-      showToast(
-        "Chưa có mẫu văn bản."
-      );
-
+      showToast("Chưa có mẫu văn bản.");
       showPage("documents");
-
       return;
-
     }
-
-    modalMode =
-      "template-picker";
-
+    const categories = [...new Set(templates.map((template) => template.category).filter(Boolean))].sort((a, b) => a.localeCompare(b, "vi"));
+    modalMode = "template-picker";
     modalEditId = null;
-
-    $("#modalEyebrow").textContent =
-      "GROVA DOCUMENT";
-
-    $("#modalTitle").textContent =
-      "Chọn mẫu văn bản";
-
+    $("#modalEyebrow").textContent = "GROVA DOCUMENT";
+    $("#modalTitle").textContent = "Chọn mẫu văn bản";
     $("#modalBody").innerHTML = `
-
-      <div class="template-picker">
-
-        ${templates
-          .map(
-            (template) => `
-
-              <button
-                type="button"
-                class="template-option"
-                data-picker-template-id="${escapeHTML(template.id)}"
-              >
-
-                <span class="template-option-icon">
-                  ${escapeHTML(template.icon || "📄")}
-                </span>
-
-                <span class="template-option-content">
-
-                  <b>
-                    ${escapeHTML(
-                      template.name ||
-                      template.title ||
-                      ""
-                    )}
-                  </b>
-
-                  <span>
-                    ${escapeHTML(
-                      template.description ||
-                      ""
-                    )}
-                  </span>
-
-                </span>
-
-              </button>
-
-            `
-          )
-          .join("")}
-
+      <div class="template-picker-tools">
+        <label class="template-picker-search">
+          <span aria-hidden="true">⌕</span>
+          <input id="templatePickerSearch" type="search" placeholder="Tìm tên văn bản, mã mẫu..." autocomplete="off">
+        </label>
+        <select id="templatePickerCategory" aria-label="Lọc theo danh mục">
+          <option value="Tất cả">Tất cả danh mục</option>
+          ${categories.map((category) => `<option value="${escapeHTML(category)}">${escapeHTML(category)}</option>`).join("")}
+        </select>
+        <div id="templatePickerCount" class="template-picker-count"></div>
       </div>
+      <div id="templatePickerList" class="template-picker"></div>
     `;
-
-    $("#modalSave").style.display =
-      "none";
-
+    $("#modalSave").style.display = "none";
+    renderTemplatePickerList(templates);
     openModal();
-
   }
+
 
   /* =======================================================
      MODAL
@@ -8485,6 +8459,12 @@
   }
 
   function handleInput(event) {
+
+    if (id === "templatePickerSearch" || id === "templatePickerCategory") {
+      const templates = getTemplates().filter((template) => hasDocumentTemplatePermission(template.id, "create"));
+      renderTemplatePickerList(templates);
+      return;
+    }
 
     const id =
       event.target.id;
