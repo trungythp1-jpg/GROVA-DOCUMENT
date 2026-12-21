@@ -287,6 +287,30 @@ window.GROVA_DATA = {
     },
 
     {
+      id: "25",
+      code: "TB-GH-TM",
+      name: "Thông báo giao hàng thang máy GROVA",
+      title: "THÔNG BÁO GIAO HÀNG THANG MÁY",
+      description: "Thông báo lịch giao thiết bị, danh mục hàng hóa và điều kiện phối hợp nhận hàng tại công trình.",
+      category: "Thi công",
+      icon: "🚚",
+      file: "./templates/25-thong-bao-giao-hang-thang-may-grova.html",
+      enabled: true
+    },
+
+    {
+      id: "26",
+      code: "ĐNTT-TM",
+      name: "Giấy đề nghị thanh toán thang máy GROVA",
+      title: "GIẤY ĐỀ NGHỊ THANH TOÁN THANG MÁY",
+      description: "Đề nghị khách hàng thanh toán theo điều khoản hợp đồng thang máy GROVA; không tự động đối chiếu công nợ.",
+      category: "Thanh toán",
+      icon: "💳",
+      file: "./templates/26-de-nghi-thanh-toan-thang-may-grova.html",
+      enabled: true
+    },
+
+    {
       id: "22",
       code: "BBNT-TM",
       name: "Biên bản nghiệm thu và bàn giao thang máy",
