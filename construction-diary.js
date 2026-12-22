@@ -18,7 +18,7 @@ function render(){
  var options=list.map(function(p){return '<option value="'+esc(p.id)+'" '+(String(p.id)===projectId?'selected':'')+'>'+esc(projectName(p))+'</option>';}).join("");
  root.innerHTML='<div class="cd-head"><div><small>GROVA ELEVATOR · SITE RECORD</small><h2>Nhật ký thi công</h2><p>Ghi nhận công việc theo công trình và từng thang máy.</p></div><button class="primary" data-cd="new">＋ Tạo nhật ký</button></div><div class="cd-project"><label>Chọn công trình<select id="cdProject">'+options+'</select></label><span id="cdAddress"></span></div><div class="cd-stats" id="cdStats"></div><div class="cd-list-head"><h3>Lịch sử thi công</h3><div><button class="secondary" data-cd="print">In / Xuất PDF</button> <button class="secondary" data-cd="refresh">↻ Làm mới</button></div></div><div id="cdEntries">Đang tải...</div><div class="cd-note">Nhật ký đã xác nhận không được sửa âm thầm. Nội dung điều chỉnh phải lập thành bản ghi bổ sung.</div><div id="cdDialog" hidden></div>';
  el("cdProject").addEventListener("change",function(){projectId=this.value;load();});
- root.addEventListener("click",click);
+ root.onclick=click;
  load();
 }
 function load(){
