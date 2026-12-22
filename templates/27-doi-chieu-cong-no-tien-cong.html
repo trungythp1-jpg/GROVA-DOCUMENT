@@ -6,7 +6,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef2ef;color:#17251d;font:14px Arial,sans-serif}.bar{position:sticky;top:0;background:#104b3c;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}.bar button,.actions button{border:0;border-radius:6px;padding:10px 14px;font-weight:700;cursor:pointer}.bar button{background:#fff;color:#104b3c}.layout{max-width:1320px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px}.panel,.paper{background:#fff;border-radius:10px;padding:20px;box-shadow:0 3px 14px #0001}.panel h2{margin-top:0;color:#104b3c}.field{margin:12px 0}.field label{display:block;font-weight:700;font-size:12px;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid #cbd6cf;border-radius:6px}.hint{font-size:12px;color:#64736b;line-height:1.5}.paper{position:relative;isolation:isolate;padding:18mm 17mm;min-height:297mm;border-radius:0;font:12pt/1.45 'Times New Roman',serif;color:#000}.paper:before{content:"";position:absolute;z-index:-1;inset:25% 18%;background:url("../data/grova_logo.png") center/contain no-repeat;opacity:.065;pointer-events:none}.doc-header{display:grid;grid-template-columns:43% 57%;align-items:start;margin-bottom:5mm}.brand img{width:39mm;max-height:20mm;object-fit:contain;object-position:left center}.national{text-align:center;font-weight:700;font-size:11pt;line-height:1.3}.national .sub{margin-top:1mm}.doc-title{text-align:center;margin-top:4mm}.doc-title h1{margin:0;font-size:16pt;line-height:1.25}.paper h1{text-align:center;font-size:16pt;margin:8mm 0 2mm}.paper h2{font-size:12pt;margin:5mm 0 2mm}.center{text-align:center}.table{width:100%;border-collapse:collapse;margin:4mm 0;font-size:10.5pt}.table th,.table td{border:1px solid #333;padding:2mm 1.5mm}.table th{text-align:center}.settled-summary{background:#f2f5f2;color:#526158;font-size:9.5pt}.settled-summary .muted{margin-top:1mm;font-size:8.5pt;line-height:1.35;white-space:normal}.num{text-align:right;white-space:nowrap}.total{font-weight:bold}.clause p{margin:2mm 0;text-align:justify}.sign{display:grid;grid-template-columns:1fr 1fr;gap:15mm;text-align:center;margin-top:15mm;break-inside:avoid}.sign strong{display:block}.sign .space{height:25mm}.muted{color:#59645e;font-size:10pt}.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}.actions button{background:#104b3c;color:#fff}.status{padding:10px;background:#f3f7f4;border-radius:6px;font-size:12px;line-height:1.5}
 @media(max-width:850px){.doc-header{grid-template-columns:1fr 1fr;gap:8px}.brand img{width:30mm;max-width:100%}.national{font-size:8pt}html,body{width:100%;max-width:100%;overflow-x:hidden}.bar{position:relative;padding:12px 14px;align-items:center}.bar>div:first-child{min-width:0}.bar b{font-size:16px}.bar button{white-space:nowrap;padding:10px 12px}.layout{width:100%;max-width:100%;margin:12px auto;padding:0 10px;display:flex;flex-direction:column;gap:12px}.panel{width:100%;padding:16px}.panel h2{font-size:20px}.field label{font-size:14px;line-height:1.4}.field input,.field select{font-size:16px;min-height:44px}.hint{font-size:13px}.status{overflow-wrap:anywhere}.paper{width:100%;min-width:0;min-height:0;padding:24px 15px;border-radius:8px;font-size:11px;line-height:1.42;overflow-wrap:anywhere}.paper h1{font-size:15px;line-height:1.35;margin:22px 0 8px}.paper h2{font-size:12px;margin:16px 0 7px}.paper p{margin:8px 0}.table{width:100%;table-layout:fixed;font-size:9px;margin:12px 0}.table th,.table td{padding:5px 2px;overflow-wrap:anywhere;word-break:break-word}.num{white-space:normal}.sign{gap:10px;margin-top:28px;font-size:10px}.sign .space{height:48px}.muted{font-size:9px}.actions button{min-height:42px}}
-@page{size:A4 portrait;margin:0}@media print{body{background:#fff}.bar,.panel,.actions,.no-print{display:none!important}.layout{display:block;margin:0;padding:0}.paper{width:210mm;min-height:297mm;margin:0;padding:20mm 17mm;box-shadow:none}.table tr{break-inside:avoid}}
+@page{size:A4 portrait;margin:0}@media print{html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important;overflow:visible!important}.bar,.panel,.actions,.no-print{display:none!important}.layout{display:block!important;width:210mm!important;max-width:none!important;margin:0!important;padding:0!important}.paper{display:block!important;position:relative!important;width:210mm!important;min-width:210mm!important;max-width:210mm!important;min-height:297mm!important;margin:0!important;padding:20mm 17mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important;color:#000!important;background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.table{width:100%!important}.table tr{break-inside:avoid;page-break-inside:avoid}.sign{break-inside:avoid;page-break-inside:avoid}}
 </style>
 </head><body>
 <header class="bar"><div><b>GROVA DOCUMENT</b><div style="font-size:12px;opacity:.85">Giấy tờ · Đối chiếu công nợ tiền công</div></div><div><button onclick="history.length>1?history.back():location.href='../index.html'">← Quay lại</button></div></header>
@@ -106,7 +106,24 @@ $("worker").addEventListener("change",render);["cutoff","grovaRep","grovaPositio
 $("balance").addEventListener("input",e=>{manualBalance=true;const n=e.target.value.replace(/[^0-9]/g,"");e.target.value=n?new Intl.NumberFormat("vi-VN").format(Number(n)):"";$("balanceMode").textContent="Đang dùng số tiền nhập tay.";render();});
 $("autoBalance").addEventListener("click",()=>{manualBalance=false;render();});
 
-$("refresh").addEventListener("click",load);$("print").addEventListener("click",()=>{if(!$("worker").value){alert("Vui lòng chọn người lao động.");return;}window.print();});
+$("refresh").addEventListener("click",load);
+$("print").addEventListener("click",()=>{
+if(!$("worker").value){alert("Vui lòng chọn người lao động.");return;}
+render();
+const btn=$("print");
+btn.disabled=true;btn.textContent="Đang mở chức năng in...";
+if(typeof window.print!=="function"){
+btn.disabled=false;btn.textContent="In / Xuất PDF A4";
+$("status").textContent="Trình duyệt hiện tại không hỗ trợ lệnh in. Hãy mở mẫu bằng Safari đầy đủ rồi thử lại.";
+return;
+}
+window.focus();
+setTimeout(()=>{
+try{window.print();}
+catch(err){$("status").textContent="Không mở được hộp thoại in: "+(err.message||err);}
+finally{btn.disabled=false;btn.textContent="In / Xuất PDF A4";}
+},350);
+});
 $("cutoff").value=new Date().toISOString().slice(0,10);load();
 })();
 </script></body></html>
