@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đối chiếu công nợ tiền công – GROVA DOCUMENT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef2ef;color:#17251d;font:14px Arial,sans-serif}.bar{position:sticky;top:0;background:#104b3c;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}.bar button,.actions button{border:0;border-radius:6px;padding:10px 14px;font-weight:700;cursor:pointer}.bar button{background:#fff;color:#104b3c}.layout{max-width:1320px;margin:20px auto;padding:0 16px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px}.panel,.paper{background:#fff;border-radius:10px;padding:20px;box-shadow:0 3px 14px #0001}.panel h2{margin-top:0;color:#104b3c}.field{margin:12px 0}.field label{display:block;font-weight:700;font-size:12px;margin-bottom:5px}.field input,.field select{width:100%;padding:10px;border:1px solid #cbd6cf;border-radius:6px}.hint{font-size:12px;color:#64736b;line-height:1.5}.paper{padding:18mm 17mm;min-height:297mm;border-radius:0;font:12pt/1.45 'Times New Roman',serif;color:#000}.paper h1{text-align:center;font-size:16pt;margin:8mm 0 2mm}.paper h2{font-size:12pt;margin:5mm 0 2mm}.center{text-align:center}.table{width:100%;border-collapse:collapse;margin:4mm 0;font-size:10.5pt}.table th,.table td{border:1px solid #333;padding:2mm 1.5mm}.table th{text-align:center}.num{text-align:right;white-space:nowrap}.total{font-weight:bold}.clause p{margin:2mm 0;text-align:justify}.sign{display:grid;grid-template-columns:1fr 1fr;gap:15mm;text-align:center;margin-top:15mm;break-inside:avoid}.sign strong{display:block}.sign .space{height:25mm}.muted{color:#59645e;font-size:10pt}.actions{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}.actions button{background:#104b3c;color:#fff}.status{padding:10px;background:#f3f7f4;border-radius:6px;font-size:12px;line-height:1.5}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.paper{overflow:auto;padding:12mm 10mm}}
+@page{size:A4 portrait;margin:0}@media print{body{background:#fff}.bar,.panel,.actions,.no-print{display:none!important}.layout{display:block;margin:0;padding:0}.paper{width:210mm;min-height:297mm;margin:0;padding:20mm 17mm;box-shadow:none}.table tr{break-inside:avoid}}
+</style>
+</head><body>
+<header class="bar"><div><b>GROVA DOCUMENT</b><div style="font-size:12px;opacity:.85">Giấy tờ · Đối chiếu công nợ tiền công</div></div><div><button onclick="history.length>1?history.back():location.href='../index.html'">← Quay lại</button></div></header>
+<main class="layout">
+<section class="panel no-print">
+<h2>Thông tin đối chiếu</h2>
+<div class="field"><label>Người lao động / thợ</label><select id="worker"><option value="">Đang tải danh sách...</option></select></div>
+<div class="field"><label>Đối chiếu đến hết ngày</label><input id="cutoff" type="date"></div>
+<div class="field"><label>Số tiền GROVA còn phải thanh toán (VND) – nhập theo xác nhận thực tế</label><input id="balance" inputmode="numeric" placeholder="Nhập số tiền"></div>
+<div class="field"><label>Đại diện GROVA ký xác nhận</label><input id="grovaRep" placeholder="Họ và tên"></div>
+<div class="field"><label>Địa chỉ / CCCD người lao động (nếu cần ghi)</label><input id="workerInfo" placeholder="Thông tin bổ sung"></div>
+<p class="hint">Danh sách công trình, tiền công thỏa thuận và các khoản đã thanh toán được lấy từ hồ sơ công nợ hiện có. Số tiền còn phải thanh toán do GROVA nhập để hai bên kiểm tra, xác nhận trước khi ký.</p>
+<div id="status" class="status">Đang kết nối dữ liệu...</div>
+<div class="actions"><button id="refresh" type="button">Tải lại dữ liệu</button><button id="print" type="button">In / Xuất PDF A4</button></div>
+</section>
+<section>
+<article class="paper" id="paper">
+<div class="center"><b>CÔNG TY CỔ PHẦN GROVA HOLDINGS</b><div>--------------------</div></div>
+<h1>BIÊN BẢN ĐỐI CHIẾU VÀ XÁC NHẬN CÔNG NỢ TIỀN CÔNG</h1>
+<p class="center">Số: ........../BB-ĐCCN</p>
+<p class="center" id="dateLine"></p>
+<p>Hôm nay, các bên cùng tiến hành đối chiếu công nợ tiền công phát sinh từ công việc thi công, lắp đặt tại các công trình do GROVA tổ chức thực hiện, với nội dung cụ thể như sau:</p>
+<h2>I. THÔNG TIN CÁC BÊN</h2>
+<p><b>BÊN A – ĐƠN VỊ THANH TOÁN:</b> CÔNG TY CỔ PHẦN GROVA HOLDINGS</p>
+<p>Đại diện: <span id="pRep">................................................</span> · Chức vụ: ................................</p>
+<p><b>BÊN B – NGƯỜI LAO ĐỘNG / NHẬN KHOÁN:</b> <span id="pWorker">................................................</span></p>
+<p>Thông tin bổ sung: <span id="pInfo">................................................</span></p>
+<h2>II. PHẠM VI VÀ CHI TIẾT ĐỐI CHIẾU</h2>
+<p>Hai bên thống nhất rà soát các hồ sơ tiền công của Bên B tại những công trình được liệt kê dưới đây, tính đến hết ngày <b id="pCutoff">....................</b>:</p>
+<table class="table"><thead><tr><th style="width:7%">STT</th><th style="width:17%">Mã công trình</th><th>Tên công trình</th><th style="width:18%">Tiền công thỏa thuận</th><th style="width:18%">Đã thanh toán</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="center">Chưa có dữ liệu</td></tr></tbody></table>
+<table class="table"><tbody><tr><td>Tổng số công trình</td><td class="num total" id="count">0</td></tr><tr><td>Tổng tiền công theo thỏa thuận</td><td class="num total" id="agreed">0 ₫</td></tr><tr><td>Tổng số tiền đã thanh toán</td><td class="num total" id="paid">0 ₫</td></tr><tr><td><b>Số tiền GROVA còn phải thanh toán theo xác nhận của hai bên</b></td><td class="num total" id="balancePrint">....................</td></tr></tbody></table>
+<h2>III. NỘI DUNG XÁC NHẬN</h2>
+<div class="clause">
+<p>1. Hai bên xác nhận đã cùng kiểm tra danh sách công trình, giá trị tiền công thỏa thuận và các khoản thanh toán được thể hiện trong biên bản này. Các số liệu trên là căn cứ để hai bên đối chiếu công nợ tiền công tại thời điểm lập biên bản.</p>
+<p>2. Số tiền còn phải thanh toán được ghi tại biên bản là số tiền do Bên A kê khai sau khi rà soát chứng từ và được Bên B kiểm tra, xác nhận. Việc ký biên bản thể hiện sự thống nhất của hai bên đối với số liệu và số dư công nợ được ghi nhận, không thay thế chứng từ thanh toán thực tế.</p>
+<p>3. Trường hợp có khoản thanh toán, công trình hoặc số liệu chưa thống nhất, hai bên phải ghi rõ nội dung chênh lệch và phương án xử lý trước khi ký. Không tự ý sửa chữa hoặc bổ sung số liệu sau khi hai bên đã ký xác nhận.</p>
+<p>4. Hai bên cam kết phối hợp thực hiện nghĩa vụ thanh toán và đối chiếu các khoản phát sinh tiếp theo (nếu có) trên cơ sở hồ sơ, chứng từ hợp lệ.</p>
+<p>5. Biên bản được lập thành 02 (hai) bản có nội dung và giá trị xác nhận như nhau; mỗi bên giữ 01 (một) bản để làm căn cứ theo dõi, thanh toán và giải quyết các vấn đề liên quan.</p>
+</div>
+<p><b>Ý kiến / khoản chênh lệch cần ghi nhận (nếu có):</b></p>
+<p>................................................................................................................................................</p><p>................................................................................................................................................</p>
+<p class="center" style="margin-top:8mm"><i>Hai bên đã đọc lại, hiểu rõ nội dung và tự nguyện ký xác nhận dưới đây.</i></p>
+<div class="sign"><div><strong>ĐẠI DIỆN BÊN A</strong><b>CÔNG TY CỔ PHẦN GROVA HOLDINGS</b><div class="space"></div><b id="signRep">....................................</b></div><div><strong>ĐẠI DIỆN BÊN B</strong><b>NGƯỜI LAO ĐỘNG / NHẬN KHOÁN</b><div class="space"></div><b id="signWorker">....................................</b></div></div>
+<p class="muted center">Biên bản đối chiếu công nợ tiền công – GROVA DOCUMENT</p>
+</article></section></main>
+<script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore-compat.js"></script>
+<script>
+const GROVA_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBcqgrkL64utUMwyZz9wmb_cM0gA5Hy8II",
+    authDomain: "grova-document.firebaseapp.com",
+    projectId: "grova-document",
+    storageBucket: "grova-document.firebasestorage.app",
+    messagingSenderId: "220105094085",
+    appId: "1:220105094085:web:5a7263b0653333baed51ac",
+    measurementId: "G-TNVNP286G4"
+  };
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat("vi-VN").format(Number(n||0))+" ₫",esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let records=[],workers=[];
+function initFirebase(){if(!firebase.apps.length)firebase.initializeApp(GROVA_FIREBASE_CONFIG);return firebase.firestore();}
+function payments(a){return (a.payments||[]).filter(p=>!p.voidedAt).reduce((s,p)=>s+Number(p.amount||0),0);}
+async function load(){
+$("status").textContent="Đang tải hồ sơ công nợ từ Firestore...";
+try{
+const auth=firebase.auth();if(!auth.currentUser)await auth.signInAnonymously().catch(()=>{});
+const db=initFirebase();const snap=await db.collection("projects").where("debtLedger.receivableAmount",">=",0).get();
+records=snap.docs.map(doc=>{const p=doc.data()||{},d=p.debtLedger||{};return {id:doc.id,code:p.code||"",name:p.name||"",accounts:Array.isArray(d.laborAccounts)?d.laborAccounts:[]};});
+const map=new Map();records.forEach(r=>r.accounts.forEach(a=>{const id=String(a.employeeId||a.employeeName||"").trim();if(id&&!map.has(id))map.set(id,{id,name:a.employeeName||"Chưa có tên"});}));
+workers=[...map.values()].sort((a,b)=>a.name.localeCompare(b.name,"vi"));
+const old=$("worker").value;$("worker").innerHTML='<option value="">-- Chọn người lao động --</option>'+workers.map(w=>'<option value="'+esc(w.id)+'">'+esc(w.name)+'</option>').join("");if(workers.some(w=>w.id===old))$("worker").value=old;
+$("status").textContent="Đã tải "+records.length+" hồ sơ công trình và "+workers.length+" người lao động có hồ sơ tiền công.";
+render();
+}catch(e){$("status").textContent="Không tải được dữ liệu: "+(e.message||e)+". Vui lòng đăng nhập tài khoản được cấp quyền và thử tải lại.";}
+}
+function render(){
+const id=$("worker").value,w=workers.find(x=>x.id===id),cutoff=$("cutoff").value;
+const list=records.flatMap(r=>r.accounts.filter(a=>String(a.employeeId||a.employeeName||"").trim()===id).map(a=>({r,a}))).filter(x=>!cutoff||(x.a.createdAt||"").slice(0,10)<=cutoff);
+const totalA=list.reduce((s,x)=>s+Number(x.a.agreedAmount||0),0),totalP=list.reduce((s,x)=>s+payments(x.a),0);
+$("rows").innerHTML=list.length?list.map((x,i)=>'<tr><td class="center">'+(i+1)+'</td><td>'+esc(x.r.code||"—")+'</td><td>'+esc(x.r.name||"—")+'</td><td class="num">'+money(x.a.agreedAmount)+'</td><td class="num">'+money(payments(x.a))+'</td></tr>').join(""):'<tr><td colspan="5" class="center">Chưa có hồ sơ tiền công phù hợp với người được chọn.</td></tr>';
+$("count").textContent=String(list.length);$("agreed").textContent=money(totalA);$("paid").textContent=money(totalP);
+$("pWorker").textContent=w?w.name:"................................................";$("pInfo").textContent=$("workerInfo").value||"................................................";$("pRep").textContent=$("grovaRep").value||"................................................";$("signRep").textContent=$("grovaRep").value||"....................................";$("signWorker").textContent=w?w.name:"....................................";
+$("pCutoff").textContent=cutoff?new Date(cutoff+"T00:00:00").toLocaleDateString("vi-VN"):"ngày lập biên bản";
+$("balancePrint").textContent=$("balance").value?money(Number($("balance").value.replace(/[^0-9]/g,""))):"................................";
+$("dateLine").textContent="Hôm nay, ngày "+new Date().toLocaleDateString("vi-VN")+", tại ........................................";
+}
+$("worker").addEventListener("change",render);["cutoff","balance","grovaRep","workerInfo"].forEach(id=>$(id).addEventListener("input",render));
+$("balance").addEventListener("input",e=>{const n=e.target.value.replace(/[^0-9]/g,"");e.target.value=n?new Intl.NumberFormat("vi-VN").format(Number(n)):"";render();});
+$("refresh").addEventListener("click",load);$("print").addEventListener("click",()=>{if(!$("worker").value){alert("Vui lòng chọn người lao động.");return;}window.print();});
+$("cutoff").value=new Date().toISOString().slice(0,10);load();
+})();
+</script></body></html>
