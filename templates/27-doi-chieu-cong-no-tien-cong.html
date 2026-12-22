@@ -110,19 +110,7 @@ $("refresh").addEventListener("click",load);
 $("print").addEventListener("click",()=>{
 if(!$("worker").value){alert("Vui lòng chọn người lao động.");return;}
 render();
-const btn=$("print");
-btn.disabled=true;btn.textContent="Đang mở chức năng in...";
-if(typeof window.print!=="function"){
-btn.disabled=false;btn.textContent="In / Xuất PDF A4";
-$("status").textContent="Trình duyệt hiện tại không hỗ trợ lệnh in. Hãy mở mẫu bằng Safari đầy đủ rồi thử lại.";
-return;
-}
-window.focus();
-setTimeout(()=>{
-try{window.print();}
-catch(err){$("status").textContent="Không mở được hộp thoại in: "+(err.message||err);}
-finally{btn.disabled=false;btn.textContent="In / Xuất PDF A4";}
-},350);
+window.print();
 });
 $("cutoff").value=new Date().toISOString().slice(0,10);load();
 })();
