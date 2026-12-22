@@ -39,6 +39,14 @@
           <label class="debt-search-label">Lọc theo công nợ<select id="debtBalanceFilter"><option value="all">Tất cả công nợ</option><option value="receivable-open">Còn phải thu</option><option value="receivable-settled">Đã thu đủ</option><option value="payable-open">Còn phải trả nhân viên</option><option value="payable-settled">Đã trả đủ nhân viên</option></select></label>
           <div class="debt-print-actions"><span id="debtSelectedCount">Đã chọn 0 công trình</span><button class="secondary" type="button" data-debt-action="print-selected">In công trình đã chọn</button><button class="secondary" type="button" data-debt-action="print-all">In toàn bộ</button></div>
         </div>
+        <div class="debt-editor" style="margin:14px 0;padding:14px">
+          <h3>Giấy đối chiếu công nợ thợ</h3>
+          <div class="debt-form">
+            <label>Chọn thợ<select id="laborStatementWorker"><option value="">-- Chọn thợ --</option></select></label>
+            <label>Số tiền GROVA còn phải thanh toán (VND)<input id="laborStatementBalance" type="text" inputmode="numeric" placeholder="Anh tự nhập số tiền"></label>
+            <div class="full debt-actions"><button class="primary" type="button" id="printLaborStatement">Tạo giấy đối chiếu A4</button></div>
+          </div>
+        </div>
         <div class="debt-summary">
           <div><small>Tổng phải thu</small><strong>${money(debts.reduce((s,d)=>s+Number(d.receivableAmount||0),0))}</strong></div>
           <div><small>Đã thu</small><strong>${money(debts.reduce((s,d)=>s+Number(d.receivedAmount||0),0))}</strong></div>
@@ -50,6 +58,26 @@
         ${debts.map(d=>`<tr data-debt-row data-search="${esc([d.projectCode,d.projectName].join(" ").toLocaleLowerCase("vi"))}" data-customer="${esc(String(d.customerName||"").toLocaleLowerCase("vi"))}" data-receivable-left="${Math.max(0,Number(d.receivableAmount||0)-Number(d.receivedAmount||0))}" data-payable-left="${Math.max(0,Number(d.payableAmount||0)-Number(d.paidAmount||0))}"><td class="debt-select-col"><input type="checkbox" class="debt-print-check" data-id="${esc(d.id)}" aria-label="Chọn ${esc(d.projectCode||d.projectName||"công trình")} để in"></td><td><b>${esc(d.projectCode||"—")}</b><div>${esc(d.projectName||"")}</div></td><td>${esc(d.customerName||"—")}</td><td>${money(d.contractAmount)}</td><td>${money(d.receivableAmount)}</td><td>${money(d.receivedAmount)}</td><td>${money(Math.max(0,Number(d.receivableAmount||0)-Number(d.receivedAmount||0)))}</td><td>${money(d.payableAmount)}</td><td>${money(d.paidAmount)}</td><td>${money(Math.max(0,Number(d.payableAmount||0)-Number(d.paidAmount||0)))}</td><td><div class="debt-actions-inline"><button class="secondary" data-debt-action="detail" data-id="${esc(d.id)}">Chi tiết</button><button class="danger" data-debt-action="delete" data-id="${esc(d.id)}">Xóa</button></div></td></tr>`).join("")}
         ${debts.length ? "" : '<tr><td colspan="11" class="debt-empty">Chưa có hồ sơ công nợ.</td></tr>'}
         </tbody></table></div><div class="debt-pagination" id="debtPagination"><span id="debtPageCount" aria-live="polite"></span><div class="debt-pagination-actions"><button type="button" class="secondary" id="debtPrevPage">‹ Trước</button><button type="button" class="secondary" id="debtNextPage">Sau ›</button></div></div>`;
+      const workerAccounts=debts.flatMap(d=>(d.laborAccounts||[]).map(a=>({debt:d,account:a})));
+      const workers=[];const workerKeys=new Set();
+      workerAccounts.forEach(x=>{const key=String(x.account.employeeId||x.account.employeeName||"").trim();if(key&&!workerKeys.has(key)){workerKeys.add(key);workers.push({key,name:x.account.employeeName||"Chưa có tên"});}});
+      const workerSelect=host.querySelector("#laborStatementWorker");
+      workerSelect.innerHTML='<option value="">-- Chọn thợ --</option>'+workers.map(w=>'<option value="'+esc(w.key)+'">'+esc(w.name)+'</option>').join("");
+      const balanceInput=host.querySelector("#laborStatementBalance");
+      balanceInput.addEventListener("input",()=>{const v=balanceInput.value.replace(/[^0-9]/g,"");balanceInput.value=v?new Intl.NumberFormat("vi-VN").format(Number(v)):"";});
+      host.querySelector("#printLaborStatement").addEventListener("click",()=>{
+        const key=workerSelect.value;if(!key){notify("Vui lòng chọn thợ.");return;}
+        const records=workerAccounts.filter(x=>String(x.account.employeeId||x.account.employeeName||"").trim()===key);
+        if(!records.length){notify("Không tìm thấy công trình của thợ này.");return;}
+        const worker=records[0].account.employeeName||"";
+        const paid=a=>(a.payments||[]).filter(p=>!p.voidedAt).reduce((sum,p)=>sum+Number(p.amount||0),0);
+        const rows=records.map((x,i)=>"<tr><td>"+(i+1)+"</td><td>"+esc(x.debt.projectCode||"—")+"</td><td>"+esc(x.debt.projectName||"—")+"</td><td class='num'>"+money(x.account.agreedAmount)+"</td><td class='num'>"+money(paid(x.account))+"</td><td></td></tr>").join("");
+        const totalAgreed=records.reduce((sum,x)=>sum+Number(x.account.agreedAmount||0),0);
+        const totalPaid=records.reduce((sum,x)=>sum+paid(x.account),0);
+        const manual=balanceInput.value.trim()||"................................";
+        const doc="<!doctype html><html lang='vi'><head><meta charset='utf-8'><title>Giấy đối chiếu công nợ thợ</title><style>@page{size:A4 portrait;margin:16mm}body{font:13px Arial;color:#17251d}h1{text-align:center;font-size:18px;margin:8px 0 4px;color:#164f42}.brand{text-align:center;font-weight:bold;margin-bottom:22px}table{width:100%;border-collapse:collapse;margin:18px 0}th,td{border:1px solid #9eaaa2;padding:9px 7px;text-align:left}th{background:#edf3ef}.num{text-align:right;white-space:nowrap}.total{width:70%;margin-left:auto}.total td,.total th{padding:9px}.balance{font-size:15px;font-weight:bold}.sign{display:flex;justify-content:space-between;text-align:center;margin-top:55px}.sign div{width:45%}.muted{font-size:11px;color:#596860}</style></head><body><div class='brand'>CÔNG TY GROVA HOLDINGS</div><h1>GIẤY ĐỐI CHIẾU CÔNG NỢ TIỀN CÔNG</h1><p style='text-align:center'>Ngày lập: "+new Date().toLocaleDateString("vi-VN")+"</p><p><b>Người nhận khoán:</b> "+esc(worker)+"</p><p><b>Số công trình đã thực hiện:</b> "+records.length+" công trình</p><table><thead><tr><th>STT</th><th>Mã công trình</th><th>Tên công trình</th><th>Tiền công khoán</th><th>Đã thanh toán</th><th>Ghi chú</th></tr></thead><tbody>"+rows+"</tbody></table><table class='total'><tbody><tr><th>Tổng tiền công khoán</th><td class='num'>"+money(totalAgreed)+"</td></tr><tr><th>Tổng đã thanh toán</th><td class='num'>"+money(totalPaid)+"</td></tr><tr><th>Số tiền GROVA còn phải thanh toán</th><td class='num balance'>"+esc(manual)+"</td></tr></tbody></table><p class='muted'>Hai bên kiểm tra và xác nhận số liệu công trình, tiền công và khoản thanh toán nêu trên.</p><div class='sign'><div><b>ĐẠI DIỆN GROVA</b><p>(Ký, ghi rõ họ tên)</p></div><div><b>NGƯỜI NHẬN KHOÁN</b><p>(Ký, ghi rõ họ tên)</p></div></div></body></html>";
+        const w=window.open("","_blank");if(!w){notify("Safari đang chặn cửa sổ in. Hãy cho phép cửa sổ bật lên.");return;}w.document.open();w.document.write(doc);w.document.close();setTimeout(()=>w.print(),300);
+      });
       const searchInput=host.querySelector("#debtSearchInput");
       const customerFilter=host.querySelector("#debtCustomerFilter");
       const balanceFilter=host.querySelector("#debtBalanceFilter");
