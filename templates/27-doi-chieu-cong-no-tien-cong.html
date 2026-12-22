@@ -109,7 +109,6 @@ $("autoBalance").addEventListener("click",()=>{manualBalance=false;render();});
 $("refresh").addEventListener("click",load);
 $("print").addEventListener("click",()=>{
 if(!$("worker").value){alert("Vui lòng chọn người lao động.");return;}
-render();
 window.print();
 });
 $("cutoff").value=new Date().toISOString().slice(0,10);load();
