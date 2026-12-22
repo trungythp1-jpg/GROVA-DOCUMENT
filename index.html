@@ -96,6 +96,8 @@
     href="./auth.css?v=202"
   >
 
+  <link rel="stylesheet" href="./construction-diary.css?v=1">
+
 
 <style>
   .print-list-btn { white-space: nowrap; }
@@ -235,6 +237,15 @@
         >
           <span class="nav-icon">⌂</span>
           <span>Công trình</span>
+        </button>
+
+        <button
+          class="nav-item"
+          data-page="construction-diary"
+          type="button"
+        >
+          <span class="nav-icon">📋</span>
+          <span>Nhật ký thi công</span>
         </button>
 
         <button
@@ -773,6 +784,15 @@
         <!-- =================================================
              CUSTOMERS
         ================================================== -->
+
+        <section
+          id="page-construction-diary"
+          class="page"
+        >
+          <div class="panel">
+            <div id="constructionDiaryContent"></div>
+          </div>
+        </section>
 
         <section
           id="page-debts"
@@ -1398,8 +1418,9 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="./js/ui-motion.js?v=1" defer></script>
 
+  <script src="./construction-diary.js?v=1"></script>
   <script
-    src="./app.js?v=244"
+    src="./app.js?v=245"
   ></script>
   <!-- =====================================================
        SERVICE WORKER
