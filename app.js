@@ -46,10 +46,6 @@
       subtitle: "Quản lý công trình và tiến độ"
     },
 
-    "construction-diary": {
-      title: "Nhật ký thi công",
-      subtitle: "Theo dõi nhật ký thi công theo công trình và từng thang máy"
-    },
 
     debts: {
       title: "Công nợ",
@@ -2567,7 +2563,6 @@
     const map = {
       documents: ["documents", "view"],
       projects: ["projects", "view"],
-      "construction-diary": ["documents", "view"],
       customers: ["customers", "view"],
       employees: ["employees", "view"],
       history: ["history", "view"],
@@ -2588,7 +2583,6 @@
     const labels = {
       documents: "Văn bản",
       projects: "Công trình",
-      "construction-diary": "Nhật ký thi công",
       customers: "Khách hàng",
       employees: "Nhân sự",
       history: "Lịch sử",
@@ -2693,11 +2687,6 @@
       renderProjects();
     }
 
-    if (page === "construction-diary") {
-      if (window.GROVA_CONSTRUCTION_DIARY) {
-        window.GROVA_CONSTRUCTION_DIARY.render();
-      }
-    }
 
     if (page === "debts") {
       if (!isAdminUser()) {
@@ -8649,26 +8638,6 @@
     askGrovaAI
   };
 
-  window.GROVA_CONSTRUCTION_DIARY_CONTEXT = {
-    getDb: function () {
-      return initializeFirestore() ? firestoreDb : null;
-    },
-    getProjects: function () {
-      return getProjects();
-    },
-    getUser: function () {
-      return currentUser;
-    },
-    getProfile: function () {
-      return getCurrentUserProfile();
-    },
-    hasPermission: function (group, action) {
-      return hasPermission(group, action);
-    },
-    toast: function (message) {
-      showToast(message);
-    }
-  };
 
   /* =======================================================
      START
