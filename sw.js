@@ -1,11 +1,13 @@
-const CACHE_NAME = "grova-document-v36";
+const CACHE_NAME = "grova-document-v37";
 
 const APP_SHELL = [
   "./",
   "./index.html",
   "./style.css?v=210",
   "./auth.css?v=202",
-  "./app.js?v=244",
+  "./app.js?v=245",
+  "./construction-diary.js?v=1",
+  "./construction-diary.css?v=1",
   "./js/ui-motion.js?v=1",
   "./auth.js?v=202",
   "./data/data.js?v=206",
