@@ -68,11 +68,11 @@ const GROVA_FIREBASE_CONFIG = {
 const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat("vi-VN").format(Number(n||0))+" ₫",esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let records=[],workers=[];
 function initFirebase(){if(!firebase.apps.length)firebase.initializeApp(GROVA_FIREBASE_CONFIG);return firebase.firestore();}
-function payments(a){return (a.payments||[]).filter(p=>!p.voidedAt).reduce((s,p)=>s+Number(p.amount||0),0);}
+function payments(a){const cutoff=$("cutoff").value;return (a.payments||[]).filter(p=>!p.voidedAt&&(!cutoff||!p.date||p.date<=cutoff)).reduce((s,p)=>s+Number(p.amount||0),0);}
 async function load(){
 $("status").textContent="Đang tải hồ sơ công nợ từ Firestore...";
 try{
-const auth=firebase.auth();if(!auth.currentUser)await auth.signInAnonymously().catch(()=>{});
+const auth=firebase.auth();await new Promise(resolve=>{if(auth.currentUser)return resolve();const off=auth.onAuthStateChanged(()=>{off();resolve();});setTimeout(()=>{off();resolve();},5000);});if(!auth.currentUser)throw new Error("Phiên đăng nhập chưa sẵn sàng. Hãy quay lại GROVA DOCUMENT, đăng nhập rồi mở lại mẫu.");
 const db=initFirebase();const snap=await db.collection("projects").where("debtLedger.receivableAmount",">=",0).get();
 records=snap.docs.map(doc=>{const p=doc.data()||{},d=p.debtLedger||{};return {id:doc.id,code:p.code||"",name:p.name||"",accounts:Array.isArray(d.laborAccounts)?d.laborAccounts:[]};});
 const map=new Map();records.forEach(r=>r.accounts.forEach(a=>{const id=String(a.employeeId||a.employeeName||"").trim();if(id&&!map.has(id))map.set(id,{id,name:a.employeeName||"Chưa có tên"});}));
