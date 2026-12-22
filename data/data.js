@@ -131,6 +131,18 @@ window.GROVA_DATA = {
     },
 
     {
+      id: "27",
+      code: "ĐCCN-TC",
+      name: "Biên bản đối chiếu công nợ tiền công",
+      title: "BIÊN BẢN ĐỐI CHIẾU VÀ XÁC NHẬN CÔNG NỢ TIỀN CÔNG",
+      description: "Tổng hợp tiền công và các khoản đã thanh toán theo từng công trình của người lao động; hai bên xác nhận và ký.",
+      category: "Nhân sự",
+      icon: "🧾",
+      file: "./templates/27-doi-chieu-cong-no-tien-cong.html",
+      enabled: true
+    },
+
+    {
       id: "08",
       code: "HĐLĐ",
       name: "Hợp đồng lao động",
