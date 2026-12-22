@@ -50,16 +50,25 @@ function openForm(){
  el("cdForm").elements.workDate.value=new Date().toISOString().slice(0,10);
  el("cdForm").addEventListener("submit",save);
 }
-async async function save(event){
+async function save(event){
  event.preventDefault();if(busy)return;
  if(!allowed("create"))return toast("Bạn chưa có quyền tạo nhật ký.");
  var database=db(),u=ctx().getUser?ctx().getUser():null,p=projects().find(function(x){return String(x.id)===projectId;});
  if(!database||!u)return toast("Firestore hoặc phiên đăng nhập chưa sẵn sàng.");
- var f=new FormData(event.currentTarget),profile=ctx().getProfile?ctx().getProfile():{};var photoFiles=Array.from(event.currentTarget.querySelector('input[name="photos"]').files||[]);if(photoFiles.length>2)return toast("Mỗi nhật ký chỉ được đính kèm tối đa 2 ảnh.");
- var photos=[];for(var i=0;i<photoFiles.length;i++){photos.push(await compressPhoto(photoFiles[i]));}if(photos.reduce(function(n,x){return n+Math.ceil(x.dataUrl.length*0.75);},0)>450*1024)return toast("Tổng dung lượng ảnh vượt giới hạn. Vui lòng chọn ảnh nhẹ hơn.");var payload={module:KEY,recordType:"construction_diary_entry",projectId:projectId,projectCode:String(p.code||""),projectName:String(p.name||""),projectAddress:String(p.address||""),elevatorCode:String(f.get("elevatorCode")||"").trim(),workDate:String(f.get("workDate")||""),stage:String(f.get("stage")||""),workers:String(f.get("workers")||"").trim(),work:String(f.get("work")||"").trim(),quantity:String(f.get("quantity")||"").trim(),progress:String(f.get("progress")||""),safety:String(f.get("safety")||"").trim(),issues:String(f.get("issues")||"").trim(),photos:photos,confirmationStatus:"pending",createdAt:new Date().toISOString(),createdBy:u.uid,createdByName:String(profile.name||u.displayName||u.email||"")};
+ var form=event.currentTarget,f=new FormData(form),profile=ctx().getProfile?ctx().getProfile():{};
+ var photoFiles=Array.from(form.querySelector('input[name="photos"]').files||[]);
+ if(photoFiles.length>2)return toast("Mỗi nhật ký chỉ được đính kèm tối đa 2 ảnh.");
+ var payload={module:KEY,recordType:"construction_diary_entry",projectId:projectId,projectCode:String(p.code||""),projectName:String(p.name||""),projectAddress:String(p.address||""),elevatorCode:String(f.get("elevatorCode")||"").trim(),workDate:String(f.get("workDate")||""),stage:String(f.get("stage")||""),workers:String(f.get("workers")||"").trim(),work:String(f.get("work")||"").trim(),quantity:String(f.get("quantity")||"").trim(),progress:String(f.get("progress")||""),safety:String(f.get("safety")||"").trim(),issues:String(f.get("issues")||"").trim(),photos:[],confirmationStatus:"pending",createdAt:new Date().toISOString(),createdBy:u.uid,createdByName:String(profile.name||u.displayName||u.email||"")};
  if(!payload.elevatorCode||!payload.workDate||!payload.stage||!payload.work||!payload.workers)return toast("Vui lòng nhập đủ các trường bắt buộc.");
- busy=true;el("cdSave").disabled=true;el("cdSave").textContent="Đang lưu...";
- database.collection("documents").doc().set(payload).then(function(){el("cdDialog").hidden=true;toast("Đã lưu nhật ký.");load();}).catch(function(e){console.error(e);toast("Không lưu được. Kiểm tra quyền Văn bản → Thêm.");}).finally(function(){busy=false;});
+ busy=true;var button=el("cdSave");if(button){button.disabled=true;button.textContent="Đang lưu...";}
+ try{
+  for(var i=0;i<photoFiles.length;i++)payload.photos.push(await compressPhoto(photoFiles[i]));
+  var total=payload.photos.reduce(function(n,x){return n+Math.ceil(x.dataUrl.length*0.75);},0);
+  if(total>450*1024)throw new Error("Tổng dung lượng ảnh vượt giới hạn. Vui lòng chọn ảnh nhẹ hơn.");
+  await database.collection("documents").doc().set(payload);
+  el("cdDialog").hidden=true;toast("Đã lưu nhật ký.");await load();
+ }catch(error){console.error("GROVA construction diary save error",error);toast(error.message||"Không lưu được. Kiểm tra quyền Văn bản → Thêm.");}
+ finally{busy=false;}
 }
 function compressPhoto(file){return new Promise(function(resolve,reject){var reader=new FileReader();reader.onerror=reject;reader.onload=function(){var img=new Image();img.onerror=reject;img.onload=function(){var scale=Math.min(1,1200/Math.max(img.width,img.height));var c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));c.getContext("2d").drawImage(img,0,0,c.width,c.height);var q=0.62,data=c.toDataURL("image/jpeg",q);while(data.length*0.75>210*1024&&q>0.32){q-=0.08;data=c.toDataURL("image/jpeg",q);}if(data.length*0.75>230*1024)return reject(new Error("Ảnh quá lớn."));resolve({name:file.name,dataUrl:data});};img.src=reader.result;};reader.readAsDataURL(file);});}
 function confirmEntry(id){
