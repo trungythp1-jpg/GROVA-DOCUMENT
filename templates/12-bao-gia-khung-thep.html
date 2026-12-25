@@ -47,25 +47,25 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid 
 @media(max-width:650px){.sheet{padding:22px 16px;margin:0}.brand{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:8px}.doc-header{grid-template-columns:43% 57%;gap:6px;margin-bottom:12px;padding-bottom:8px}.brand-logo{width:30mm;max-width:100%;max-height:16mm}.national-header{font-size:8pt}.national-header strong,.national-header span{font-size:8pt}.company-header{display:block}.company-header>div:last-child{text-align:left!important;margin-top:8px}.brand>div:last-child{grid-column:1/-1;text-align:left!important}.brand h1{font-size:19px}.fields{grid-template-columns:1fr}.field.full{grid-column:1/-1}.field{grid-template-columns:38% minmax(0,1fr)}.toolbar{padding:0 12px}.total{max-width:none}}
 @media print{@page{size:A4;margin:12mm}body{background:#fff;font-size:10px;line-height:1.35}.sheet::before{opacity:.045;background-size:58% auto;-webkit-print-color-adjust:exact;print-color-adjust:exact}.doc-header{grid-template-columns:43% 57%;margin-bottom:5mm;padding-bottom:10px}.brand-logo{width:39mm;max-width:100%;max-height:20mm;height:auto}.national-header,.national-header strong,.national-header span{font-size:11pt}.company-header{display:flex;align-items:flex-start}.toolbar,.no-print{display:none!important}#printFloorSummary{display:block!important;margin:10px 0 12px;padding:8px 10px;border:1px solid #d8dfda;border-left:3px solid var(--gold);border-radius:4px;font-size:9px;line-height:1.4}.sheet{max-width:none;margin:0;padding:0;box-shadow:none}.brand{padding-bottom:10px;gap:12px}.brand h1{font-size:21px}.brand p{font-size:10px}.brand>div:last-child{font-size:10px}.brand>div:last-child p{font-size:9px}h2{font-size:19px;margin:16px 0 2px}.subtitle{font-size:10px;margin:0 0 12px}.fields{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;border-top:1px solid #cbd4ce;border-left:1px solid #cbd4ce;margin:0 0 8px}.field{display:grid;grid-template-columns:40% minmax(0,1fr);align-items:stretch;gap:0;break-inside:avoid-page;min-width:0;border-right:1px solid #cbd4ce;border-bottom:1px solid #cbd4ce}.field label{display:flex;align-items:center;font-size:8px;line-height:1.2;margin:0;padding:5px 7px;background:#edf3ef;color:#315b49;border-right:1px solid #cbd4ce;overflow-wrap:anywhere}.field input,.field select,.field textarea{min-width:0;width:100%;font-size:9px;line-height:1.25;border:0;border-radius:0;padding:4px 6px;background:#fff;appearance:none}.field.full{grid-column:1/-1}.field.full input{font-size:9px}.field.full label{min-height:26px}textarea{min-height:24px}th,td{padding:4px 5px}.section{margin-top:14px;break-inside:auto;page-break-inside:auto}.section-title{font-size:10px;padding-bottom:4px;margin-bottom:7px;break-after:avoid;page-break-after:avoid}.tech-table{font-size:9px}.tech-table th,.tech-table td{padding:3px 4px}.tech-table td:nth-child(2){min-width:0}.total,.warning{break-inside:avoid}.signatures{break-inside:avoid;page-break-inside:avoid;margin-top:22px;min-height:70px}.foot{margin-top:15px;padding-top:7px;font-size:9px}.tech-table tr,table tr{break-inside:avoid;page-break-inside:avoid}.tech-table th:last-child,.tech-table td:last-child{display:none!important}textarea.print-source{display:none!important}.print-note{display:block!important;white-space:normal;overflow-wrap:anywhere;line-height:1.4;padding:2px 0}.total{max-width:320px}.total div{padding:4px 0}.grand{font-size:16px!important}}
 
-/* Chuẩn hóa kiểu chữ và cỡ chữ theo thể thức văn bản hành chính Việt Nam */
+/* Chuẩn hóa kiểu chữ báo giá: giảm đồng loạt một cỡ so với bản trước */
 @media print{
- body{font-family:"Times New Roman",serif!important;font-size:13pt!important;line-height:1.25!important;color:#000!important}
+ body{font-family:"Times New Roman",serif!important;font-size:12pt!important;line-height:1.25!important;color:#000!important}
  .sheet{font-family:"Times New Roman",serif!important}
- .national-header,.national-header strong{font-family:"Times New Roman",serif!important;font-size:12pt!important;font-weight:700!important}
- .national-header span{font-size:13pt!important;font-weight:700!important}
- .company-header h1{font-size:16pt!important;letter-spacing:.5px!important}
- .company-header p,.company-header strong{font-size:11pt!important}
- h2{font-size:16pt!important}
- .subtitle{font-size:13pt!important}
- .section-title{font-size:14pt!important;line-height:1.25!important}
- .fields .field label{font-size:11pt!important;line-height:1.25!important}
- .fields .field input,.fields .field select,.fields .field textarea{font-family:"Times New Roman",serif!important;font-size:13pt!important;line-height:1.25!important}
- table{font-family:"Times New Roman",serif!important;font-size:11pt!important}
- table th,table td{font-family:"Times New Roman",serif!important;font-size:11pt!important;line-height:1.25!important;padding:4px 5px!important}
- .total,.total span,.total strong,.total select{font-family:"Times New Roman",serif!important;font-size:13pt!important}
- .total .grand,.total .grand strong{font-size:15pt!important}
- p,li,.note,.print-note,.signatures,.foot{font-family:"Times New Roman",serif!important;font-size:13pt!important;line-height:1.3!important}
- .foot{font-size:10pt!important}
+ .national-header,.national-header strong{font-family:"Times New Roman",serif!important;font-size:11pt!important;font-weight:700!important}
+ .national-header span{font-size:12pt!important;font-weight:700!important}
+ .company-header h1{font-size:15pt!important;letter-spacing:.5px!important}
+ .company-header p,.company-header strong{font-size:10pt!important}
+ h2{font-size:15pt!important}
+ .subtitle{font-size:12pt!important}
+ .section-title{font-size:13pt!important;line-height:1.25!important}
+ .fields .field label{font-size:10pt!important;line-height:1.25!important}
+ .fields .field input,.fields .field select,.fields .field textarea{font-family:"Times New Roman",serif!important;font-size:12pt!important;line-height:1.25!important}
+ table{font-family:"Times New Roman",serif!important;font-size:10pt!important}
+ table th,table td{font-family:"Times New Roman",serif!important;font-size:10pt!important;line-height:1.25!important;padding:4px 5px!important}
+ .total,.total span,.total strong,.total select{font-family:"Times New Roman",serif!important;font-size:12pt!important}
+ .total .grand,.total .grand strong{font-size:14pt!important}
+ p,li,.note,.print-note,.signatures,.foot{font-family:"Times New Roman",serif!important;font-size:12pt!important;line-height:1.3!important}
+ .foot{font-size:9pt!important}
  .brand-logo{width:39mm!important;max-height:20mm!important;height:auto!important}
 }
 @media screen{
