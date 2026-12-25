@@ -178,7 +178,44 @@ function calcAuto(){
 }
 function recalc(){calcAuto()}
 function recalcCost(){calcAuto()}
-function numberWords(n){if(n===0)return 'Không đồng.';const units=['',' nghìn',' triệu',' tỷ',' nghìn tỷ',' triệu tỷ'];const ones=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];function triad(x,full){let h=Math.floor(x/100),t=Math.floor(x%100/10),u=x%10,s='';if(h||full)s+=ones[h]+' trăm ';if(t>1){s+=ones[t]+' mươi ';if(u===1)s+='mốt';else if(u===5)s+='lăm';else if(u)s+=ones[u]}else if(t===1){s+='mười ';if(u===5)s+='lăm';else if(u)s+=ones[u]}else if(u){if(h||full)s+='lẻ ';s+=ones[u]}return s.trim()}let parts=[],i=0;while(n>0&&i<units.length){let x=n%1000;if(x)parts.unshift(triad(x,parts.length>0)+units[i]);n=Math.floor(n/1000);i++}return parts.join(' ').replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase())+' đồng.'}
+function numberWords(value){
+ let n=Math.floor(Math.abs(Number(value)||0));
+ if(n===0)return 'Không đồng.';
+ const units=['','nghìn','triệu','tỷ','nghìn tỷ','triệu tỷ'];
+ const ones=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín'];
+ const groups=[];
+ while(n>0){groups.unshift(n%1000);n=Math.floor(n/1000)}
+ function readTriad(x,forceHundreds){
+  const h=Math.floor(x/100),t=Math.floor(x%100/10),u=x%10;
+  const words=[];
+  if(h>0)words.push(ones[h]+' trăm');
+  else if(forceHundreds)words.push('không trăm');
+  if(t>1){
+   words.push(ones[t]+' mươi');
+   if(u===1)words.push('mốt');
+   else if(u===4)words.push('tư');
+   else if(u===5)words.push('lăm');
+   else if(u>0)words.push(ones[u]);
+  }else if(t===1){
+   words.push('mười');
+   if(u===5)words.push('lăm');
+   else if(u>0)words.push(ones[u]);
+  }else if(u>0){
+   if(h>0||forceHundreds)words.push('linh');
+   words.push(ones[u]);
+  }
+  return words.join(' ');
+ }
+ const out=[];
+ groups.forEach((group,index)=>{
+  if(!group)return;
+  const higher=index<groups.length-1;
+  const words=readTriad(group,higher);
+  const unit=units[groups.length-1-index];
+  out.push(words+(unit?' '+unit:''));
+ });
+ return out.join(' ').replace(/^./,ch=>ch.toUpperCase())+' đồng chẵn.';
+}
 function values(){const o={floors:[...document.querySelectorAll('[data-floor]')].map(e=>e.value),tech:{}};document.querySelectorAll('[data-field],[data-money],[data-cost],[data-tech]').forEach(e=>{const k=e.dataset.field||e.dataset.money||e.dataset.cost||e.dataset.tech;o[k]=e.value});return o}
 function apply(o){document.querySelectorAll('[data-field],[data-money],[data-cost],[data-tech]').forEach(e=>{const k=e.dataset.field||e.dataset.money||e.dataset.cost||e.dataset.tech;if(o[k]!==undefined)e.value=o[k]});if(o.floors){buildFloors(o.floors);document.querySelectorAll('[data-floor]').forEach((e,i)=>e.value=o.floors[i]??'')}recalcGeometry();recalc()}
 function saveDraft(){localStorage.setItem('grova_steel_quote_draft_v2',JSON.stringify(values()));alert('Đã lưu nháp trên thiết bị này.')}
