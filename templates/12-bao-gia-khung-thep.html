@@ -157,13 +157,15 @@ function calcAuto(){
  const profiles=[];
  profiles.push({name:'Cột đứng thép chấn định hình 120×120×45×20×4 mm',unit:'m',qty:4*(rise+pit+oh),kg:4*(rise+pit+oh)*base.columnKgm,note:'Chiều dài dự toán: 4 cột × (tổng khoảng tầng + pit + OH); đối chiếu cao độ chân/đỉnh theo bản vẽ.'});
  const beamAKgm=base.beamA.kg/(base.beamA.length*base.beamA.qty), beamBKgm=base.beamB.kg/(base.beamB.length*base.beamB.qty);
- profiles.push({name:'Đà ngang C120×45×20×4 mm — nhóm A',unit:'m',qty:base.beamA.length*base.beamA.qty*planScale*levelScale,kg:base.beamA.kg*planScale*levelScale,note:'Quy đổi theo nhóm đà tham chiếu Central; số lượng thực tế theo bố trí đà trong bản vẽ.'});
- profiles.push({name:'Đà ngang C120×45×20×4 mm — nhóm B',unit:'m',qty:base.beamB.length*base.beamB.qty*planScale*levelScale,kg:base.beamB.kg*planScale*levelScale,note:'Quy đổi theo nhóm đà tham chiếu Central; số lượng thực tế theo bố trí đà trong bản vẽ.'});
+ // C-profile flange dimension revised from 45 mm to 40 mm; adjust section mass by developed-width ratio.
+ const cProfileMassFactor=(120+2*40+2*20)/(120+2*45+2*20);
+ profiles.push({name:'Đà ngang C120×40×20×4 mm — nhóm A',unit:'m',qty:base.beamA.length*base.beamA.qty*planScale*levelScale,kg:base.beamA.kg*cProfileMassFactor*planScale*levelScale,note:'Quy đổi theo nhóm đà tham chiếu Central; số lượng thực tế theo bố trí đà trong bản vẽ.'});
+ profiles.push({name:'Đà ngang C120×40×20×4 mm — nhóm B',unit:'m',qty:base.beamB.length*base.beamB.qty*planScale*levelScale,kg:base.beamB.kg*cProfileMassFactor*planScale*levelScale,note:'Quy đổi theo nhóm đà tham chiếu Central; số lượng thực tế theo bố trí đà trong bản vẽ.'});
  if(machinePosition==='steel'){
   profiles.push({name:'Đà đỡ bệ máy 50×160×80×25×5 mm — nhóm A',unit:'m',qty:base.machineA.length*base.machineA.qty*planScale,kg:base.machineA.kg*planScale,note:'Áp dụng khi máy đặt trên khung thép.'});
   profiles.push({name:'Đà đỡ bệ máy 50×160×80×25×5 mm — nhóm B',unit:'m',qty:base.machineB.length*base.machineB.qty*planScale,kg:base.machineB.kg*planScale,note:'Áp dụng khi máy đặt trên khung thép.'});
 }
- profiles.push({name:'Đà treo móc thi công C120×45×20×4 mm',unit:'m',qty:base.lifting.length*base.lifting.qty*planScale,kg:base.lifting.kg*planScale,note:'Theo nhóm đà treo móc trong bảng tham chiếu.'});
+ profiles.push({name:'Đà treo móc thi công C120×40×20×4 mm',unit:'m',qty:base.lifting.length*base.lifting.qty*planScale,kg:base.lifting.kg*cProfileMassFactor*planScale,note:'Theo nhóm đà treo móc trong bảng tham chiếu.'});
  base.plates.filter(p=>machinePosition==='steel'||!p.name.includes('đà đỡ bệ máy')).forEach(p=>profiles.push({name:p.name,unit:'cái',qty:p.qty*levelScale,kg:p.kg*levelScale,note:'Số lượng/khối lượng quy đổi theo bảng tham chiếu Central; cần kiểm tra theo bản vẽ.'}));
  let totalKg=0,steelCost=0;const body=document.getElementById('autoTechRows');body.innerHTML='';
  profiles.forEach((p,i)=>{const kg=p.kg,cost=kg*rate;totalKg+=kg;steelCost+=cost;const tr=document.createElement('tr');tr.innerHTML=`<td>${i+1}</td><td>${p.name}</td><td>${p.unit}</td><td class="num">${p.qty.toLocaleString('vi-VN',{maximumFractionDigits:2})}</td><td class="num">${kg.toLocaleString('vi-VN',{maximumFractionDigits:2})}</td><td class="num">${fmt(cost)}</td>`;body.appendChild(tr)});
