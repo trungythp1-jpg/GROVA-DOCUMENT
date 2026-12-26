@@ -14,7 +14,7 @@ button.secondary{background:#fff;color:var(--green);border:1px solid var(--green
 .sheet::before{content:"";position:absolute;z-index:0;pointer-events:none;inset:0;background-image:url("../data/grova_logo.png");background-repeat:no-repeat;background-position:center center;background-size:min(62%,430px) auto;opacity:.055}
 .sheet>*{position:relative;z-index:1}
 .brand{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--green);padding-bottom:18px;gap:18px}
-.doc-header{display:grid;grid-template-columns:43% 57%;align-items:start;margin:0 0 16px;padding-bottom:12px;border-bottom:3px solid var(--green);gap:0}.brand{display:block;text-align:left;border:0;padding:0;margin:0}.brand-logo{display:block;width:39mm;max-width:100%;max-height:20mm;height:auto;object-fit:contain;object-position:left center}.national-header{text-align:center;color:#202923;line-height:1.3;font-weight:700;font-size:11pt;padding:0}.national-header strong{display:block;font-size:11pt;letter-spacing:0}.national-header span{display:block;font-size:11pt;font-weight:700;margin-top:1mm}.national-header i{display:block;width:28mm;border-top:1px solid #202923;margin:2mm auto 0}
+.doc-header{display:grid;grid-template-columns:30% 70%;align-items:center;margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--green);gap:0}.brand{display:block;text-align:left;border:0;padding:0;margin:0}.brand-logo{display:block;width:39mm;max-width:100%;max-height:20mm;height:auto;object-fit:contain;object-position:left center}.national-header{text-align:center;color:#202923;line-height:1.3;font-weight:700;font-size:11pt;padding:0}.national-header strong{display:block;font-size:11pt;letter-spacing:0}.national-header span{display:block;font-size:11pt;font-weight:700;margin-top:1mm}.national-header i{display:block;width:28mm;border-top:1px solid #202923;margin:2mm auto 0}
 .brand h1{font-size:24px;letter-spacing:2px;color:var(--green);margin:0}.brand p{margin:3px 0;color:var(--muted);font-size:12px}
 h2{text-align:center;font-size:23px;letter-spacing:1px;margin:25px 0 4px;color:var(--green)}
 .subtitle{text-align:center;color:var(--muted);margin:0 0 22px}
@@ -86,12 +86,12 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid 
 }
 
 /* Header doanh nghiệp tối giản: logo đã thể hiện thương hiệu, không lặp lại wordmark */
-.company-header{display:flex;justify-content:flex-end;align-items:flex-start;margin:0 0 10px;padding:0 0 8px;border-bottom:2px solid var(--green);gap:12px}
-.company-header .company-info{text-align:right;min-width:0}
+.company-header{display:flex;justify-content:center;align-items:center;margin:0 0 8px;padding:0 0 8px;border-bottom:1px solid var(--line);gap:0}
+.company-header .company-info{text-align:center;min-width:0;width:100%}
 .company-header .company-info strong{font-size:12px;color:var(--ink)}
 .company-header .company-info p{margin:2px 0;color:var(--muted);font-size:11px;line-height:1.3}
-@media(max-width:650px){.company-header{display:block;margin-bottom:8px}.company-header .company-info{text-align:left}.company-header .company-info p{overflow-wrap:anywhere}}
-@media print{.company-header{display:flex!important;justify-content:flex-end!important;margin:0 0 8px!important;padding-bottom:6px!important;border-bottom:1.5px solid var(--green)!important}.company-header .company-info{text-align:right!important}.company-header .company-info strong{font-size:10pt!important}.company-header .company-info p{font-size:9pt!important;margin:1px 0!important}}
+@media(max-width:650px){.doc-header{grid-template-columns:28% 72%;align-items:center;margin-bottom:8px}.national-header{padding-left:5px}.national-header strong{font-size:9pt}.national-header span{font-size:9pt}.company-header{display:flex;margin-bottom:8px}.company-header .company-info{text-align:center}.company-header .company-info p{overflow-wrap:anywhere}}
+@media print{.doc-header{grid-template-columns:30% 70%;align-items:center;margin-bottom:8px;padding-bottom:8px;border-bottom:2px solid var(--green)}.company-header{display:flex!important;justify-content:center!important;margin:0 0 8px!important;padding-bottom:6px!important;border-bottom:1px solid var(--line)!important}.company-header .company-info{text-align:center!important}.company-header .company-info strong{font-size:10pt!important}.company-header .company-info p{font-size:9pt!important;margin:1px 0!important}}
 </style>
 </head>
 <body>
