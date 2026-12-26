@@ -84,6 +84,14 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid 
 @media screen{
  body,.sheet{font-family:"Times New Roman",serif}
 }
+
+/* Header doanh nghiệp tối giản: logo đã thể hiện thương hiệu, không lặp lại wordmark */
+.company-header{display:flex;justify-content:flex-end;align-items:flex-start;margin:0 0 10px;padding:0 0 8px;border-bottom:2px solid var(--green);gap:12px}
+.company-header .company-info{text-align:right;min-width:0}
+.company-header .company-info strong{font-size:12px;color:var(--ink)}
+.company-header .company-info p{margin:2px 0;color:var(--muted);font-size:11px;line-height:1.3}
+@media(max-width:650px){.company-header{display:block;margin-bottom:8px}.company-header .company-info{text-align:left}.company-header .company-info p{overflow-wrap:anywhere}}
+@media print{.company-header{display:flex!important;justify-content:flex-end!important;margin:0 0 8px!important;padding-bottom:6px!important;border-bottom:1.5px solid var(--green)!important}.company-header .company-info{text-align:right!important}.company-header .company-info strong{font-size:10pt!important}.company-header .company-info p{font-size:9pt!important;margin:1px 0!important}}
 </style>
 </head>
 <body>
@@ -101,8 +109,11 @@ table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid 
 <div class="national-header"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><span>Độc lập – Tự do – Hạnh phúc</span><i></i></div>
 </div>
 <header class="brand company-header">
-<div><h1>GROVA HOLDINGS</h1><p>GIẢI PHÁP THANG MÁY CHO CÔNG TRÌNH HIỆN ĐẠI</p></div>
-<div style="text-align:right"><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong><p>MST: 0202328361</p><p>49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</p></div>
+<div class="company-info">
+<strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong>
+<p>MST: 0202328361</p>
+<p>49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</p>
+</div>
 </header>
 <h2>BÁO GIÁ KHUNG THÉP THANG MÁY</h2>
 <p class="subtitle">Báo giá cấu kiện khung thép thang máy</p>
