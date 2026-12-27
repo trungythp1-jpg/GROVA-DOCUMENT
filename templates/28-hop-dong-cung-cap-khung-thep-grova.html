@@ -82,10 +82,20 @@ p{margin:2mm 0;text-align:justify}
  .section-title{break-after:avoid!important;page-break-after:avoid!important}
 }
 
+
+.preview-toggle{display:none}
+@media(max-width:900px){
+ .document-area{display:none}
+ .document-area.preview-open{display:block}
+ .preview-toggle{display:block;width:100%;margin:12px 0;padding:13px 16px;border:1px solid #cbd8d0;border-radius:9px;background:#f3f7f4;color:var(--green);font:700 15px Arial,sans-serif}
+}
+@media print{.preview-toggle{display:none!important}.document-area{display:block!important}}
+
 </style>
 </head>
 <body>
 <div class="workspace"><aside class="control-panel"><div class="panel-title">NHẬP LIỆU HỢP ĐỒNG</div><div class="panel-note">Nhập thông tin tại đây. Bản xem trước bên phải sẽ tự cập nhật.</div><div id="inputGroups"></div></aside>
+<button type="button" class="preview-toggle" onclick="toggleContractPreview()">Xem trước hợp đồng</button>
 <div class="document-area">
 <div class="toolbar">
 <button class="secondary" onclick="goBack()">← Quay lại</button>
@@ -273,6 +283,7 @@ function updatePaymentCalculations(){
  const sumEl=document.querySelector('[data-k="payTotalRate"]');
  if(sumEl){sumEl.value=rateSum.toLocaleString("vi-VN",{maximumFractionDigits:2})+"%";const panel=document.getElementById("panel_payTotalRate");if(panel)panel.value=sumEl.value;}
 }
+function toggleContractPreview(){const area=document.querySelector(".document-area");const button=document.querySelector(".preview-toggle");if(!area||!button)return;const open=area.classList.toggle("preview-open");button.textContent=open?"Ẩn bản xem trước":"Đóng bản xem trước";}
 function goBack(){if(window.history.length>1){window.history.back();}else{window.location.href="../index.html";}}
 function getData(){const out={};document.querySelectorAll("[data-k]").forEach(el=>out[el.dataset.k]=el.value);return out}
 function setData(data){document.querySelectorAll("[data-k]").forEach(el=>{if(Object.prototype.hasOwnProperty.call(data,el.dataset.k))el.value=data[el.dataset.k]})}
