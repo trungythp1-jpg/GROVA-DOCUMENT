@@ -35,7 +35,7 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 .input-row input:focus,.input-row textarea:focus{outline:2px solid #b99a55;border-color:#b99a55}
 .sheet [data-k]{pointer-events:none;caret-color:transparent}.document-area{min-width:0}.toolbar{max-width:none;margin:0 auto 12px;padding:0;justify-content:flex-end}
 .wrap{max-width:none;margin:0 auto 20px;padding:0}
-.sheet{min-height:0;margin:0 auto;padding:18mm 18mm 17mm 25mm;box-shadow:0 2px 14px #00000012}
+.sheet{min-height:0;margin:0 auto;padding:18mm 18mm 17mm 25mm;box-shadow:none}.sheet+.sheet{padding-top:0}
 .footer{position:static;margin-top:8mm;border-top:1px solid var(--line);padding-top:2mm}
 @media(max-width:900px){.workspace{grid-template-columns:1fr;margin:10px auto}.control-panel{position:static;max-height:none}.document-area{min-width:0}.sheet{padding:12mm 8mm}.toolbar{justify-content:center}}
 @page{size:A4 portrait;margin:12mm}
@@ -183,5 +183,5 @@ function setData(data){document.querySelectorAll("[data-k]").forEach(el=>{if(Obj
 function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(getData()));alert("Đã lưu nháp hợp đồng trên thiết bị này.")}catch(e){alert("Không thể lưu nháp trên thiết bị này.")}}
 function loadDraft(){try{const raw=localStorage.getItem(KEY);if(!raw){alert("Chưa có nháp hợp đồng trên thiết bị này.");return}setData(JSON.parse(raw));alert("Đã tải nháp hợp đồng.")}catch(e){alert("Không đọc được nháp hợp đồng.")}}
 function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thiết bị này?"))return;localStorage.removeItem(KEY);alert("Đã xóa nháp hợp đồng.")}
-document.addEventListener("DOMContentLoaded",buildInputPanel);
+document.addEventListener("DOMContentLoaded",function(){buildInputPanel();document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}}));});
 </script><script src="../js/pwa-pdf-fallback.js"></script></body></html>
