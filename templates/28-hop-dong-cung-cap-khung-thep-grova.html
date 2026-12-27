@@ -239,9 +239,12 @@ const INPUT_GROUPS=[["Thông tin hợp đồng",["contractNo","signDate","place"
 function buildInputPanel(){
  const root=document.getElementById("inputGroups"); if(!root)return;
  root.innerHTML="";
- const orderedGroups=[...INPUT_GROUPS].sort((a,b)=>{const rank={"Giá trị hợp đồng":10,"Thanh toán":20};return (rank[a[0]]??0)-(rank[b[0]]??0);});
+ const groupOrder=["Thông tin hợp đồng","Bên A – Khách hàng","Bên B – GROVA","Thông tin công trình","Danh mục / khối lượng kính","Giá trị hợp đồng","Thanh toán","Tiến độ / giao hàng","Điều khoản bổ sung","Thông tin ký"];
+ const orderedGroups=groupOrder.map(name=>INPUT_GROUPS.find(group=>group[0]===name)).filter(Boolean);
+ const renderedGroups=new Set();const renderedKeys=new Set();
  orderedGroups.forEach(([title,keys])=>{
-   const present=keys.filter(key=>document.querySelector('[data-k="'+key+'"]'));
+   if(renderedGroups.has(title))return;renderedGroups.add(title);
+   const present=keys.filter(key=>{if(renderedKeys.has(key)||!document.querySelector('[data-k="'+key+'"]'))return false;renderedKeys.add(key);return true;});
    if(!present.length)return;
    const heading=document.createElement("div");heading.className="input-group-title";heading.textContent=title;root.appendChild(heading);
    present.forEach(key=>{
