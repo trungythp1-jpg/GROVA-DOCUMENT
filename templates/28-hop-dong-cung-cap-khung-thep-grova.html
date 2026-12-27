@@ -33,7 +33,7 @@ p{margin:2mm 0;text-align:justify}
 .payment{width:100%;border-collapse:collapse;margin:3mm 0;font-size:10.5pt}
 .payment th,.payment td{border:1px solid #8e9b92;padding:2mm 2.2mm;vertical-align:middle}
 .payment th{background:var(--pale);color:var(--green);text-align:center}
-.payment input{width:100%;border:0;border-bottom:1px dotted #8e9b92;padding:1mm;background:transparent;font:inherit}
+.payment input{width:100%;border:0;border-bottom:1px dotted #8e9b92;padding:1mm;background:transparent;font:inherit}.payment input[readonly]{background:#f1f5f2;color:#174d3a;font-weight:700;cursor:default}
 .signature{display:grid;grid-template-columns:1fr 1fr;gap:12mm;text-align:center;margin-top:12mm;break-inside:avoid}
 .signature strong{display:block}.signspace{height:25mm}
 .note{font-size:9.5pt;color:#4e5d54}
@@ -88,6 +88,7 @@ p{margin:2mm 0;text-align:justify}
 <div class="workspace"><aside class="control-panel"><div class="panel-title">NHẬP LIỆU HỢP ĐỒNG</div><div class="panel-note">Nhập thông tin tại đây. Bản xem trước bên phải sẽ tự cập nhật.</div><div id="inputGroups"></div></aside>
 <div class="document-area">
 <div class="toolbar">
+<button class="secondary" onclick="goBack()">← Quay lại</button>
 <button class="secondary" onclick="loadDraft()">Tải nháp</button>
 <button class="secondary" onclick="saveDraft()">Lưu nháp</button>
 <button class="secondary" onclick="clearDraft()">Xóa nháp</button>
@@ -163,11 +164,11 @@ p{margin:2mm 0;text-align:justify}
 <table class="payment">
 <thead><tr><th style="width:12%">Đợt</th><th>Điều kiện thanh toán</th><th style="width:14%">Tỷ lệ</th><th style="width:25%">Số tiền (VNĐ)</th><th style="width:18%">Thời hạn</th></tr></thead>
 <tbody>
-<tr><td>1</td><td><input data-k="pay1Condition" value="Sau khi ký hợp đồng"></td><td><input data-k="pay1Rate" placeholder="%"></td><td><input data-k="pay1Amount" placeholder=""></td><td><input data-k="pay1Due" placeholder=""></td></tr>
-<tr><td>2</td><td><input data-k="pay2Condition" value="Sau khi hoàn thành gia công, trước khi giao hàng"></td><td><input data-k="pay2Rate" placeholder="%"></td><td><input data-k="pay2Amount" placeholder=""></td><td><input data-k="pay2Due" placeholder=""></td></tr>
-<tr><td>3</td><td><input data-k="pay3Condition" value="Sau khi hoàn thành lắp đặt và nghiệm thu"></td><td><input data-k="pay3Rate" placeholder="%"></td><td><input data-k="pay3Amount" placeholder=""></td><td><input data-k="pay3Due" placeholder=""></td></tr>
+<tr><td>1</td><td><input data-k="pay1Condition" value="Sau khi ký hợp đồng"></td><td><input data-k="pay1Rate" placeholder="35%"></td><td><input data-k="pay1Amount" readonly aria-readonly="true" placeholder=""></td><td><input data-k="pay1Due" placeholder=""></td></tr>
+<tr><td>2</td><td><input data-k="pay2Condition" value="Sau khi hoàn thành gia công, trước khi giao hàng"></td><td><input data-k="pay2Rate" placeholder="60%"></td><td><input data-k="pay2Amount" readonly aria-readonly="true" placeholder=""></td><td><input data-k="pay2Due" placeholder=""></td></tr>
+<tr><td>3</td><td><input data-k="pay3Condition" value="Sau khi hoàn thành lắp đặt và nghiệm thu"></td><td><input data-k="pay3Rate" placeholder="5%"></td><td><input data-k="pay3Amount" readonly aria-readonly="true" placeholder=""></td><td><input data-k="pay3Due" placeholder=""></td></tr>
 </tbody></table>
-<p>5.2. Tổng tỷ lệ thanh toán: <input class="field short" data-k="payTotalRate" placeholder="100%">. Thanh toán bằng chuyển khoản vào tài khoản do Bên B thông báo hoặc phương thức khác được hai bên xác nhận hợp pháp.</p>
+<p>5.2. Tổng tỷ lệ thanh toán: <input class="field short" data-k="payTotalRate" placeholder="100%" readonly aria-readonly="true">. Thanh toán bằng chuyển khoản vào tài khoản do Bên B thông báo hoặc phương thức khác được hai bên xác nhận hợp pháp.</p>
 <p>5.3. Nghĩa vụ thanh toán được xem là hoàn thành khi tiền được ghi có vào tài khoản Bên B hoặc Bên B xác nhận đã nhận đủ. Trường hợp Bên A chậm thanh toán, Bên B có quyền thông báo và tạm dừng phần công việc tiếp theo; tiến độ được điều chỉnh tương ứng với thời gian chậm.</p>
 <div class="section-title">ĐIỀU 6. TRÁCH NHIỆM CỦA BÊN A</div>
 <p class="clause">6.1. Cung cấp chính xác thông tin công trình, kích thước, bản vẽ và các yêu cầu kỹ thuật liên quan; kiểm tra, xác nhận bản vẽ, cấu hình, màu sắc và thông số trước khi Bên B sản xuất.</p>
@@ -247,6 +248,22 @@ function buildInputPanel(){
  });
 }
 
+function moneyText(value){return Math.round(value||0).toLocaleString("vi-VN");}
+function updatePaymentCalculations(){
+ const totalEl=document.querySelector('[data-k="total"]');
+ const total=Number(String(totalEl?.value||"").replace(/[^0-9.-]/g,""))||0;
+ let rateSum=0;
+ [1,2,3].forEach(n=>{
+   const rateEl=document.querySelector('[data-k="pay'+n+'Rate"]');
+   const amountEl=document.querySelector('[data-k="pay'+n+'Amount"]');
+   const rate=Number(String(rateEl?.value||"").replace(",", "."))||0;
+   rateSum+=rate;
+   if(amountEl){amountEl.value=moneyText(total*rate/100);const panel=document.getElementById("panel_pay"+n+"Amount");if(panel)panel.value=amountEl.value;}
+ });
+ const sumEl=document.querySelector('[data-k="payTotalRate"]');
+ if(sumEl){sumEl.value=rateSum.toLocaleString("vi-VN",{maximumFractionDigits:2})+"%";const panel=document.getElementById("panel_payTotalRate");if(panel)panel.value=sumEl.value;}
+}
+function goBack(){if(window.history.length>1){window.history.back();}else{window.location.href="../index.html";}}
 function getData(){const out={};document.querySelectorAll("[data-k]").forEach(el=>out[el.dataset.k]=el.value);return out}
 function setData(data){document.querySelectorAll("[data-k]").forEach(el=>{if(Object.prototype.hasOwnProperty.call(data,el.dataset.k))el.value=data[el.dataset.k]})}
 function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(getData()));alert("Đã lưu nháp hợp đồng trên thiết bị này.")}catch(e){alert("Không thể lưu nháp trên thiết bị này.")}}
@@ -255,10 +272,10 @@ function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thi�
 function formatSigningDate(value){if(!value)return "";const parts=value.split("-");if(parts.length!==3)return "";return "ngày "+Number(parts[2])+" tháng "+Number(parts[1])+" năm "+parts[0];}
 function setSigningDateToday(){const el=document.querySelector('[data-k="signDate"]');if(el&&!el.value){const now=new Date();el.value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}updateSigningDatePrint();}
 function updateSigningDatePrint(){const el=document.querySelector('[data-k="signDate"]');const out=document.querySelector("[data-date-print]");if(out)out.textContent=formatSigningDate(el?.value||"");}
-document.addEventListener("DOMContentLoaded",function(){setSigningDateToday();buildInputPanel();document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}}));});
+document.addEventListener("DOMContentLoaded",function(){setSigningDateToday();buildInputPanel();updatePaymentCalculations();document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{if(["total","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k))updatePaymentCalculations();try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}}));});
 function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){alert("Không thể lưu nháp trên thiết bị này.");}}
-function loadDraft(){try{const raw=localStorage.getItem(KEY);if(!raw)return;setData(JSON.parse(raw));document.querySelectorAll("[data-k]").forEach(el=>el.dispatchEvent(new Event("input",{bubbles:true})));}catch(e){alert("Không đọc được nháp hợp đồng.");}}
-function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thiết bị này?"))return;localStorage.removeItem(KEY);document.querySelectorAll("[data-k]").forEach(el=>{el.value="";el.dispatchEvent(new Event("input",{bubbles:true}));});}
+function loadDraft(){try{const raw=localStorage.getItem(KEY);if(!raw)return;setData(JSON.parse(raw));document.querySelectorAll("[data-k]").forEach(el=>el.dispatchEvent(new Event("input",{bubbles:true})));updatePaymentCalculations();}catch(e){alert("Không đọc được nháp hợp đồng.");}}
+function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thiết bị này?"))return;localStorage.removeItem(KEY);document.querySelectorAll("[data-k]").forEach(el=>{el.value="";el.dispatchEvent(new Event("input",{bubbles:true}));});updatePaymentCalculations();}
 </script>
 <script src="../js/pwa-pdf-fallback.js"></script>
 </body></html>
