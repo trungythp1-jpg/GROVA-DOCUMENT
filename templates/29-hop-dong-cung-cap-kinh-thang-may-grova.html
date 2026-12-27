@@ -21,6 +21,7 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 .footer{position:absolute;bottom:7mm;left:25mm;right:18mm;border-top:1px solid var(--line);padding-top:2mm;font-size:8pt;color:#65736b;display:flex;justify-content:space-between}
 @media(max-width:650px){.sheet{padding:12mm 7mm;min-height:0}.grid{grid-template-columns:1fr}.field.wide,.field.xwide{min-width:0;width:100%}.signature{gap:5mm}.toolbar{justify-content:center}.footer{position:static;margin-top:12mm}}
 @page{size:A4 portrait;margin:0}@media print{html,body{background:#fff!important;margin:0!important;padding:0!important;font:11.5pt/1.28 "Times New Roman",serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar{display:none!important}.wrap{width:210mm;max-width:none;margin:0;padding:0}.sheet{width:210mm;min-height:297mm;margin:0;padding:17mm 18mm 16mm 25mm;box-shadow:none;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.field{background:transparent!important;outline:0!important;border-bottom:1px dotted #777!important}.items input{border:0!important;background:transparent!important}.section-title{break-after:avoid;page-break-after:avoid}p,.clause,.party,.items tr,.signature{break-inside:avoid;page-break-inside:avoid}.footer{position:absolute}}
+.party-card{border:1px solid #d5ddd8;border-radius:4mm;padding:4mm 5mm;margin:3mm 0 0;background:linear-gradient(180deg,#fbfcfb 0%,#f7f9f8 100%);break-inside:avoid;page-break-inside:avoid}.party-heading{font-weight:700;color:var(--green);font-size:12pt;margin-bottom:2.5mm}.party-card p{margin:1.7mm 0;text-align:left}.party-between{text-align:center;font-weight:700;font-size:13pt;margin:3mm 0;color:#202923}
 </style>
 </head>
 <body>
@@ -32,10 +33,24 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 <h1>HỢP ĐỒNG KINH TẾ</h1><div class="subtitle">CUNG CẤP KÍNH THANG MÁY</div>
 <div class="contract-no">Số: <input class="field wide" data-k="contractNo" placeholder="……/2026/HĐK-GROVA"></div>
 <p>Hôm nay, ngày <input class="field short" data-k="day" placeholder="……"> tháng <input class="field short" data-k="month" placeholder="……"> năm <input class="field short" data-k="year" placeholder="……">, tại <input class="field xwide" data-k="place" placeholder="Địa điểm ký">, chúng tôi gồm:</p>
-<div class="section-title">BÊN A – BÊN ĐẶT HÀNG</div>
-<div class="party"><p>Tên cá nhân/đơn vị: <input class="field xwide" data-k="aName" placeholder="Tên khách hàng / đơn vị"></p><p>Người đại diện: <input class="field wide" data-k="aRep" placeholder="Họ tên"> Chức vụ: <input class="field" data-k="aPosition" placeholder="Chức vụ"></p><p>CCCD/MST: <input class="field wide" data-k="aTax" placeholder="Số giấy tờ / MST"></p><p>Địa chỉ: <input class="field xwide" data-k="aAddress" placeholder="Địa chỉ"></p><p>Điện thoại: <input class="field wide" data-k="aPhone" placeholder="Số điện thoại"></p></div>
-<div class="section-title">BÊN B – BÊN CUNG CẤP</div>
-<div class="party"><p><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong></p><p>Mã số thuế: 0202328361</p><p>Địa chỉ: 49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</p><p>Người đại diện: <input class="field wide" data-k="bRep" value="PHẠM VĂN HỌC"> Chức vụ: <input class="field" data-k="bPosition" value="Giám đốc"></p></div>
+<div class="party-card">
+<div class="party-heading">BÊN A – BÊN ĐẶT HÀNG</div>
+<p>Tên cá nhân/đơn vị: <input class="field xwide" data-k="aName" placeholder="Tên khách hàng / đơn vị"></p>
+<p>Người đại diện: <input class="field wide" data-k="aRep" placeholder="Họ tên"> Chức vụ: <input class="field" data-k="aPosition" placeholder="Chức vụ"></p>
+<p>CCCD/MST: <input class="field wide" data-k="aTax" placeholder="Số giấy tờ / mã số thuế"></p>
+<p>Địa chỉ: <input class="field xwide" data-k="aAddress" placeholder="Địa chỉ"></p>
+<p>Điện thoại: <input class="field wide" data-k="aPhone" placeholder="Số điện thoại"></p>
+</div>
+<div class="party-between">VÀ</div>
+<div class="party-card">
+<div class="party-heading">BÊN B – BÊN CUNG CẤP</div>
+<p><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong></p>
+<p>Mã số thuế: 0202328361</p>
+<p>Địa chỉ: 49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</p>
+<p>Người đại diện: <input class="field wide" data-k="bRep" value="PHẠM VĂN HỌC"></p>
+<p>Chức vụ: <input class="field" data-k="bPosition" value="Giám đốc"></p>
+<p>Điện thoại: <input class="field wide" data-k="bPhone" placeholder="Số điện thoại"></p>
+</div>
 <p>Hai bên thống nhất ký hợp đồng cung cấp kính thang máy với các điều khoản sau:</p>
 <div class="section-title">ĐIỀU 1. ĐỐI TƯỢNG VÀ PHẠM VI CUNG CẤP</div>
 <p class="clause">1.1. Bên B cung cấp cho Bên A các loại kính, phụ kiện kính và hạng mục liên quan được mô tả cụ thể trong báo giá, bảng khối lượng hoặc phụ lục kỹ thuật được hai bên xác nhận.</p>
