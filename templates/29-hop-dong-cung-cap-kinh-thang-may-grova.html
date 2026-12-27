@@ -9,9 +9,9 @@
 .toolbar{max-width:900px;margin:14px auto;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:0 12px}
 button{border:0;border-radius:6px;padding:10px 15px;background:var(--green);color:#fff;font-weight:700;cursor:pointer;font:700 15px "Times New Roman",serif}button.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}
 .wrap{max-width:900px;margin:0 auto 28px;padding:0 12px}.sheet{position:relative;background:#fff;padding:18mm 18mm 17mm 25mm;margin:0 auto 14px;box-shadow:0 2px 14px #00000012;min-height:257mm}
-.sheet:before{content:"";position:absolute;z-index:0;pointer-events:none;inset:0;background:url("../data/grova_logo.png") center 52%/58% auto no-repeat;opacity:.045}.sheet>*{position:relative;z-index:1}
+.sheet:before{content:"";position:absolute;z-index:0;pointer-events:none;inset:0;background:url("../data/grova_logo.png") center 53%/54% auto no-repeat;opacity:.085}.sheet>*{position:relative;z-index:1}
 .national{text-align:center;font-weight:700;line-height:1.25;margin-bottom:8mm;color:#111}.national strong{display:block;font-size:12pt}.national span{display:block;font-size:13pt;margin-top:2px}.national i{display:block;width:42mm;border-top:1px solid #111;margin:4px auto 0}
-.company{text-align:center;border-bottom:2px solid var(--green);padding-bottom:4mm;margin-bottom:7mm}.company img{width:34mm;height:17mm;object-fit:contain;display:block;margin:0 auto 2mm}.company strong{display:block;font-size:12pt;color:var(--green)}.company small{font-size:9pt;color:var(--muted)}
+.company{display:flex;align-items:center;justify-content:center;gap:7mm;text-align:left;border-bottom:2px solid var(--green);padding:1mm 0 4mm;margin-bottom:7mm}.company img{width:31mm;height:19mm;object-fit:contain;display:block;flex:0 0 31mm;margin:0}.company .company-info{min-width:0;text-align:left}.company strong{display:block;font-size:12pt;color:var(--green);margin-bottom:1mm}.company small{font-size:9pt;color:var(--muted)}
 h1{text-align:center;font-size:17pt;letter-spacing:.3px;margin:0 0 2mm;color:#111}.subtitle{text-align:center;font-size:11pt;margin:0 0 7mm}.contract-no{text-align:center;margin-bottom:6mm;font-weight:700}
 p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight:700;color:var(--green);margin:5mm 0 2mm;padding-bottom:1.5mm;border-bottom:1px solid var(--gold);font-size:12pt}.clause{margin:2mm 0;text-align:justify}
 .field{display:inline-block;min-width:24mm;max-width:100%;border:0;border-bottom:1px dotted #65736b;background:#ffffffb8;color:#111;padding:0 2px;font:inherit;vertical-align:baseline}.field:focus{outline:1px solid #b99a55;background:#fff9e9}.field.wide{min-width:55mm}.field.xwide{min-width:85mm}.field.short{min-width:16mm}.field.money{min-width:34mm;text-align:right}.blockfield{display:block;width:100%;min-height:10mm;text-align:left}
@@ -28,7 +28,7 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 <div class="wrap">
 <section class="sheet">
 <div class="national"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><span>Độc lập – Tự do – Hạnh phúc</span><i></i></div>
-<div class="company"><img src="../data/grova_logo.png" alt="GROVA"><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong><small>MST: 0202328361 · 49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</small></div>
+<div class="company"><img src="../data/grova_logo.png" alt="GROVA"><div class="company-info"><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong><small>MST: 0202328361 · 49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</small></div></div>
 <h1>HỢP ĐỒNG KINH TẾ</h1><div class="subtitle">CUNG CẤP KÍNH THANG MÁY</div>
 <div class="contract-no">Số: <input class="field wide" data-k="contractNo" placeholder="……/2026/HĐK-GROVA"></div>
 <p>Hôm nay, ngày <input class="field short" data-k="day" placeholder="……"> tháng <input class="field short" data-k="month" placeholder="……"> năm <input class="field short" data-k="year" placeholder="……">, tại <input class="field xwide" data-k="place" placeholder="Địa điểm ký">, chúng tôi gồm:</p>
