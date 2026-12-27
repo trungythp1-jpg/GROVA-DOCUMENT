@@ -215,6 +215,18 @@ window.GROVA_DATA = {
     },
 
     {
+      id: "29",
+      code: "HD-KINH-GROVA",
+      name: "Hợp đồng cung cấp kính thang máy GROVA",
+      title: "HỢP ĐỒNG CUNG CẤP KÍNH THANG MÁY",
+      description: "Hợp đồng cung cấp kính thang máy; quản lý chủng loại, chiều dày, màu sắc, kích thước, khối lượng, giá trị, thanh toán và giao nhận; lưu nháp và in/xuất PDF A4.",
+      category: "Hợp đồng",
+      icon: "📄",
+      file: "./templates/29-hop-dong-cung-cap-kinh-thang-may-grova.html",
+      enabled: true
+    },
+
+    {
       id: "12",
       code: "BG-KT",
       name: "Báo giá khung thép thang máy",
