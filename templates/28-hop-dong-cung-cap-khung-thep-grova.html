@@ -164,9 +164,9 @@ p{margin:2mm 0;text-align:justify}
 <table class="payment">
 <thead><tr><th style="width:12%">Đợt</th><th>Điều kiện thanh toán</th><th style="width:14%">Tỷ lệ</th><th style="width:25%">Số tiền (VNĐ)</th><th style="width:18%">Thời hạn</th></tr></thead>
 <tbody>
-<tr><td>1</td><td><input data-k="pay1Condition" value="Sau khi ký hợp đồng"></td><td><input data-k="pay1Rate" placeholder="35%"></td><td><input data-k="pay1Amount" readonly aria-readonly="true" placeholder=""></td><td><input data-k="pay1Due" placeholder=""></td></tr>
-<tr><td>2</td><td><input data-k="pay2Condition" value="Sau khi hoàn thành gia công, trước khi giao hàng"></td><td><input data-k="pay2Rate" placeholder="60%"></td><td><input data-k="pay2Amount" readonly aria-readonly="true" placeholder=""></td><td><input data-k="pay2Due" placeholder=""></td></tr>
-<tr><td>3</td><td><input data-k="pay3Condition" value="Sau khi hoàn thành lắp đặt và nghiệm thu"></td><td><input data-k="pay3Rate" placeholder="5%"></td><td><input data-k="pay3Amount" readonly aria-readonly="true" placeholder=""></td><td><input data-k="pay3Due" placeholder=""></td></tr>
+<tr><td>1</td><td><input data-k="pay1Condition" value="Sau khi ký hợp đồng"></td><td><input data-k="pay1Rate" value="35"></td><td><input data-k="pay1Amount" readonly aria-readonly="true" placeholder=""></td><td><input data-k="pay1Due" placeholder=""></td></tr>
+<tr><td>2</td><td><input data-k="pay2Condition" value="Sau khi hoàn thành gia công, trước khi giao hàng"></td><td><input data-k="pay2Rate" value="60"></td><td><input data-k="pay2Amount" readonly aria-readonly="true" placeholder=""></td><td><input data-k="pay2Due" placeholder=""></td></tr>
+<tr><td>3</td><td><input data-k="pay3Condition" value="Sau khi hoàn thành lắp đặt và nghiệm thu"></td><td><input data-k="pay3Rate" value="5"></td><td><input data-k="pay3Amount" readonly aria-readonly="true" placeholder=""></td><td><input data-k="pay3Due" placeholder=""></td></tr>
 </tbody></table>
 <p>5.2. Tổng tỷ lệ thanh toán: <input class="field short" data-k="payTotalRate" placeholder="100%" readonly aria-readonly="true">. Thanh toán bằng chuyển khoản vào tài khoản do Bên B thông báo hoặc phương thức khác được hai bên xác nhận hợp pháp.</p>
 <p>5.3. Nghĩa vụ thanh toán được xem là hoàn thành khi tiền được ghi có vào tài khoản Bên B hoặc Bên B xác nhận đã nhận đủ. Trường hợp Bên A chậm thanh toán, Bên B có quyền thông báo và tạm dừng phần công việc tiếp theo; tiến độ được điều chỉnh tương ứng với thời gian chậm.</p>
@@ -238,7 +238,7 @@ function buildInputPanel(){
      const row=document.createElement("div");row.className="input-row";
      const label=document.createElement("label");label.textContent=FIELD_LABELS[key]||key;label.htmlFor="panel_"+key;
      const control=document.createElement(target.tagName==="TEXTAREA"?"textarea":"input");
-     control.id="panel_"+key;control.type=(target.type==="date"?"date":target.type==="number"?"number":"text");control.value=target.value||"";
+     control.id="panel_"+key;control.type=(target.type==="date"?"date":target.type==="number"?"number":"text");control.value=target.value||"";if(target.readOnly)control.readOnly=true;
      control.addEventListener("input",()=>{target.value=control.value;target.dispatchEvent(new Event("input",{bubbles:true}));});
      row.append(label,control);root.appendChild(row);
    });
