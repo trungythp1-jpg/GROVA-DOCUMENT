@@ -64,7 +64,7 @@ p{margin:2mm 0;text-align:justify}
 .input-row input,.input-row textarea{width:100%;min-height:38px;border:1px solid #ccd7d0;border-radius:7px;padding:8px 9px;background:#fff;color:#202923;font:14px Arial,sans-serif}
 .input-row textarea{min-height:68px;resize:vertical}
 .input-row input:focus,.input-row textarea:focus{outline:2px solid #b99a55;border-color:#b99a55}
-.sheet [data-k]{pointer-events:none;caret-color:transparent}.date-print{display:none}@media print{.date-field{display:none!important}.date-print{display:inline!important}}.document-area{min-width:0}.toolbar{max-width:none;margin:0 auto 12px;padding:0;justify-content:flex-end}
+.sheet [data-k]{display:none!important;pointer-events:none;caret-color:transparent}.sheet [data-preview-value]{display:inline!important;white-space:pre-wrap;overflow-wrap:anywhere}.date-print{display:inline!important}@media print{.date-field{display:none!important}.date-print{display:inline!important}}.document-area{min-width:0}.toolbar{max-width:none;margin:0 auto 12px;padding:0;justify-content:flex-end}
 .wrap{max-width:none;margin:0 auto 20px;padding:0}
 .sheet{min-height:0;margin:0 auto;padding:18mm 18mm 17mm 25mm;box-shadow:none}.sheet+.sheet{padding-top:0}
 .footer{position:static;margin-top:8mm;border-top:1px solid var(--line);padding-top:2mm}
@@ -249,6 +249,15 @@ function buildInputPanel(){
  });
 }
 
+function syncPreviewValues(){
+ document.querySelectorAll(".sheet [data-k]").forEach(el=>{
+   const key=el.dataset.k;
+   if(key==="signDate")return;
+   let span=el.parentElement.querySelector('[data-preview-value="'+key+'"]');
+   if(!span){span=document.createElement("span");span.dataset.previewValue=key;el.insertAdjacentElement("afterend",span);}
+   span.textContent=el.value||"";
+ });
+}
 function moneyText(value){return Math.round(value||0).toLocaleString("vi-VN");}
 function updatePaymentCalculations(){
  const totalEl=document.querySelector('[data-k="total"]');
@@ -273,7 +282,7 @@ function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thi�
 function formatSigningDate(value){if(!value)return "";const parts=value.split("-");if(parts.length!==3)return "";return "ngày "+Number(parts[2])+" tháng "+Number(parts[1])+" năm "+parts[0];}
 function setSigningDateToday(){const el=document.querySelector('[data-k="signDate"]');if(el&&!el.value){const now=new Date();el.value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}updateSigningDatePrint();}
 function updateSigningDatePrint(){const el=document.querySelector('[data-k="signDate"]');const out=document.querySelector("[data-date-print]");if(out)out.textContent=formatSigningDate(el?.value||"");}
-document.addEventListener("DOMContentLoaded",function(){setSigningDateToday();buildInputPanel();updatePaymentCalculations();document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{if(["total","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k))updatePaymentCalculations();try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}}));});
+document.addEventListener("DOMContentLoaded",function(){setSigningDateToday();buildInputPanel();syncPreviewValues();updatePaymentCalculations();document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{if(["total","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k))updatePaymentCalculations();syncPreviewValues();try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}}));});
 function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){alert("Không thể lưu nháp trên thiết bị này.");}}
 function loadDraft(){try{const raw=localStorage.getItem(KEY);if(!raw)return;setData(JSON.parse(raw));document.querySelectorAll("[data-k]").forEach(el=>el.dispatchEvent(new Event("input",{bubbles:true})));updatePaymentCalculations();}catch(e){alert("Không đọc được nháp hợp đồng.");}}
 function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thiết bị này?"))return;localStorage.removeItem(KEY);document.querySelectorAll("[data-k]").forEach(el=>{el.value="";el.dispatchEvent(new Event("input",{bubbles:true}));});updatePaymentCalculations();}
