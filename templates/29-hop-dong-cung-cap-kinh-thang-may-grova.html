@@ -30,7 +30,7 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 .input-group-title{font:700 13px Arial,sans-serif;color:var(--green);padding:10px 0 7px;border-top:1px solid #e5ebe7;margin-top:5px}
 .input-row{margin:0 0 10px}
 .input-row label{display:block;font:700 12px Arial,sans-serif;color:#46544b;margin-bottom:5px}
-.input-row input,.input-row textarea{width:100%;min-height:38px;border:1px solid #ccd7d0;border-radius:7px;padding:8px 9px;background:#fff;color:#202923;font:14px Arial,sans-serif}
+.add-glass-item{width:100%;margin:8px 0 14px;padding:11px}.input-row input,.input-row textarea{width:100%;min-height:38px;border:1px solid #ccd7d0;border-radius:7px;padding:8px 9px;background:#fff;color:#202923;font:14px Arial,sans-serif}
 .input-row textarea{min-height:68px;resize:vertical}
 .input-row input:focus,.input-row textarea:focus{outline:2px solid #b99a55;border-color:#b99a55}
 .sheet [data-k]{pointer-events:none;caret-color:transparent}.date-print{display:none}@media print{.date-field{display:none!important}.date-print{display:inline!important}}.document-area{min-width:0}.toolbar{max-width:none;margin:0 auto 12px;padding:0;justify-content:flex-end}
@@ -92,9 +92,7 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 <div class="grid"><div class="line">Tên công trình: <input class="field wide" data-k="projectName" placeholder="Tên công trình"></div><div class="line">Địa chỉ: <input class="field wide" data-k="projectAddress" placeholder="Địa chỉ"></div><div class="line">Loại thang / vị trí kính: <input class="field wide" data-k="elevatorType" placeholder="Kính vách / cửa / cabin..."></div><div class="line">Số tầng / số điểm dừng: <input class="field short" data-k="stops" placeholder=""></div><div class="line">Loại kính: <input class="field wide" data-k="glassType" placeholder="Cường lực / dán an toàn..."></div><div class="line">Chiều dày: <input class="field short" data-k="thickness" placeholder="... mm"></div><div class="line">Màu sắc: <input class="field wide" data-k="color" placeholder="Trong / trà / xám..."></div><div class="line">Tiêu chuẩn / chứng từ: <input class="field wide" data-k="standard" placeholder="Theo thỏa thuận"></div></div>
 <p>Danh mục, quy cách và khối lượng kính:</p>
 <table class="items"><thead><tr><th style="width:7%">STT</th><th>Hạng mục / quy cách kính</th><th style="width:13%">ĐVT</th><th style="width:15%">Số lượng</th><th style="width:22%">Đơn giá</th><th style="width:22%">Thành tiền</th></tr></thead><tbody>
-<tr><td align="center">1</td><td><input data-k="item1" placeholder="Mô tả kính, kích thước"></td><td><input data-k="unit1" placeholder="m²/tấm"></td><td><input data-k="qty1" placeholder=""></td><td><input data-k="price1" placeholder=""></td><td><input data-k="amount1" placeholder=""></td></tr>
-<tr><td align="center">2</td><td><input data-k="item2" placeholder="Mô tả kính, kích thước"></td><td><input data-k="unit2" placeholder="m²/tấm"></td><td><input data-k="qty2" placeholder=""></td><td><input data-k="price2" placeholder=""></td><td><input data-k="amount2" placeholder=""></td></tr>
-<tr><td align="center">3</td><td><input data-k="item3" placeholder="Mô tả kính, kích thước"></td><td><input data-k="unit3" placeholder="m²/tấm"></td><td><input data-k="qty3" placeholder=""></td><td><input data-k="price3" placeholder=""></td><td><input data-k="amount3" placeholder=""></td></tr>
+<tr data-glass-row="1"><td align="center">1</td><td><input data-k="item1" placeholder="Mô tả kính, kích thước"></td><td><input data-k="unit1" placeholder="m²/tấm"></td><td><input data-k="qty1" placeholder=""></td><td><input data-k="price1" placeholder=""></td><td><input data-k="amount1" placeholder=""></td></tr>
 </tbody></table>
 <p class="note">Nếu có nhiều chủng loại hoặc kích thước, lập bảng khối lượng/phụ lục riêng và ký xác nhận. Kích thước cắt kính cần được đo, duyệt và xác nhận trước khi gia công.</p>
 <div class="section-title">ĐIỀU 3. GIÁ TRỊ HỢP ĐỒNG</div>
@@ -174,9 +172,26 @@ function buildInputPanel(){
      row.append(label,control);root.appendChild(row);
    });
  });
+ if(document.querySelector(".items tbody")){const addBtn=document.createElement("button");addBtn.type="button";addBtn.className="secondary add-glass-item";addBtn.textContent="+ Thêm hạng mục kính";addBtn.onclick=addGlassItem;root.appendChild(addBtn);}
  document.querySelectorAll("[data-k]").forEach(target=>{
    target.addEventListener("input",()=>{const panel=document.getElementById("panel_"+target.dataset.k);if(panel&&panel.value!==target.value)panel.value=target.value;if(target.dataset.k==="signDate")updateSigningDatePrint();});
  });
+}
+
+
+function addGlassItem(){
+ const tbody=document.querySelector(".items tbody");if(!tbody)return;
+ const next=Math.max(0,...Array.from(tbody.querySelectorAll("[data-glass-row]")).map(row=>Number(row.dataset.glassRow)||0))+1;
+ const tr=document.createElement("tr");tr.dataset.glassRow=String(next);
+ const cells=[["item","Mô tả kính, kích thước"],["unit","m²/tấm"],["qty",""],["price",""],["amount",""]];
+ tr.innerHTML='<td align="center">'+next+'</td>'+cells.map(([name,ph])=>'<td><input data-k="'+name+next+'" placeholder="'+ph+'"></td>').join("");
+ tbody.appendChild(tr);
+ const root=document.getElementById("inputGroups");
+ if(root){buildInputPanel();}
+}
+function removeGlassItem(index){
+ const row=document.querySelector('[data-glass-row="'+index+'"]');if(!row||index===1)return;
+ row.remove();buildInputPanel();
 }
 
 function moneyText(value){return Math.round(value||0).toLocaleString("vi-VN");}
