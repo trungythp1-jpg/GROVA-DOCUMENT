@@ -52,6 +52,7 @@ p{margin:2mm 0;text-align:justify}
  p,.clause,.party,.payment tr,.signature{break-inside:avoid;page-break-inside:avoid}
  .footer{position:absolute}
 }
+.party-card{border:1px solid #d5ddd8;border-radius:4mm;padding:4mm 5mm;margin:3mm 0 0;background:linear-gradient(180deg,#fbfcfb 0%,#f7f9f8 100%);break-inside:avoid;page-break-inside:avoid}.party-heading{font-weight:700;color:var(--green);font-size:12pt;margin-bottom:2.5mm}.party-card p{margin:1.7mm 0;text-align:left}.party-between{text-align:center;font-weight:700;font-size:13pt;margin:3mm 0;color:#202923}
 </style>
 </head>
 <body>
@@ -69,20 +70,23 @@ p{margin:2mm 0;text-align:justify}
 <div class="subtitle">CUNG CẤP, GIA CÔNG VÀ LẮP ĐẶT KHUNG THÉP THANG MÁY</div>
 <div class="contract-no">Số: <input class="field wide" data-k="contractNo" placeholder="……/2026/HĐKT-GROVA"> </div>
 <p>Hôm nay, ngày <input class="field short" data-k="day" placeholder="……"> tháng <input class="field short" data-k="month" placeholder="……"> năm <input class="field short" data-k="year" placeholder="……">, tại <input class="field xwide" data-k="place" placeholder="Địa điểm ký hợp đồng">, chúng tôi gồm có:</p>
-<div class="section-title">BÊN A – BÊN ĐẶT HÀNG</div>
-<div class="party">
+<div class="party-card">
+<div class="party-heading">BÊN A – BÊN ĐẶT HÀNG</div>
 <p>Tên cá nhân/đơn vị: <input class="field xwide" data-k="aName" placeholder="Tên khách hàng / đơn vị"></p>
 <p>Người đại diện: <input class="field wide" data-k="aRep" placeholder="Họ tên"> Chức vụ: <input class="field" data-k="aPosition" placeholder="Chức vụ"></p>
 <p>CCCD/MST: <input class="field wide" data-k="aTax" placeholder="Số giấy tờ / mã số thuế"></p>
 <p>Địa chỉ: <input class="field xwide" data-k="aAddress" placeholder="Địa chỉ"></p>
 <p>Điện thoại: <input class="field wide" data-k="aPhone" placeholder="Số điện thoại"></p>
 </div>
-<div class="section-title">BÊN B – BÊN NHẬN CUNG CẤP VÀ LẮP ĐẶT</div>
-<div class="party">
+<div class="party-between">VÀ</div>
+<div class="party-card">
+<div class="party-heading">BÊN B – BÊN NHẬN CUNG CẤP VÀ LẮP ĐẶT</div>
 <p><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong></p>
 <p>Mã số thuế: 0202328361</p>
 <p>Địa chỉ: 49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</p>
-<p>Người đại diện: <input class="field wide" data-k="bRep" value="PHẠM VĂN HỌC"> Chức vụ: <input class="field" data-k="bPosition" value="Giám đốc"></p>
+<p>Người đại diện: <input class="field wide" data-k="bRep" value="PHẠM VĂN HỌC"></p>
+<p>Chức vụ: <input class="field" data-k="bPosition" value="Giám đốc"></p>
+<p>Điện thoại: <input class="field wide" data-k="bPhone" placeholder="Số điện thoại"></p>
 </div>
 <p>Sau khi bàn bạc trên tinh thần tự nguyện, bình đẳng và hợp tác, hai bên thống nhất ký kết hợp đồng với các điều khoản sau:</p>
 <div class="section-title">ĐIỀU 1. ĐỐI TƯỢNG VÀ PHẠM VI CÔNG VIỆC</div>
