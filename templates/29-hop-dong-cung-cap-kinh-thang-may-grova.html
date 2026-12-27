@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hợp đồng cung cấp kính thang máy | GROVA DOCUMENT</title>
+<style>
+:root{--green:#174d3a;--gold:#b99a55;--ink:#202923;--muted:#66736c;--line:#cfd8d2;--pale:#edf3ef}
+*{box-sizing:border-box}body{margin:0;background:#eef1ee;color:var(--ink);font:16px/1.45 "Times New Roman",serif}
+.toolbar{max-width:900px;margin:14px auto;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:0 12px}
+button{border:0;border-radius:6px;padding:10px 15px;background:var(--green);color:#fff;font-weight:700;cursor:pointer;font:700 15px "Times New Roman",serif}button.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}
+.wrap{max-width:900px;margin:0 auto 28px;padding:0 12px}.sheet{position:relative;background:#fff;padding:18mm 18mm 17mm 25mm;margin:0 auto 14px;box-shadow:0 2px 14px #00000012;min-height:257mm}
+.sheet:before{content:"";position:absolute;z-index:0;pointer-events:none;inset:0;background:url("../data/grova_logo.png") center 52%/58% auto no-repeat;opacity:.045}.sheet>*{position:relative;z-index:1}
+.national{text-align:center;font-weight:700;line-height:1.25;margin-bottom:8mm;color:#111}.national strong{display:block;font-size:12pt}.national span{display:block;font-size:13pt;margin-top:2px}.national i{display:block;width:42mm;border-top:1px solid #111;margin:4px auto 0}
+.company{text-align:center;border-bottom:2px solid var(--green);padding-bottom:4mm;margin-bottom:7mm}.company img{width:34mm;height:17mm;object-fit:contain;display:block;margin:0 auto 2mm}.company strong{display:block;font-size:12pt;color:var(--green)}.company small{font-size:9pt;color:var(--muted)}
+h1{text-align:center;font-size:17pt;letter-spacing:.3px;margin:0 0 2mm;color:#111}.subtitle{text-align:center;font-size:11pt;margin:0 0 7mm}.contract-no{text-align:center;margin-bottom:6mm;font-weight:700}
+p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight:700;color:var(--green);margin:5mm 0 2mm;padding-bottom:1.5mm;border-bottom:1px solid var(--gold);font-size:12pt}.clause{margin:2mm 0;text-align:justify}
+.field{display:inline-block;min-width:24mm;max-width:100%;border:0;border-bottom:1px dotted #65736b;background:#ffffffb8;color:#111;padding:0 2px;font:inherit;vertical-align:baseline}.field:focus{outline:1px solid #b99a55;background:#fff9e9}.field.wide{min-width:55mm}.field.xwide{min-width:85mm}.field.short{min-width:16mm}.field.money{min-width:34mm;text-align:right}.blockfield{display:block;width:100%;min-height:10mm;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm;margin:2mm 0}.grid .line{min-width:0}
+.items{width:100%;border-collapse:collapse;margin:3mm 0;font-size:10pt}.items th,.items td{border:1px solid #8e9b92;padding:2mm;vertical-align:middle}.items th{background:var(--pale);color:var(--green);text-align:center}.items input{width:100%;border:0;border-bottom:1px dotted #8e9b92;padding:1mm;background:transparent;font:inherit}
+.signature{display:grid;grid-template-columns:1fr 1fr;gap:12mm;text-align:center;margin-top:12mm;break-inside:avoid}.signature strong{display:block}.signspace{height:25mm}.note{font-size:9.5pt;color:#4e5d54}
+.footer{position:absolute;bottom:7mm;left:25mm;right:18mm;border-top:1px solid var(--line);padding-top:2mm;font-size:8pt;color:#65736b;display:flex;justify-content:space-between}
+@media(max-width:650px){.sheet{padding:12mm 7mm;min-height:0}.grid{grid-template-columns:1fr}.field.wide,.field.xwide{min-width:0;width:100%}.signature{gap:5mm}.toolbar{justify-content:center}.footer{position:static;margin-top:12mm}}
+@page{size:A4 portrait;margin:0}@media print{html,body{background:#fff!important;margin:0!important;padding:0!important;font:11.5pt/1.28 "Times New Roman",serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar{display:none!important}.wrap{width:210mm;max-width:none;margin:0;padding:0}.sheet{width:210mm;min-height:297mm;margin:0;padding:17mm 18mm 16mm 25mm;box-shadow:none;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.field{background:transparent!important;outline:0!important;border-bottom:1px dotted #777!important}.items input{border:0!important;background:transparent!important}.section-title{break-after:avoid;page-break-after:avoid}p,.clause,.party,.items tr,.signature{break-inside:avoid;page-break-inside:avoid}.footer{position:absolute}}
+</style>
+</head>
+<body>
+<div class="toolbar"><button class="secondary" onclick="loadDraft()">Tải nháp</button><button class="secondary" onclick="saveDraft()">Lưu nháp</button><button class="secondary" onclick="clearDraft()">Xóa nháp</button><button onclick="window.print()">In / Xuất PDF</button></div>
+<div class="wrap">
+<section class="sheet">
+<div class="national"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><span>Độc lập – Tự do – Hạnh phúc</span><i></i></div>
+<div class="company"><img src="../data/grova_logo.png" alt="GROVA"><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong><small>MST: 0202328361 · 49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</small></div>
+<h1>HỢP ĐỒNG KINH TẾ</h1><div class="subtitle">CUNG CẤP KÍNH THANG MÁY</div>
+<div class="contract-no">Số: <input class="field wide" data-k="contractNo" placeholder="……/2026/HĐK-GROVA"></div>
+<p>Hôm nay, ngày <input class="field short" data-k="day" placeholder="……"> tháng <input class="field short" data-k="month" placeholder="……"> năm <input class="field short" data-k="year" placeholder="……">, tại <input class="field xwide" data-k="place" placeholder="Địa điểm ký">, chúng tôi gồm:</p>
+<div class="section-title">BÊN A – BÊN ĐẶT HÀNG</div>
+<div class="party"><p>Tên cá nhân/đơn vị: <input class="field xwide" data-k="aName" placeholder="Tên khách hàng / đơn vị"></p><p>Người đại diện: <input class="field wide" data-k="aRep" placeholder="Họ tên"> Chức vụ: <input class="field" data-k="aPosition" placeholder="Chức vụ"></p><p>CCCD/MST: <input class="field wide" data-k="aTax" placeholder="Số giấy tờ / MST"></p><p>Địa chỉ: <input class="field xwide" data-k="aAddress" placeholder="Địa chỉ"></p><p>Điện thoại: <input class="field wide" data-k="aPhone" placeholder="Số điện thoại"></p></div>
+<div class="section-title">BÊN B – BÊN CUNG CẤP</div>
+<div class="party"><p><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong></p><p>Mã số thuế: 0202328361</p><p>Địa chỉ: 49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</p><p>Người đại diện: <input class="field wide" data-k="bRep" value="PHẠM VĂN HỌC"> Chức vụ: <input class="field" data-k="bPosition" value="Giám đốc"></p></div>
+<p>Hai bên thống nhất ký hợp đồng cung cấp kính thang máy với các điều khoản sau:</p>
+<div class="section-title">ĐIỀU 1. ĐỐI TƯỢNG VÀ PHẠM VI CUNG CẤP</div>
+<p class="clause">1.1. Bên B cung cấp cho Bên A các loại kính, phụ kiện kính và hạng mục liên quan được mô tả cụ thể trong báo giá, bảng khối lượng hoặc phụ lục kỹ thuật được hai bên xác nhận.</p>
+<p class="clause">1.2. Hợp đồng này mặc định là hợp đồng cung cấp vật tư. Việc đo đạc hiện trạng, gia công, đóng gói, vận chuyển, bốc xếp, lắp đặt, keo silicone, phụ kiện liên kết và hoàn thiện tại công trình chỉ thuộc trách nhiệm Bên B nếu được ghi rõ trong báo giá/phụ lục.</p>
+<p class="clause">1.3. Kính sử dụng cho thang máy phải đúng chủng loại, cấu tạo, chiều dày, màu sắc, tiêu chuẩn và mục đích sử dụng đã được hai bên duyệt. Không tự ý thay đổi vật liệu hoặc thông số khi chưa có xác nhận bằng văn bản.</p>
+<div class="section-title">ĐIỀU 2. THÔNG TIN CÔNG TRÌNH VÀ QUY CÁCH KÍNH</div>
+<div class="grid"><div class="line">Tên công trình: <input class="field wide" data-k="projectName" placeholder="Tên công trình"></div><div class="line">Địa chỉ: <input class="field wide" data-k="projectAddress" placeholder="Địa chỉ"></div><div class="line">Loại thang / vị trí kính: <input class="field wide" data-k="elevatorType" placeholder="Kính vách / cửa / cabin..."></div><div class="line">Số tầng / số điểm dừng: <input class="field short" data-k="stops" placeholder="..."></div><div class="line">Loại kính: <input class="field wide" data-k="glassType" placeholder="Cường lực / dán an toàn..."></div><div class="line">Chiều dày: <input class="field short" data-k="thickness" placeholder="... mm"></div><div class="line">Màu sắc: <input class="field wide" data-k="color" placeholder="Trong / trà / xám..."></div><div class="line">Tiêu chuẩn / chứng từ: <input class="field wide" data-k="standard" placeholder="Theo thỏa thuận"></div></div>
+<p>Danh mục, quy cách và khối lượng kính:</p>
+<table class="items"><thead><tr><th style="width:7%">STT</th><th>Hạng mục / quy cách kính</th><th style="width:13%">ĐVT</th><th style="width:15%">Số lượng</th><th style="width:22%">Đơn giá</th><th style="width:22%">Thành tiền</th></tr></thead><tbody>
+<tr><td align="center">1</td><td><input data-k="item1" placeholder="Mô tả kính, kích thước"></td><td><input data-k="unit1" placeholder="m²/tấm"></td><td><input data-k="qty1" placeholder="..."></td><td><input data-k="price1" placeholder="..."></td><td><input data-k="amount1" placeholder="..."></td></tr>
+<tr><td align="center">2</td><td><input data-k="item2" placeholder="Mô tả kính, kích thước"></td><td><input data-k="unit2" placeholder="m²/tấm"></td><td><input data-k="qty2" placeholder="..."></td><td><input data-k="price2" placeholder="..."></td><td><input data-k="amount2" placeholder="..."></td></tr>
+<tr><td align="center">3</td><td><input data-k="item3" placeholder="Mô tả kính, kích thước"></td><td><input data-k="unit3" placeholder="m²/tấm"></td><td><input data-k="qty3" placeholder="..."></td><td><input data-k="price3" placeholder="..."></td><td><input data-k="amount3" placeholder="..."></td></tr>
+</tbody></table>
+<p class="note">Nếu có nhiều chủng loại hoặc kích thước, lập bảng khối lượng/phụ lục riêng và ký xác nhận. Kích thước cắt kính cần được đo, duyệt và xác nhận trước khi gia công.</p>
+<div class="section-title">ĐIỀU 3. GIÁ TRỊ HỢP ĐỒNG</div>
+<div class="grid"><div>Giá trị trước thuế: <input class="field money" data-k="beforeVat" placeholder="VNĐ"></div><div>Thuế VAT: <input class="field short" data-k="vatRate" placeholder="...%"></div><div>Tiền thuế: <input class="field money" data-k="vatAmount" placeholder="VNĐ"></div><div><strong>Tổng giá trị: <input class="field money" data-k="total" placeholder="VNĐ"></strong></div></div>
+<p>Bằng chữ: <input class="field xwide" data-k="totalWords" placeholder="Số tiền bằng chữ"></p>
+<p class="clause">3.1. Giá trị hợp đồng căn cứ báo giá và phụ lục khối lượng được hai bên xác nhận. Giá đã bao gồm những chi phí nào phải được ghi rõ; các khoản chưa ghi rõ không mặc nhiên được hiểu là đã bao gồm.</p>
+<p class="clause">3.2. Thay đổi chủng loại, chiều dày, màu sắc, kích thước, số lượng hoặc phạm vi giao hàng có thể làm thay đổi giá và tiến độ; chỉ thực hiện sau khi hai bên xác nhận phần điều chỉnh.</p>
+<div class="section-title">ĐIỀU 4. TIẾN ĐỘ VÀ GIAO NHẬN</div>
+<p>4.1. Thời gian chuẩn bị/gia công: <input class="field short" data-k="leadDays" placeholder="..."> ngày làm việc kể từ khi Bên B nhận đủ thanh toán đợt đầu (nếu có), thông số được duyệt và điều kiện triển khai đáp ứng.</p>
+<p>4.2. Địa điểm giao hàng: <input class="field xwide" data-k="deliveryAddress" placeholder="Địa điểm giao hàng"></p>
+<p>4.3. Ngày giao dự kiến: <input class="field wide" data-k="deliveryDate" placeholder=".../.../...">. Người nhận hàng của Bên A: <input class="field wide" data-k="receiver" placeholder="Họ tên / số điện thoại"></p>
+<p>4.4. Khi nhận hàng, hai bên kiểm tra số lượng, quy cách, tình trạng bao bì và tình trạng kính. Hư hỏng nhìn thấy được phải ghi nhận ngay trong biên bản giao nhận hoặc chứng từ vận chuyển.</p>
+<div class="footer"><span>GROVA HOLDINGS · HỢP ĐỒNG CUNG CẤP KÍNH THANG MÁY</span><span>Trang 1</span></div>
+</section>
+<section class="sheet">
+<div class="section-title">ĐIỀU 5. THANH TOÁN</div>
+<p>5.1. Bên A thanh toán cho Bên B theo các đợt được hai bên thống nhất dưới đây:</p>
+<table class="items"><thead><tr><th>Đợt</th><th>Điều kiện thanh toán</th><th>Tỷ lệ</th><th>Số tiền (VNĐ)</th><th>Thời hạn</th></tr></thead><tbody>
+<tr><td>1</td><td><input data-k="pay1Condition" value="Sau khi ký hợp đồng"></td><td><input data-k="pay1Rate" placeholder="...%"></td><td><input data-k="pay1Amount" placeholder="..."></td><td><input data-k="pay1Due" placeholder="..."></td></tr>
+<tr><td>2</td><td><input data-k="pay2Condition" value="Trước khi giao hàng"></td><td><input data-k="pay2Rate" placeholder="...%"></td><td><input data-k="pay2Amount" placeholder="..."></td><td><input data-k="pay2Due" placeholder="..."></td></tr>
+<tr><td>3</td><td><input data-k="pay3Condition" value="Sau khi giao đủ hàng và ký biên bản giao nhận"></td><td><input data-k="pay3Rate" placeholder="...%"></td><td><input data-k="pay3Amount" placeholder="..."></td><td><input data-k="pay3Due" placeholder="..."></td></tr>
+</tbody></table>
+<p>5.2. Tổng tỷ lệ thanh toán: <input class="field short" data-k="payTotalRate" placeholder="100%">. Thanh toán bằng chuyển khoản vào tài khoản do Bên B thông báo hoặc phương thức khác được hai bên xác nhận.</p>
+<p>5.3. Bên B có quyền tạm dừng giao hàng nếu Bên A chậm thanh toán theo thỏa thuận; lịch giao được điều chỉnh tương ứng sau khi nghĩa vụ thanh toán được thực hiện.</p>
+<div class="section-title">ĐIỀU 6. TRÁCH NHIỆM CỦA BÊN A</div>
+<p class="clause">6.1. Cung cấp chính xác thông tin, vị trí lắp đặt, kích thước và yêu cầu kỹ thuật; kiểm tra, duyệt mẫu, màu sắc, chủng loại và bản vẽ/kích thước trước khi Bên B đặt hàng hoặc gia công.</p>
+<p class="clause">6.2. Bố trí người nhận hàng, phương tiện và điều kiện tiếp nhận phù hợp; kiểm tra hàng hóa khi giao và ký xác nhận số lượng, tình trạng hàng.</p>
+<p class="clause">6.3. Thanh toán đầy đủ, đúng hạn; chịu trách nhiệm đối với sai lệch phát sinh từ thông tin hoặc kích thước do Bên A cung cấp/đã xác nhận.</p>
+<div class="section-title">ĐIỀU 7. TRÁCH NHIỆM CỦA BÊN B</div>
+<p class="clause">7.1. Cung cấp kính đúng chủng loại, quy cách, chiều dày, màu sắc, số lượng và tiêu chuẩn đã xác nhận.</p>
+<p class="clause">7.2. Bảo quản, đóng gói và bàn giao hàng hóa phù hợp với đặc tính dễ vỡ của kính trong phạm vi trách nhiệm Bên B đã nhận.</p>
+<p class="clause">7.3. Cung cấp hóa đơn, chứng từ chất lượng/xuất xứ hoặc tài liệu kỹ thuật nếu thuộc thỏa thuận và khả năng cung cấp của nhà sản xuất/nhà phân phối.</p>
+<p class="clause">7.4. Phối hợp xử lý hàng giao thiếu, sai quy cách hoặc hư hỏng được xác định thuộc trách nhiệm Bên B.</p>
+<div class="section-title">ĐIỀU 8. KIỂM TRA, GIAO NHẬN VÀ RỦI RO</div>
+<p class="clause">8.1. Việc giao nhận được xác nhận bằng biên bản giao nhận hoặc chứng từ có xác nhận của người nhận được Bên A chỉ định.</p>
+<p class="clause">8.2. Bên A cần kiểm tra ngoại quan, số lượng và quy cách tại thời điểm nhận. Khiếm khuyết không thể nhận biết bằng kiểm tra thông thường được thông báo cho Bên B trong thời gian hợp lý kể từ khi phát hiện, kèm hình ảnh/tài liệu liên quan.</p>
+<p class="clause">8.3. Rủi ro mất mát, hư hỏng chuyển giao theo điều kiện giao hàng đã thỏa thuận: <input class="field xwide" data-k="riskTransfer" placeholder="Ghi rõ thời điểm và địa điểm chuyển giao rủi ro">. Nếu bỏ trống, hai bên cần lập biên bản xác nhận riêng trước khi giao.</p>
+<div class="section-title">ĐIỀU 9. ĐỔI TRẢ VÀ BẢO HÀNH</div>
+<p class="clause">9.1. Kính vỡ, nứt, trầy xước hoặc sai quy cách do lỗi đóng gói, vận chuyển thuộc trách nhiệm Bên B trước thời điểm chuyển giao rủi ro sẽ được Bên B xem xét đổi/thay thế theo biên bản xác nhận.</p>
+<p class="clause">9.2. Kính là vật liệu dễ vỡ; bảo hành không áp dụng đối với vỡ, nứt, trầy xước do va đập, lắp đặt sai kỹ thuật bởi bên thứ ba, sử dụng/bảo quản không đúng hướng dẫn hoặc tác động ngoài phạm vi kiểm soát của Bên B.</p>
+<p class="clause">9.3. Thời hạn và phạm vi bảo hành của nhà sản xuất (nếu có): <input class="field xwide" data-k="warranty" placeholder="Ghi rõ thời hạn/điều kiện hoặc không áp dụng"></p>
+<div class="section-title">ĐIỀU 10. PHÁT SINH, VI PHẠM VÀ BỒI THƯỜNG</div>
+<p class="clause">10.1. Mọi thay đổi về quy cách, số lượng, kích thước hoặc lịch giao phải được hai bên xác nhận bằng văn bản trước khi thực hiện.</p>
+<p class="clause">10.2. Bên vi phạm nghĩa vụ chịu trách nhiệm theo thỏa thuận và quy định pháp luật. Mức phạt (nếu áp dụng): <input class="field short" data-k="penalty" placeholder="...%"> giá trị phần nghĩa vụ vi phạm, trong giới hạn pháp luật áp dụng; bồi thường thiệt hại thực tế, trực tiếp nếu có căn cứ.</p>
+<div class="section-title">ĐIỀU 11. BẤT KHẢ KHÁNG VÀ GIẢI QUYẾT TRANH CHẤP</div>
+<p class="clause">11.1. Bên bị ảnh hưởng bởi sự kiện bất khả kháng thông báo cho bên còn lại trong thời gian sớm nhất và phối hợp thống nhất biện pháp xử lý, điều chỉnh tiến độ.</p>
+<p class="clause">11.2. Tranh chấp được ưu tiên giải quyết thông qua thương lượng; nếu không đạt thỏa thuận, mỗi bên có quyền yêu cầu Tòa án có thẩm quyền giải quyết theo pháp luật Việt Nam.</p>
+<div class="section-title">ĐIỀU 12. HIỆU LỰC HỢP ĐỒNG</div>
+<p class="clause">12.1. Hợp đồng có hiệu lực từ ngày ký, trừ khi có thỏa thuận khác.</p>
+<p class="clause">12.2. Báo giá, bảng khối lượng, mẫu kính/bản vẽ đã duyệt và biên bản giao nhận được xác nhận hợp lệ là bộ phận không tách rời của hợp đồng.</p>
+<p class="clause">12.3. Hợp đồng lập thành 02 bản có giá trị như nhau, mỗi bên giữ 01 bản.</p>
+<div class="signature"><div><strong>ĐẠI DIỆN BÊN A</strong><div class="signspace"></div><strong><input class="field wide" data-k="aSignName" placeholder="Họ tên người ký"></strong></div><div><strong>ĐẠI DIỆN BÊN B</strong><div class="signspace"></div><strong>PHẠM VĂN HỌC</strong><br>Giám đốc</div></div>
+<div class="note" style="margin-top:8mm">Tài liệu kèm theo: báo giá; bảng khối lượng và kích thước kính; mẫu/màu kính được duyệt; chứng từ kỹ thuật và biên bản giao nhận (nếu có).</div>
+<div class="footer"><span>GROVA HOLDINGS · HỢP ĐỒNG CUNG CẤP KÍNH THANG MÁY</span><span>Trang 2</span></div>
+</section></div>
+<script>
+const KEY="grova_contract_elevator_glass_v1";
+function getData(){const out={};document.querySelectorAll("[data-k]").forEach(el=>out[el.dataset.k]=el.value);return out}
+function setData(data){document.querySelectorAll("[data-k]").forEach(el=>{if(Object.prototype.hasOwnProperty.call(data,el.dataset.k))el.value=data[el.dataset.k]})}
+function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(getData()));alert("Đã lưu nháp hợp đồng trên thiết bị này.")}catch(e){alert("Không thể lưu nháp trên thiết bị này.")}}
+function loadDraft(){try{const raw=localStorage.getItem(KEY);if(!raw){alert("Chưa có nháp hợp đồng trên thiết bị này.");return}setData(JSON.parse(raw));alert("Đã tải nháp hợp đồng.")}catch(e){alert("Không đọc được nháp hợp đồng.")}}
+function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thiết bị này?"))return;localStorage.removeItem(KEY);alert("Đã xóa nháp hợp đồng.")}
+</script><script src="../js/pwa-pdf-fallback.js"></script></body></html>
