@@ -22,9 +22,40 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 @media(max-width:650px){.sheet{padding:12mm 7mm;min-height:0}.grid{grid-template-columns:1fr}.field.wide,.field.xwide{min-width:0;width:100%}.signature{gap:5mm}.toolbar{justify-content:center}.footer{position:static;margin-top:12mm}}
 @page{size:A4 portrait;margin:0}@media print{html,body{background:#fff!important;margin:0!important;padding:0!important;font:11.5pt/1.28 "Times New Roman",serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.toolbar{display:none!important}.wrap{width:210mm;max-width:none;margin:0;padding:0}.sheet{width:210mm;min-height:297mm;margin:0;padding:17mm 18mm 16mm 25mm;box-shadow:none;break-after:page;page-break-after:always}.sheet:last-child{break-after:auto;page-break-after:auto}.field{background:transparent!important;outline:0!important;border-bottom:1px dotted #777!important}.items input{border:0!important;background:transparent!important}.section-title{break-after:avoid;page-break-after:avoid}p,.clause,.party,.items tr,.signature{break-inside:avoid;page-break-inside:avoid}.footer{position:absolute}}
 .party-card{border:1px solid #d5ddd8;border-radius:4mm;padding:4mm 5mm;margin:3mm 0 0;background:linear-gradient(180deg,#fbfcfb 0%,#f7f9f8 100%);break-inside:avoid;page-break-inside:avoid}.party-heading{font-weight:700;color:var(--green);font-size:12pt;margin-bottom:2.5mm}.party-card p{margin:1.7mm 0;text-align:left}.party-between{text-align:center;font-weight:700;font-size:13pt;margin:3mm 0;color:#202923}
+
+.workspace{max-width:1500px;margin:14px auto;display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start;padding:0 12px}
+.control-panel{background:#fff;border:1px solid #d9e1de;border-radius:12px;padding:16px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 3px 14px #0000000b}
+.panel-title{font:800 16px Arial,sans-serif;color:var(--green);margin-bottom:6px}
+.panel-note{font:12px/1.45 Arial,sans-serif;color:var(--muted);margin-bottom:14px}
+.input-group-title{font:700 13px Arial,sans-serif;color:var(--green);padding:10px 0 7px;border-top:1px solid #e5ebe7;margin-top:5px}
+.input-row{margin:0 0 10px}
+.input-row label{display:block;font:700 12px Arial,sans-serif;color:#46544b;margin-bottom:5px}
+.input-row input,.input-row textarea{width:100%;min-height:38px;border:1px solid #ccd7d0;border-radius:7px;padding:8px 9px;background:#fff;color:#202923;font:14px Arial,sans-serif}
+.input-row textarea{min-height:68px;resize:vertical}
+.input-row input:focus,.input-row textarea:focus{outline:2px solid #b99a55;border-color:#b99a55}
+.document-area{min-width:0}.toolbar{max-width:none;margin:0 auto 12px;padding:0;justify-content:flex-end}
+.wrap{max-width:none;margin:0 auto 20px;padding:0}
+.sheet{min-height:0;margin:0 auto;padding:18mm 18mm 17mm 25mm;box-shadow:0 2px 14px #00000012}
+.footer{position:static;margin-top:8mm;border-top:1px solid var(--line);padding-top:2mm}
+@media(max-width:900px){.workspace{grid-template-columns:1fr;margin:10px auto}.control-panel{position:static;max-height:none}.document-area{min-width:0}.sheet{padding:12mm 8mm}.toolbar{justify-content:center}}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+ html,body{background:#fff!important;margin:0!important;padding:0!important}
+ .workspace{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+ .control-panel,.toolbar{display:none!important}
+ .document-area,.wrap{display:block!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
+ .sheet{width:auto!important;min-height:0!important;margin:0!important;padding:0!important;box-shadow:none!important;break-after:auto!important;page-break-after:auto!important}
+ .sheet+.sheet{padding-top:0!important}
+ .footer{position:static!important}
+ p,.clause,.party-card,.payment tr,.items tr,.signature{break-inside:auto!important;page-break-inside:auto!important}
+ .section-title{break-after:avoid!important;page-break-after:avoid!important}
+}
+
 </style>
 </head>
 <body>
+<div class="workspace"><aside class="control-panel"><div class="panel-title">NHẬP LIỆU HỢP ĐỒNG</div><div class="panel-note">Nhập thông tin tại đây. Bản xem trước bên phải sẽ tự cập nhật.</div><div id="inputGroups"></div></aside>
+<div class="document-area">
 <div class="toolbar"><button class="secondary" onclick="loadDraft()">Tải nháp</button><button class="secondary" onclick="saveDraft()">Lưu nháp</button><button class="secondary" onclick="clearDraft()">Xóa nháp</button><button onclick="window.print()">In / Xuất PDF</button></div>
 <div class="wrap">
 <section class="sheet">
@@ -118,8 +149,35 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 <div class="note" style="margin-top:8mm">Tài liệu kèm theo: báo giá; bảng khối lượng và kích thước kính; mẫu/màu kính được duyệt; chứng từ kỹ thuật và biên bản giao nhận (nếu có).</div>
 <div class="footer"><span>GROVA HOLDINGS · HỢP ĐỒNG CUNG CẤP KÍNH THANG MÁY</span><span>Trang 2</span></div>
 </section></div>
+</div>
+</div>
 <script>
 const KEY="grova_contract_elevator_glass_v1";
+
+const FIELD_LABELS={"contractNo":"Số hợp đồng","day":"Ngày ký","month":"Tháng ký","year":"Năm ký","place":"Địa điểm ký","aName":"Tên khách hàng / đơn vị","aRep":"Người đại diện Bên A","aPosition":"Chức vụ Bên A","aTax":"Mã số thuế / CCCD Bên A","aAddress":"Địa chỉ Bên A","aPhone":"Điện thoại Bên A","bRep":"Người đại diện Bên B","bPosition":"Chức vụ Bên B","bPhone":"Điện thoại Bên B","projectName":"Tên công trình","projectAddress":"Địa chỉ công trình","elevatorType":"Loại thang / vị trí kính","stops":"Số tầng / điểm dừng","glassType":"Loại kính","thickness":"Chiều dày kính","color":"Màu sắc","standard":"Tiêu chuẩn / chứng từ","item1":"Hạng mục kính 1","unit1":"Đơn vị tính 1","qty1":"Số lượng 1","price1":"Đơn giá 1","amount1":"Thành tiền 1","item2":"Hạng mục kính 2","unit2":"Đơn vị tính 2","qty2":"Số lượng 2","price2":"Đơn giá 2","amount2":"Thành tiền 2","item3":"Hạng mục kính 3","unit3":"Đơn vị tính 3","qty3":"Số lượng 3","price3":"Đơn giá 3","amount3":"Thành tiền 3","beforeVat":"Giá trị trước thuế","vatRate":"Thuế VAT (%)","vatAmount":"Tiền thuế VAT","total":"Tổng giá trị hợp đồng","totalWords":"Tổng giá trị bằng chữ","leadDays":"Thời gian chuẩn bị / gia công (ngày)","deliveryAddress":"Địa điểm giao hàng","deliveryDate":"Ngày giao dự kiến","receiver":"Người nhận hàng","pay1Condition":"Điều kiện thanh toán đợt 1","pay1Rate":"Tỷ lệ đợt 1 (%)","pay1Amount":"Số tiền đợt 1","pay1Due":"Thời hạn đợt 1","pay2Condition":"Điều kiện thanh toán đợt 2","pay2Rate":"Tỷ lệ đợt 2 (%)","pay2Amount":"Số tiền đợt 2","pay2Due":"Thời hạn đợt 2","pay3Condition":"Điều kiện thanh toán đợt 3","pay3Rate":"Tỷ lệ đợt 3 (%)","pay3Amount":"Số tiền đợt 3","pay3Due":"Thời hạn đợt 3","payTotalRate":"Tổng tỷ lệ thanh toán (%)","riskTransfer":"Thời điểm chuyển giao rủi ro","warranty":"Thời hạn / điều kiện bảo hành","penalty":"Mức phạt vi phạm (%)","aSignName":"Người ký Bên A"};
+const INPUT_GROUPS=[["Thông tin hợp đồng",["contractNo","day","month","year","place"]],["Bên A – Khách hàng",["aName","aRep","aPosition","aTax","aAddress","aPhone"]],["Bên B – GROVA",["bRep","bPosition","bPhone"]],["Thông tin công trình",["projectName","projectAddress","stops","load","outerSize","clearSize","pit","oh","machinePosition","paint","floorHeights","elevatorType","glassType","thickness","color","standard"]],["Danh mục / khối lượng kính",["item1","unit1","qty1","price1","amount1","item2","unit2","qty2","price2","amount2","item3","unit3","qty3","price3","amount3"]],["Giá trị hợp đồng",["quoteNo","quoteDate","beforeVat","vatRate","vatAmount","total","totalWords"]],["Tiến độ / giao hàng",["fabricationDays","installationDays","leadDays","deliveryAddress","deliveryDate","receiver"]],["Thanh toán",["pay1Condition","pay1Rate","pay1Amount","pay1Due","pay2Condition","pay2Rate","pay2Amount","pay2Due","pay3Condition","pay3Rate","pay3Amount","pay3Due","payTotalRate"]],["Điều khoản bổ sung",["warrantyMonths","riskTransfer","warranty","penaltyRate","penalty","cureDays"]],["Thông tin ký",["aSignName"]]];
+function buildInputPanel(){
+ const root=document.getElementById("inputGroups"); if(!root)return;
+ root.innerHTML="";
+ INPUT_GROUPS.forEach(([title,keys])=>{
+   const present=keys.filter(key=>document.querySelector('[data-k="'+key+'"]'));
+   if(!present.length)return;
+   const heading=document.createElement("div");heading.className="input-group-title";heading.textContent=title;root.appendChild(heading);
+   present.forEach(key=>{
+     const target=document.querySelector('[data-k="'+key+'"]');
+     const row=document.createElement("div");row.className="input-row";
+     const label=document.createElement("label");label.textContent=FIELD_LABELS[key]||key;label.htmlFor="panel_"+key;
+     const control=document.createElement(target.tagName==="TEXTAREA"?"textarea":"input");
+     control.id="panel_"+key;control.type=(target.type==="number"?"number":"text");control.value=target.value||"";
+     control.addEventListener("input",()=>{target.value=control.value;target.dispatchEvent(new Event("input",{bubbles:true}));});
+     row.append(label,control);root.appendChild(row);
+   });
+ });
+ document.querySelectorAll("[data-k]").forEach(target=>{
+   target.addEventListener("input",()=>{const panel=document.getElementById("panel_"+target.dataset.k);if(panel&&panel.value!==target.value)panel.value=target.value;});
+ });
+}
+
 function getData(){const out={};document.querySelectorAll("[data-k]").forEach(el=>out[el.dataset.k]=el.value);return out}
 function setData(data){document.querySelectorAll("[data-k]").forEach(el=>{if(Object.prototype.hasOwnProperty.call(data,el.dataset.k))el.value=data[el.dataset.k]})}
 function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(getData()));alert("Đã lưu nháp hợp đồng trên thiết bị này.")}catch(e){alert("Không thể lưu nháp trên thiết bị này.")}}
