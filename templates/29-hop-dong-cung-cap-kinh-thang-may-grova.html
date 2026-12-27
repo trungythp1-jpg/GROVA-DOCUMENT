@@ -159,6 +159,7 @@ function buildInputPanel(){
  const root=document.getElementById("inputGroups"); if(!root)return;
  root.innerHTML="";
  INPUT_GROUPS.forEach(([title,keys])=>{
+   if(title==="Danh mục / khối lượng kính"){keys=Array.from(document.querySelectorAll(".items [data-k]")).map(el=>el.dataset.k);}
    const present=keys.filter(key=>document.querySelector('[data-k="'+key+'"]'));
    if(!present.length)return;
    const heading=document.createElement("div");heading.className="input-group-title";heading.textContent=title;root.appendChild(heading);
