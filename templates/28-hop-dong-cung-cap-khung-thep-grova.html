@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hợp đồng cung cấp khung thép thang máy | GROVA DOCUMENT</title>
+<style>
+:root{--green:#174d3a;--gold:#b99a55;--ink:#202923;--muted:#66736c;--line:#cfd8d2;--pale:#edf3ef}
+*{box-sizing:border-box}
+body{margin:0;background:#eef1ee;color:var(--ink);font:16px/1.45 "Times New Roman",serif}
+.toolbar{max-width:900px;margin:14px auto;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:0 12px}
+button{border:0;border-radius:6px;padding:10px 15px;background:var(--green);color:#fff;font-weight:700;cursor:pointer;font:700 15px "Times New Roman",serif}
+button.secondary{background:#fff;color:var(--green);border:1px solid var(--green)}
+.wrap{max-width:900px;margin:0 auto 28px;padding:0 12px}
+.sheet{position:relative;background:#fff;padding:18mm 18mm 17mm 25mm;margin:0 auto 14px;box-shadow:0 2px 14px #00000012;min-height:257mm}
+.sheet:before{content:"";position:absolute;z-index:0;pointer-events:none;inset:0;background:url("../data/grova_logo.png") center 52%/58% auto no-repeat;opacity:.045}
+.sheet>*{position:relative;z-index:1}
+.national{text-align:center;font-weight:700;line-height:1.25;margin-bottom:8mm;color:#111}
+.national strong{display:block;font-size:12pt}.national span{display:block;font-size:13pt;margin-top:2px}.national i{display:block;width:42mm;border-top:1px solid #111;margin:4px auto 0}
+.company{text-align:center;border-bottom:2px solid var(--green);padding-bottom:4mm;margin-bottom:7mm}
+.company img{width:34mm;height:17mm;object-fit:contain;display:block;margin:0 auto 2mm}
+.company strong{display:block;font-size:12pt;color:var(--green)}.company small{font-size:9pt;color:var(--muted)}
+h1{text-align:center;font-size:17pt;letter-spacing:.3px;margin:0 0 2mm;color:#111}
+.subtitle{text-align:center;font-size:11pt;margin:0 0 7mm}
+.contract-no{text-align:center;margin-bottom:6mm;font-weight:700}
+p{margin:2mm 0;text-align:justify}
+.party{margin:4mm 0}
+.section-title{font-weight:700;color:var(--green);margin:5mm 0 2mm;padding-bottom:1.5mm;border-bottom:1px solid var(--gold);font-size:12pt}
+.clause{margin:2mm 0;text-align:justify}
+.indent{padding-left:7mm;text-indent:-5mm}
+.field{display:inline-block;min-width:24mm;max-width:100%;border:0;border-bottom:1px dotted #65736b;background:#ffffffb8;color:#111;padding:0 2px;font:inherit;vertical-align:baseline}
+.field:focus{outline:1px solid #b99a55;background:#fff9e9}
+.field.wide{min-width:55mm}.field.xwide{min-width:85mm}.field.short{min-width:16mm}.field.money{min-width:34mm;text-align:right}
+.blockfield{display:block;width:100%;min-height:9mm;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm;margin:2mm 0}
+.grid .line{min-width:0}
+.payment{width:100%;border-collapse:collapse;margin:3mm 0;font-size:10.5pt}
+.payment th,.payment td{border:1px solid #8e9b92;padding:2mm 2.2mm;vertical-align:middle}
+.payment th{background:var(--pale);color:var(--green);text-align:center}
+.payment input{width:100%;border:0;border-bottom:1px dotted #8e9b92;padding:1mm;background:transparent;font:inherit}
+.signature{display:grid;grid-template-columns:1fr 1fr;gap:12mm;text-align:center;margin-top:12mm;break-inside:avoid}
+.signature strong{display:block}.signspace{height:25mm}
+.note{font-size:9.5pt;color:#4e5d54}
+.footer{position:absolute;bottom:7mm;left:25mm;right:18mm;border-top:1px solid var(--line);padding-top:2mm;font-size:8pt;color:#65736b;display:flex;justify-content:space-between}
+@media(max-width:650px){.sheet{padding:12mm 7mm;min-height:0}.grid{grid-template-columns:1fr}.field.wide,.field.xwide{min-width:0;width:100%}.signature{gap:5mm}.toolbar{justify-content:center}.footer{position:static;margin-top:12mm}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ html,body{background:#fff!important;margin:0!important;padding:0!important;font:11.5pt/1.28 "Times New Roman",serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .toolbar{display:none!important}.wrap{width:210mm;max-width:none;margin:0;padding:0}
+ .sheet{width:210mm;min-height:297mm;margin:0;padding:17mm 18mm 16mm 25mm;box-shadow:none;break-after:page;page-break-after:always}
+ .sheet:last-child{break-after:auto;page-break-after:auto}
+ .field{background:transparent!important;outline:0!important;border-bottom:1px dotted #777!important;padding:0 1px!important}
+ .field::placeholder{color:#555;opacity:1}
+ .payment input{border:0!important;background:transparent!important}
+ .section-title{break-after:avoid;page-break-after:avoid}
+ p,.clause,.party,.payment tr,.signature{break-inside:avoid;page-break-inside:avoid}
+ .footer{position:absolute}
+}
+</style>
+</head>
+<body>
+<div class="toolbar">
+<button class="secondary" onclick="loadDraft()">Tải nháp</button>
+<button class="secondary" onclick="saveDraft()">Lưu nháp</button>
+<button class="secondary" onclick="clearDraft()">Xóa nháp</button>
+<button onclick="window.print()">In / Xuất PDF</button>
+</div>
+<div class="wrap">
+<section class="sheet">
+<div class="national"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><span>Độc lập – Tự do – Hạnh phúc</span><i></i></div>
+<div class="company"><img src="../data/grova_logo.png" alt="GROVA"><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong><small>MST: 0202328361 · 49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</small></div>
+<h1>HỢP ĐỒNG KINH TẾ</h1>
+<div class="subtitle">CUNG CẤP, GIA CÔNG VÀ LẮP ĐẶT KHUNG THÉP THANG MÁY</div>
+<div class="contract-no">Số: <input class="field wide" data-k="contractNo" placeholder="……/2026/HĐKT-GROVA"> </div>
+<p>Hôm nay, ngày <input class="field short" data-k="day" placeholder="……"> tháng <input class="field short" data-k="month" placeholder="……"> năm <input class="field short" data-k="year" placeholder="……">, tại <input class="field xwide" data-k="place" placeholder="Địa điểm ký hợp đồng">, chúng tôi gồm có:</p>
+<div class="section-title">BÊN A – BÊN ĐẶT HÀNG</div>
+<div class="party">
+<p>Tên cá nhân/đơn vị: <input class="field xwide" data-k="aName" placeholder="Tên khách hàng / đơn vị"></p>
+<p>Người đại diện: <input class="field wide" data-k="aRep" placeholder="Họ tên"> Chức vụ: <input class="field" data-k="aPosition" placeholder="Chức vụ"></p>
+<p>CCCD/MST: <input class="field wide" data-k="aTax" placeholder="Số giấy tờ / mã số thuế"></p>
+<p>Địa chỉ: <input class="field xwide" data-k="aAddress" placeholder="Địa chỉ"></p>
+<p>Điện thoại: <input class="field wide" data-k="aPhone" placeholder="Số điện thoại"></p>
+</div>
+<div class="section-title">BÊN B – BÊN NHẬN CUNG CẤP VÀ LẮP ĐẶT</div>
+<div class="party">
+<p><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong></p>
+<p>Mã số thuế: 0202328361</p>
+<p>Địa chỉ: 49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</p>
+<p>Người đại diện: <input class="field wide" data-k="bRep" value="PHẠM VĂN HỌC"> Chức vụ: <input class="field" data-k="bPosition" value="Giám đốc"></p>
+</div>
+<p>Sau khi bàn bạc trên tinh thần tự nguyện, bình đẳng và hợp tác, hai bên thống nhất ký kết hợp đồng với các điều khoản sau:</p>
+<div class="section-title">ĐIỀU 1. ĐỐI TƯỢNG VÀ PHẠM VI CÔNG VIỆC</div>
+<p class="clause">1.1. Bên A đồng ý đặt hàng và Bên B đồng ý cung cấp, gia công, vận chuyển và lắp đặt hệ thống khung thép thang máy tại công trình theo hồ sơ kỹ thuật và báo giá được hai bên xác nhận.</p>
+<p class="clause">1.2. Phạm vi công việc bao gồm các cấu kiện cột, đà ngang, đà treo móc, bản mã, chi tiết liên kết, vật tư liên kết, công tác gia công, sơn hoàn thiện, vận chuyển và nhân công lắp đặt trong phạm vi được liệt kê tại báo giá/phụ lục.</p>
+<p class="clause">1.3. Các hạng mục không được ghi rõ trong báo giá hoặc phụ lục đã xác nhận không thuộc phạm vi cung cấp của Bên B. Hệ thống máy kéo, tủ điện, cabin, cửa tầng, ray dẫn hướng, thiết bị vận hành thang máy và các công tác xây dựng/hoàn thiện không mặc nhiên thuộc hợp đồng này.</p>
+<p class="clause">1.4. Báo giá, bản vẽ kết cấu, bản vẽ được duyệt và phụ lục kỹ thuật được hai bên ký/xác nhận là bộ phận không tách rời của hợp đồng.</p>
+<div class="section-title">ĐIỀU 2. THÔNG TIN CÔNG TRÌNH VÀ YÊU CẦU KỸ THUẬT</div>
+<div class="grid">
+<div class="line">Tên công trình: <input class="field wide" data-k="projectName" placeholder="Tên công trình"></div>
+<div class="line">Địa chỉ: <input class="field wide" data-k="projectAddress" placeholder="Địa chỉ công trình"></div>
+<div class="line">Số tầng / stops: <input class="field short" data-k="stops" placeholder="…"></div>
+<div class="line">Tải trọng: <input class="field short" data-k="load" placeholder="… kg"></div>
+<div class="line">Kích thước phủ bì: <input class="field wide" data-k="outerSize" placeholder="Rộng × sâu mm"></div>
+<div class="line">Kích thước thông thủy: <input class="field wide" data-k="clearSize" placeholder="Rộng × sâu mm"></div>
+<div class="line">Pit: <input class="field short" data-k="pit" placeholder="… mm"></div>
+<div class="line">OH: <input class="field short" data-k="oh" placeholder="… mm"></div>
+<div class="line">Vị trí máy: <input class="field wide" data-k="machinePosition" placeholder="Trên khung / phòng máy"></div>
+<div class="line">Màu sơn: <input class="field wide" data-k="paint" placeholder="Theo mẫu duyệt"></div>
+</div>
+<p>Chiều cao từng tầng / thông số bổ sung:</p>
+<textarea class="field blockfield" data-k="floorHeights" placeholder="Ghi chiều cao từng tầng, cao độ và các yêu cầu kỹ thuật khác..."></textarea>
+<div class="section-title">ĐIỀU 3. GIÁ TRỊ HỢP ĐỒNG</div>
+<p>3.1. Giá trị hợp đồng được xác định theo Báo giá số <input class="field wide" data-k="quoteNo" placeholder="Số báo giá"> ngày <input class="field" data-k="quoteDate" placeholder="……/……/……"> đã được hai bên xác nhận và các phụ lục kèm theo.</p>
+<div class="grid">
+<div>Giá trị trước thuế: <input class="field money" data-k="beforeVat" placeholder="VNĐ"></div>
+<div>Thuế VAT: <input class="field short" data-k="vatRate" placeholder="…%"></div>
+<div>Tiền thuế: <input class="field money" data-k="vatAmount" placeholder="VNĐ"></div>
+<div><strong>Tổng giá trị: <input class="field money" data-k="total" placeholder="VNĐ"></strong></div>
+</div>
+<p>Bằng chữ: <input class="field xwide" data-k="totalWords" placeholder="Số tiền bằng chữ"></p>
+<p class="clause">3.2. Giá hợp đồng áp dụng cho đúng phạm vi, cấu hình, vật tư, khối lượng và điều kiện thi công đã được xác nhận. Các thay đổi hoặc phát sinh ngoài phạm vi được lập báo giá/phụ lục bổ sung trước khi thực hiện.</p>
+<p class="clause">3.3. Trừ khi được ghi rõ trong báo giá, giá hợp đồng không bao gồm các công tác xây dựng, phá dỡ, hoàn thiện kiến trúc, cấp nguồn điện, thiết bị thang máy và các khoản phí khác ngoài phạm vi Bên B đảm nhận.</p>
+<div class="section-title">ĐIỀU 4. TIẾN ĐỘ THỰC HIỆN</div>
+<p>4.1. Thời gian gia công dự kiến: <input class="field short" data-k="fabricationDays" placeholder="…"> ngày làm việc kể từ khi hợp đồng có hiệu lực, Bên B nhận đủ khoản thanh toán đợt đầu, Bên A xác nhận bản vẽ/kích thước và điều kiện sản xuất được đáp ứng.</p>
+<p>4.2. Thời gian vận chuyển, lắp đặt dự kiến: <input class="field short" data-k="installationDays" placeholder="…"> ngày làm việc kể từ khi mặt bằng được bàn giao đủ điều kiện thi công và hai bên thống nhất lịch triển khai.</p>
+<p>4.3. Tiến độ được điều chỉnh tương ứng nếu Bên A chậm thanh toán, chậm bàn giao mặt bằng, thay đổi thiết kế/thông số, hoặc xảy ra sự kiện bất khả kháng và các nguyên nhân khách quan ảnh hưởng trực tiếp đến việc thực hiện.</p>
+<div class="footer"><span>GROVA HOLDINGS · HỢP ĐỒNG KHUNG THÉP THANG MÁY</span><span>Trang 1</span></div>
+</section>
+<section class="sheet">
+<div class="section-title">ĐIỀU 5. PHƯƠNG THỨC VÀ TIẾN ĐỘ THANH TOÁN</div>
+<p>5.1. Bên A thanh toán cho Bên B theo các đợt và điều kiện dưới đây. Tỷ lệ, số tiền và thời hạn cần được hai bên điền, xác nhận trước khi ký hợp đồng.</p>
+<table class="payment">
+<thead><tr><th style="width:12%">Đợt</th><th>Điều kiện thanh toán</th><th style="width:14%">Tỷ lệ</th><th style="width:25%">Số tiền (VNĐ)</th><th style="width:18%">Thời hạn</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><input data-k="pay1Condition" value="Sau khi ký hợp đồng"></td><td><input data-k="pay1Rate" placeholder="…%"></td><td><input data-k="pay1Amount" placeholder="…"></td><td><input data-k="pay1Due" placeholder="…"></td></tr>
+<tr><td>2</td><td><input data-k="pay2Condition" value="Sau khi hoàn thành gia công, trước khi giao hàng"></td><td><input data-k="pay2Rate" placeholder="…%"></td><td><input data-k="pay2Amount" placeholder="…"></td><td><input data-k="pay2Due" placeholder="…"></td></tr>
+<tr><td>3</td><td><input data-k="pay3Condition" value="Sau khi hoàn thành lắp đặt và nghiệm thu"></td><td><input data-k="pay3Rate" placeholder="…%"></td><td><input data-k="pay3Amount" placeholder="…"></td><td><input data-k="pay3Due" placeholder="…"></td></tr>
+</tbody></table>
+<p>5.2. Tổng tỷ lệ thanh toán: <input class="field short" data-k="payTotalRate" placeholder="100%">. Thanh toán bằng chuyển khoản vào tài khoản do Bên B thông báo hoặc phương thức khác được hai bên xác nhận hợp pháp.</p>
+<p>5.3. Nghĩa vụ thanh toán được xem là hoàn thành khi tiền được ghi có vào tài khoản Bên B hoặc Bên B xác nhận đã nhận đủ. Trường hợp Bên A chậm thanh toán, Bên B có quyền thông báo và tạm dừng phần công việc tiếp theo; tiến độ được điều chỉnh tương ứng với thời gian chậm.</p>
+<div class="section-title">ĐIỀU 6. TRÁCH NHIỆM CỦA BÊN A</div>
+<p class="clause">6.1. Cung cấp chính xác thông tin công trình, kích thước, bản vẽ và các yêu cầu kỹ thuật liên quan; kiểm tra, xác nhận bản vẽ, cấu hình, màu sắc và thông số trước khi Bên B sản xuất.</p>
+<p class="clause">6.2. Bàn giao mặt bằng đúng thời gian, bảo đảm điều kiện tiếp cận, tập kết và thi công; phối hợp với Bên B trong quá trình vận chuyển, lắp đặt và nghiệm thu.</p>
+<p class="clause">6.3. Thanh toán đầy đủ, đúng hạn; chịu trách nhiệm đối với sai lệch do thông tin, kích thước hoặc bản vẽ do Bên A cung cấp/đã xác nhận.</p>
+<p class="clause">6.4. Không tự ý thay đổi, tháo dỡ hoặc tác động đến kết cấu do Bên B thực hiện khi chưa thống nhất, trừ trường hợp cần thiết để bảo đảm an toàn.</p>
+<div class="section-title">ĐIỀU 7. TRÁCH NHIỆM CỦA BÊN B</div>
+<p class="clause">7.1. Gia công và cung cấp sản phẩm đúng cấu hình, quy cách, khối lượng, chủng loại vật tư và yêu cầu kỹ thuật đã được xác nhận.</p>
+<p class="clause">7.2. Tổ chức vận chuyển, lắp đặt trong phạm vi công việc; bố trí nhân lực phù hợp, tuân thủ quy định an toàn lao động và vệ sinh công trường trong phạm vi quản lý.</p>
+<p class="clause">7.3. Thông báo cho Bên A khi phát hiện sai lệch về kích thước, bản vẽ hoặc điều kiện hiện trường có thể ảnh hưởng đến chất lượng, an toàn và tiến độ.</p>
+<p class="clause">7.4. Phối hợp nghiệm thu, bàn giao và cung cấp hồ sơ liên quan đến sản phẩm thuộc phạm vi hợp đồng; thực hiện nghĩa vụ bảo hành theo Điều 10.</p>
+<div class="section-title">ĐIỀU 8. NGHIỆM THU VÀ BÀN GIAO</div>
+<p class="clause">8.1. Nghiệm thu được thực hiện sau khi Bên B hoàn thành công việc thuộc phạm vi hợp đồng, căn cứ hồ sơ kỹ thuật và các tiêu chí đã thống nhất.</p>
+<p class="clause">8.2. Nội dung nghiệm thu gồm vị trí, kích thước, cao độ; cấu kiện, liên kết, mối hàn, bản mã; độ thẳng đứng, ổn định và tình trạng hoàn thiện của khung; lớp sơn và hạng mục phụ trợ thuộc phạm vi hợp đồng.</p>
+<p class="clause">8.3. Kết quả nghiệm thu được lập thành biên bản có xác nhận của đại diện hai bên. Nếu có sai sót thuộc trách nhiệm Bên B, Bên B khắc phục trong thời hạn hai bên thống nhất mà không thu thêm chi phí đối với phần việc đã nằm trong hợp đồng.</p>
+<p class="clause">8.4. Nghiệm thu khung thép không đồng nghĩa nghiệm thu toàn bộ hệ thống thang máy hoặc xác nhận đủ điều kiện vận hành thang máy.</p>
+<div class="footer"><span>GROVA HOLDINGS · HỢP ĐỒNG KHUNG THÉP THANG MÁY</span><span>Trang 2</span></div>
+</section>
+<section class="sheet">
+<div class="section-title">ĐIỀU 9. THAY ĐỔI VÀ PHÁT SINH</div>
+<p class="clause">9.1. Mọi thay đổi về kích thước, số tầng, chiều cao tầng, vị trí máy, cấu hình kết cấu, vật tư, màu sắc hoặc phạm vi công việc phải được hai bên xác nhận bằng văn bản.</p>
+<p class="clause">9.2. Bên B chỉ triển khai phần phát sinh sau khi hai bên thống nhất nội dung, khối lượng, giá trị, tiến độ bổ sung và trách nhiệm liên quan. Báo giá bổ sung hoặc phụ lục hợp đồng đã xác nhận là bộ phận không tách rời của hợp đồng.</p>
+<div class="section-title">ĐIỀU 10. BẢO HÀNH</div>
+<p class="clause">10.1. Thời hạn bảo hành: <input class="field short" data-k="warrantyMonths" value="12"> tháng kể từ ngày ký biên bản nghiệm thu, bàn giao hạng mục khung thép, trừ khi hai bên có thỏa thuận khác.</p>
+<p class="clause">10.2. Bên B kiểm tra và khắc phục miễn phí lỗi kỹ thuật, lỗi gia công hoặc lỗi lắp đặt thuộc trách nhiệm của Bên B trong thời hạn bảo hành.</p>
+<p class="clause">10.3. Bảo hành không áp dụng đối với hư hỏng do sử dụng sai mục đích, tác động ngoại lực, tự ý tháo dỡ/sửa chữa bởi bên thứ ba, kết cấu xây dựng ngoài phạm vi Bên B, thiên tai, hỏa hoạn, hao mòn tự nhiên hoặc nguyên nhân không thuộc lỗi Bên B.</p>
+<p class="clause">10.4. Khi nhận thông báo bảo hành, Bên B tiếp nhận, kiểm tra và phản hồi phương án xử lý trong thời gian hợp lý.</p>
+<div class="section-title">ĐIỀU 11. VI PHẠM HỢP ĐỒNG VÀ BỒI THƯỜNG</div>
+<p class="clause">11.1. Bên vi phạm nghĩa vụ phải chịu trách nhiệm theo thỏa thuận và quy định pháp luật áp dụng.</p>
+<p class="clause">11.2. Mức phạt vi phạm (nếu áp dụng): <input class="field short" data-k="penaltyRate" placeholder="…%"> giá trị phần nghĩa vụ bị vi phạm, bảo đảm không vượt giới hạn pháp luật áp dụng. Bên có lỗi phải bồi thường thiệt hại thực tế, trực tiếp và hợp lý nếu có đủ căn cứ.</p>
+<p class="clause">11.3. Trường hợp một bên vi phạm nghiêm trọng và không khắc phục trong thời hạn <input class="field short" data-k="cureDays" placeholder="…"> ngày kể từ khi nhận thông báo bằng văn bản, bên còn lại có quyền xem xét tạm ngừng hoặc chấm dứt hợp đồng theo thỏa thuận và pháp luật.</p>
+<div class="section-title">ĐIỀU 12. BẤT KHẢ KHÁNG</div>
+<p class="clause">12.1. Sự kiện bất khả kháng là sự kiện xảy ra khách quan, không thể lường trước và không thể khắc phục dù bên bị ảnh hưởng đã áp dụng biện pháp cần thiết trong khả năng cho phép.</p>
+<p class="clause">12.2. Bên bị ảnh hưởng thông báo cho bên còn lại trong thời gian sớm nhất và cung cấp tài liệu chứng minh khi có thể. Hai bên phối hợp thống nhất phương án khắc phục, điều chỉnh tiến độ hoặc xử lý nghĩa vụ bị ảnh hưởng.</p>
+<div class="section-title">ĐIỀU 13. TẠM NGỪNG, CHẤM DỨT VÀ GIẢI QUYẾT TRANH CHẤP</div>
+<p class="clause">13.1. Hợp đồng được tạm ngừng hoặc chấm dứt theo thỏa thuận hoặc các trường hợp pháp luật quy định. Khi chấm dứt, hai bên đối chiếu khối lượng đã thực hiện, vật tư đã gia công, hàng hóa đã bàn giao và các khoản thanh toán liên quan.</p>
+<p class="clause">13.2. Tranh chấp được ưu tiên giải quyết thông qua thương lượng, hòa giải. Nếu không đạt được thỏa thuận, mỗi bên có quyền đưa tranh chấp đến Tòa án có thẩm quyền theo quy định pháp luật Việt Nam.</p>
+<div class="section-title">ĐIỀU 14. HIỆU LỰC HỢP ĐỒNG</div>
+<p class="clause">14.1. Hợp đồng có hiệu lực kể từ ngày ký, trừ khi hai bên có thỏa thuận khác.</p>
+<p class="clause">14.2. Báo giá đã xác nhận, bản vẽ kỹ thuật, biên bản nghiệm thu và phụ lục được ký/xác nhận hợp lệ là bộ phận không tách rời của hợp đồng.</p>
+<p class="clause">14.3. Mọi sửa đổi, bổ sung phải lập thành văn bản và có xác nhận hợp lệ của hai bên.</p>
+<p class="clause">14.4. Hợp đồng được lập thành 02 bản có giá trị pháp lý như nhau, mỗi bên giữ 01 bản để thực hiện.</p>
+<div class="signature">
+<div><strong>ĐẠI DIỆN BÊN A</strong><div class="signspace"></div><strong><input class="field wide" data-k="aSignName" placeholder="Họ tên người ký"></strong></div>
+<div><strong>ĐẠI DIỆN BÊN B</strong><div class="signspace"></div><strong>PHẠM VĂN HỌC</strong><br><span>Giám đốc</span></div>
+</div>
+<div class="note" style="margin-top:8mm">Tài liệu đính kèm: (1) Báo giá khung thép thang máy; (2) Bản vẽ kết cấu và thông số kỹ thuật được duyệt; (3) Phụ lục tiến độ, thanh toán; (4) Biên bản xác nhận thay đổi/phát sinh (nếu có).</div>
+<div class="footer"><span>GROVA HOLDINGS · HỢP ĐỒNG KHUNG THÉP THANG MÁY</span><span>Trang 3</span></div>
+</section>
+</div>
+<script>
+const KEY="grova_contract_steel_frame_v1";
+function getData(){const out={};document.querySelectorAll("[data-k]").forEach(el=>out[el.dataset.k]=el.value);return out}
+function setData(data){document.querySelectorAll("[data-k]").forEach(el=>{if(Object.prototype.hasOwnProperty.call(data,el.dataset.k))el.value=data[el.dataset.k]})}
+function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(getData()));alert("Đã lưu nháp hợp đồng trên thiết bị này.")}catch(e){alert("Không thể lưu nháp trên thiết bị này.")}}
+function loadDraft(){try{const raw=localStorage.getItem(KEY);if(!raw){alert("Chưa có nháp hợp đồng trên thiết bị này.");return}setData(JSON.parse(raw));alert("Đã tải nháp hợp đồng.")}catch(e){alert("Không đọc được nháp hợp đồng.")}}
+function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thiết bị này?"))return;localStorage.removeItem(KEY);alert("Đã xóa nháp hợp đồng.")}
+</script>
+<script src="../js/pwa-pdf-fallback.js"></script>
+</body></html>
