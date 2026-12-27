@@ -203,6 +203,18 @@ window.GROVA_DATA = {
     },
 
     {
+      id: "28",
+      code: "HD-KT-GROVA",
+      name: "Hợp đồng cung cấp khung thép thang máy GROVA",
+      title: "HỢP ĐỒNG CUNG CẤP, GIA CÔNG VÀ LẮP ĐẶT KHUNG THÉP THANG MÁY",
+      description: "Hợp đồng giữa GROVA HOLDINGS và khách hàng; thông tin công trình, cấu hình kỹ thuật, giá trị, thanh toán, nghiệm thu, bảo hành; lưu nháp và in/xuất PDF A4.",
+      category: "Hợp đồng",
+      icon: "📄",
+      file: "./templates/28-hop-dong-cung-cap-khung-thep-grova.html",
+      enabled: true
+    },
+
+    {
       id: "12",
       code: "BG-KT",
       name: "Báo giá khung thép thang máy",
