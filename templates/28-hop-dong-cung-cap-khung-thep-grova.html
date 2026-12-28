@@ -91,6 +91,27 @@ p{margin:2mm 0;text-align:justify}
 }
 @media print{.preview-toggle{display:none!important}.document-area{display:block!important}}
 
+
+/* GROVA premium contract information and value tables */
+.grova-info-table,.grova-price-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:3mm 0 4mm;font-size:10.8pt;break-inside:avoid;page-break-inside:avoid}
+.grova-info-table{border:1px solid #c9d4ce}
+.grova-info-table thead th,.grova-price-table thead th{background:#174d3a;color:#fff;text-align:left;letter-spacing:.25px;font-size:10pt;padding:3mm 3.2mm;border:1px solid #174d3a}
+.grova-info-table tbody th{width:21%;background:#f2f5f2;color:#244b3a;text-align:left;font-weight:700;padding:2.3mm 2.5mm;border:1px solid #d5ded8;vertical-align:middle}
+.grova-info-table tbody td{padding:2mm 2.5mm;border:1px solid #d5ded8;vertical-align:middle;overflow-wrap:anywhere}
+.grova-info-table tbody tr:nth-child(even) td{background:#fcfdfc}
+.grova-info-table .field,.grova-price-table .field{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0;border:0!important;border-bottom:1px dotted #9aa99f!important;background:transparent!important;padding:1mm 0!important}
+.grova-info-table textarea.field{min-height:13mm;resize:vertical}
+.grova-price-table{border:1px solid #c9d4ce;margin-top:3mm}
+.grova-price-table tbody th{width:43%;text-align:left;padding:2.8mm 3mm;background:#f3f6f3;color:#244b3a;border:1px solid #d5ded8;font-weight:600}
+.grova-price-table tbody td{padding:2.4mm 3mm;border:1px solid #d5ded8;background:#fff}
+.grova-price-table .amount{text-align:right}
+.grova-price-table .grand-total th,.grova-price-table .grand-total td{background:#eaf0eb;color:#174d3a;font-weight:700;border-top:1.5px solid #b99a55;border-bottom:1.5px solid #b99a55}
+.grova-price-table .grand-total th{text-transform:uppercase;letter-spacing:.2px}
+.grova-price-table .grand-total .field{font-weight:700;color:#174d3a;font-size:12pt;border-bottom:0!important;text-align:right}
+.grova-price-table .words-row th{background:#faf8f1;color:#66552c}
+.grova-price-table .words-row td{background:#fffdf7}
+.grova-price-table .words-row .field{font-style:italic}
+@media print{.grova-info-table,.grova-price-table{break-inside:avoid;page-break-inside:avoid}.grova-info-table thead,.grova-price-table thead{display:table-header-group}.grova-info-table tr,.grova-price-table tr{break-inside:avoid;page-break-inside:avoid}.grova-info-table tbody th,.grova-price-table tbody th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -137,29 +158,29 @@ p{margin:2mm 0;text-align:justify}
 <p class="clause">1.3. Các hạng mục không được ghi rõ trong báo giá hoặc phụ lục đã xác nhận không thuộc phạm vi cung cấp của Bên B. Hệ thống máy kéo, tủ điện, cabin, cửa tầng, ray dẫn hướng, thiết bị vận hành thang máy và các công tác xây dựng/hoàn thiện không mặc nhiên thuộc hợp đồng này.</p>
 <p class="clause">1.4. Báo giá, bản vẽ kết cấu, bản vẽ được duyệt và phụ lục kỹ thuật được hai bên ký/xác nhận là bộ phận không tách rời của hợp đồng.</p>
 <div class="section-title">ĐIỀU 2. THÔNG TIN CÔNG TRÌNH VÀ YÊU CẦU KỸ THUẬT</div>
-<div class="grid">
-<div class="line">Tên công trình: <input class="field wide" data-k="projectName" placeholder="Tên công trình"></div>
-<div class="line">Địa chỉ: <input class="field wide" data-k="projectAddress" placeholder="Địa chỉ công trình"></div>
-<div class="line">Số tầng / stops: <input class="field short" data-k="stops" placeholder=""></div>
-<div class="line">Tải trọng: <input class="field short" data-k="load" placeholder=" kg"></div>
-<div class="line">Kích thước phủ bì: <input class="field wide" data-k="outerSize" placeholder="Rộng × sâu mm"></div>
-<div class="line">Kích thước thông thủy: <input class="field wide" data-k="clearSize" placeholder="Rộng × sâu mm"></div>
-<div class="line">Pit: <input class="field short" data-k="pit" placeholder=" mm"></div>
-<div class="line">OH: <input class="field short" data-k="oh" placeholder=" mm"></div>
-<div class="line">Vị trí máy: <input class="field wide" data-k="machinePosition" placeholder="Trên khung / phòng máy"></div>
-<div class="line">Màu sơn: <input class="field wide" data-k="paint" placeholder="Theo mẫu duyệt"></div>
-</div>
-<p>Chiều cao từng tầng / thông số bổ sung:</p>
-<textarea class="field blockfield" data-k="floorHeights" placeholder="Ghi chiều cao từng tầng, cao độ và các yêu cầu kỹ thuật khác..."></textarea>
+<table class="grova-info-table">
+<thead><tr><th colspan="4">THÔNG TIN CÔNG TRÌNH &amp; THÔNG SỐ KỸ THUẬT</th></tr></thead>
+<tbody>
+<tr><th>Tên công trình</th><td colspan="3"><input class="field wide" data-k="projectName" placeholder="Tên công trình"></td></tr>
+<tr><th>Địa chỉ</th><td colspan="3"><input class="field wide" data-k="projectAddress" placeholder="Địa chỉ công trình"></td></tr>
+<tr><th>Số tầng / stops</th><td><input class="field short" data-k="stops" placeholder=""></td><th>Tải trọng</th><td><input class="field short" data-k="load" placeholder="kg"></td></tr>
+<tr><th>Kích thước phủ bì</th><td><input class="field wide" data-k="outerSize" placeholder="Rộng × sâu mm"></td><th>Kích thước thông thủy</th><td><input class="field wide" data-k="clearSize" placeholder="Rộng × sâu mm"></td></tr>
+<tr><th>Pit</th><td><input class="field short" data-k="pit" placeholder="mm"></td><th>OH</th><td><input class="field short" data-k="oh" placeholder="mm"></td></tr>
+<tr><th>Vị trí máy</th><td colspan="3"><input class="field wide" data-k="machinePosition" placeholder="Trên khung / phòng máy"></td></tr>
+<tr><th>Màu sơn</th><td colspan="3"><input class="field wide" data-k="paint" placeholder="Theo mẫu duyệt"></td></tr>
+<tr><th>Chiều cao từng tầng / thông số bổ sung</th><td colspan="3"><textarea class="field blockfield" data-k="floorHeights" placeholder="Ghi chiều cao từng tầng, cao độ và các yêu cầu kỹ thuật khác..."></textarea></td></tr>
+</tbody></table>
 <div class="section-title">ĐIỀU 3. GIÁ TRỊ HỢP ĐỒNG</div>
 <p>3.1. Giá trị hợp đồng được xác định theo Báo giá số <input class="field wide" data-k="quoteNo" placeholder="Số báo giá"> ngày <input class="field" data-k="quoteDate" placeholder="//"> đã được hai bên xác nhận và các phụ lục kèm theo.</p>
-<div class="grid">
-<div>Giá trị trước thuế: <input class="field money" data-k="beforeVat" placeholder="VNĐ"></div>
-<div>Thuế VAT: <input class="field short" data-k="vatRate" placeholder="%"></div>
-<div>Tiền thuế: <input class="field money" data-k="vatAmount" placeholder="VNĐ"></div>
-<div><strong>Tổng giá trị: <input class="field money" data-k="total" placeholder="VNĐ"></strong></div>
-</div>
-<p>Bằng chữ: <input class="field xwide" data-k="totalWords" placeholder="Số tiền bằng chữ"></p>
+<table class="grova-price-table">
+<thead><tr><th colspan="2">BẢNG TỔNG HỢP GIÁ TRỊ HỢP ĐỒNG</th></tr></thead>
+<tbody>
+<tr><th>Giá trị trước thuế</th><td class="amount"><input class="field money" data-k="beforeVat" placeholder="VNĐ"></td></tr>
+<tr><th>Thuế VAT (%)</th><td class="amount"><input class="field short" data-k="vatRate" placeholder="%"></td></tr>
+<tr><th>Tiền thuế VAT</th><td class="amount"><input class="field money" data-k="vatAmount" placeholder="VNĐ"></td></tr>
+<tr class="grand-total"><th>TỔNG GIÁ TRỊ HỢP ĐỒNG</th><td class="amount"><input class="field money" data-k="total" placeholder="VNĐ"></td></tr>
+<tr class="words-row"><th>Bằng chữ</th><td><input class="field xwide" data-k="totalWords" placeholder="Số tiền bằng chữ"></td></tr>
+</tbody></table>
 <p class="clause">3.2. Giá hợp đồng áp dụng cho đúng phạm vi, cấu hình, vật tư, khối lượng và điều kiện thi công đã được xác nhận. Các thay đổi hoặc phát sinh ngoài phạm vi được lập báo giá/phụ lục bổ sung trước khi thực hiện.</p>
 <p class="clause">3.3. Trừ khi được ghi rõ trong báo giá, giá hợp đồng không bao gồm các công tác xây dựng, phá dỡ, hoàn thiện kiến trúc, cấp nguồn điện, thiết bị thang máy và các khoản phí khác ngoài phạm vi Bên B đảm nhận.</p>
 <div class="section-title">ĐIỀU 4. TIẾN ĐỘ THỰC HIỆN</div>
