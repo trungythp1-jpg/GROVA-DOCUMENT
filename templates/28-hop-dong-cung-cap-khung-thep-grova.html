@@ -112,14 +112,17 @@ p{margin:2mm 0;text-align:justify}
 .grova-price-table .words-row td{background:#fffdf7}
 .grova-price-table .words-row .field{font-style:italic}
 @media print{.grova-info-table,.grova-price-table{break-inside:avoid;page-break-inside:avoid}.grova-info-table thead,.grova-price-table thead{display:table-header-group}.grova-info-table tr,.grova-price-table tr{break-inside:avoid;page-break-inside:avoid}.grova-info-table tbody th,.grova-price-table tbody th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-.signature-party{display:flex;flex-direction:column;align-items:center}.signature-party>strong:first-child{font-size:11.5pt}.signature-party .sign-role{margin-top:2mm;font-size:11pt}.signature-party .sign-instruction{font-style:italic;font-size:9.5pt;margin-top:1mm}.signature-party .signspace{height:27mm;width:100%}.signature-party>strong:last-child{font-size:11pt}.signature{margin-top:10mm;align-items:start}.signature-party .field{max-width:100%;text-align:center}</style>
+.signature-party{display:flex;flex-direction:column;align-items:center}.signature-party>strong:first-child{font-size:11.5pt}.signature-party .sign-role{margin-top:2mm;font-size:11pt}.signature-party .sign-instruction{font-style:italic;font-size:9.5pt;margin-top:1mm}.signature-party .signspace{height:27mm;width:100%}.signature-party>strong:last-child{font-size:11pt}.signature{margin-top:10mm;align-items:start}.signature-party .field{max-width:100%;text-align:center}
+.back-top-bar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;padding:8px 14px;background:rgba(238,241,238,.96);border-bottom:1px solid #d6ded8;backdrop-filter:blur(8px)}.back-top-bar button{min-width:112px;box-shadow:0 1px 4px #00000012}@media print{.back-top-bar{display:none!important}}
+</style>
 </head>
 <body>
+<div class="back-top-bar"><button type="button" class="secondary" onclick="goBack()">← Quay lại</button></div>
 <div class="workspace"><aside class="control-panel"><div class="panel-title">NHẬP LIỆU HỢP ĐỒNG</div><div class="panel-note">Nhập thông tin tại đây. Bản xem trước bên phải sẽ tự cập nhật.</div><div id="inputGroups"></div></aside>
 <button type="button" class="preview-toggle" onclick="toggleContractPreview()">Xem trước hợp đồng</button>
 <div class="document-area">
 <div class="toolbar">
-<button class="secondary" onclick="goBack()">← Quay lại</button>
+
 <button class="secondary" onclick="loadDraft()">Tải nháp</button>
 <button class="secondary" onclick="saveDraft()">Lưu nháp</button>
 <button class="secondary" onclick="clearDraft()">Xóa nháp</button>
