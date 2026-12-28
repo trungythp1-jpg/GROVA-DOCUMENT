@@ -121,12 +121,24 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
  .document-area.preview-open .sheet{padding:10mm 7mm!important}
 }
 @media print{.preview-toggle{display:none!important}}
+
+/* Always show the contract below the input panel; no hide/show mode */
+.workspace{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important}
+.control-panel{position:relative!important;top:auto!important;width:100%!important;max-height:none!important;overflow:visible!important}
+.document-area{display:block!important;visibility:visible!important;width:100%!important;margin:0!important}
+.document-area .sheet{display:block!important}
+@media(max-width:900px){
+ .workspace{display:flex!important;flex-direction:column!important;gap:12px!important;margin:8px auto 20px!important}
+ .control-panel{width:100%!important;max-height:none!important;overflow:visible!important}
+ .document-area{display:block!important;width:100%!important}
+ .document-area .toolbar{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:center}
+}
 </style>
 </head>
 <body>
 <div class="back-top-bar"><button type="button" class="secondary" onclick="goBack()">← Quay lại</button></div>
 <div class="workspace"><aside class="control-panel"><div class="panel-title">NHẬP LIỆU HỢP ĐỒNG</div><div class="panel-note">Nhập thông tin tại đây. Bản xem trước bên phải sẽ tự cập nhật.</div><div id="inputGroups"></div></aside>
-<button type="button" class="preview-toggle" onclick="toggleContractPreview()">Xem trước hợp đồng</button>
+
 <div class="document-area">
 <div class="toolbar">
 <button class="secondary" onclick="loadDraft()">Tải nháp</button><button class="secondary" onclick="saveDraft()">Lưu nháp</button><button class="secondary" onclick="clearDraft()">Xóa nháp</button><button onclick="if(validateAllPercentages())window.print()">In / Xuất PDF</button></div>
