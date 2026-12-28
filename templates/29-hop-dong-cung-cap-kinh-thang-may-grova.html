@@ -320,6 +320,7 @@ function updatePaymentCalculations(){
    setCalculatedField("pay"+n+"Amount",moneyText(total*rate/100));
  });
  setCalculatedField("payTotalRate",rateSum.toLocaleString("vi-VN",{maximumFractionDigits:2})+"%");
+ syncPreviewValues();
 }
 function toggleContractPreview(){const area=document.querySelector(".document-area");const button=document.querySelector(".preview-toggle");if(!area||!button)return;const open=area.classList.toggle("preview-open");button.textContent=open?"Ẩn bản xem trước":"Đóng bản xem trước";}
 function goBack(){if(window.history.length>1){window.history.back();}else{window.location.href="../index.html";}}
