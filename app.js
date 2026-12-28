@@ -3171,16 +3171,55 @@
     const count = $("#templatePickerCount");
     if (count) count.textContent = `Hiển thị ${filtered.length}/${templates.length} mẫu văn bản`;
     if (!list) return;
-    list.innerHTML = filtered.length ? filtered.map((template) => `
-      <button type="button" class="template-option" data-picker-template-id="${escapeHTML(template.id)}">
-        <span class="template-option-icon">${escapeHTML(template.icon || "📄")}</span>
-        <span class="template-option-content">
-          <b>${escapeHTML(template.name || template.title || "")}</b>
-          <span>${escapeHTML(template.description || template.category || "")}</span>
-        </span>
-        <span class="template-option-arrow" aria-hidden="true">›</span>
-      </button>
-    `).join("") : `<div class="template-picker-empty"><b>Không tìm thấy mẫu phù hợp</b><span>Thử từ khóa khác hoặc chọn “Tất cả danh mục”.</span></div>`;
+    if (!filtered.length) {
+      list.innerHTML = `<div class="template-picker-empty"><b>Không tìm thấy mẫu phù hợp</b><span>Thử từ khóa khác hoặc chọn “Tất cả danh mục”.</span></div>`;
+      return;
+    }
+
+    // Group related documents together while preserving their original order
+    // inside each category. The explicit order puts the normal work flow first.
+    const categoryOrder = [
+      "Hợp đồng", "Báo giá", "Thi công", "Nghiệm thu",
+      "Thanh toán", "Công nợ", "Kế toán", "Nhân sự"
+    ];
+    const groups = new Map();
+    filtered.forEach((template) => {
+      const key = String(template.category || "Khác");
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(template);
+    });
+    const orderedCategories = [...groups.keys()].sort((a, b) => {
+      const ai = categoryOrder.indexOf(a);
+      const bi = categoryOrder.indexOf(b);
+      if (ai < 0 && bi < 0) return a.localeCompare(b, "vi");
+      if (ai < 0) return 1;
+      if (bi < 0) return -1;
+      return ai - bi;
+    });
+
+    list.innerHTML = orderedCategories.map((groupName) => {
+      const items = groups.get(groupName);
+      return `
+        <section class="template-picker-group" aria-label="${escapeHTML(groupName)}">
+          <div class="template-picker-group-heading">
+            <span>${escapeHTML(groupName)}</span>
+            <small>${items.length} mẫu</small>
+          </div>
+          <div class="template-picker-group-items">
+            ${items.map((template) => `
+              <button type="button" class="template-option" data-picker-template-id="${escapeHTML(template.id)}">
+                <span class="template-option-icon">${escapeHTML(template.icon || "📄")}</span>
+                <span class="template-option-content">
+                  <b>${escapeHTML(template.name || template.title || "")}</b>
+                  <span>${escapeHTML(template.description || "")}</span>
+                </span>
+                <span class="template-option-arrow" aria-hidden="true">›</span>
+              </button>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }).join("");
   }
 
   function openTemplatePicker() {
