@@ -67,7 +67,7 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 <button type="button" class="preview-toggle" onclick="toggleContractPreview()">Xem trước hợp đồng</button>
 <div class="document-area">
 <div class="toolbar">
-<button class="secondary" onclick="goBack()">← Quay lại</button><button class="secondary" onclick="loadDraft()">Tải nháp</button><button class="secondary" onclick="saveDraft()">Lưu nháp</button><button class="secondary" onclick="clearDraft()">Xóa nháp</button><button onclick="window.print()">In / Xuất PDF</button></div>
+<button class="secondary" onclick="goBack()">← Quay lại</button><button class="secondary" onclick="loadDraft()">Tải nháp</button><button class="secondary" onclick="saveDraft()">Lưu nháp</button><button class="secondary" onclick="clearDraft()">Xóa nháp</button><button onclick="if(validateAllPercentages())window.print()">In / Xuất PDF</button></div>
 <div class="wrap">
 <section class="sheet">
 <div class="masthead"><img class="masthead-logo" src="../data/grova_logo.png" alt="GROVA"><div class="national"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><span>Độc lập – Tự do – Hạnh phúc</span><i></i></div></div>
@@ -233,6 +233,76 @@ function setCalculatedField(key,value){
  const panel=document.getElementById("panel_"+key);
  if(panel)panel.value=value;
 }
+function numberToVietnameseWords(value){
+ let n=Math.floor(Number(value)||0);
+ if(!Number.isFinite(n)||n<0)return "Không đồng";
+ if(n===0)return "Không đồng";
+ const digits=["không","một","hai","ba","bốn","năm","sáu","bảy","tám","chín"];
+ const scales=["","nghìn","triệu","tỷ","nghìn tỷ","triệu tỷ"];
+ function readGroup(x,forceHundreds){
+   const h=Math.floor(x/100),t=Math.floor((x%100)/10),u=x%10;
+   const out=[];
+   if(h>0||forceHundreds)out.push((h?digits[h]:"không")+" trăm");
+   if(t>1){
+     out.push(digits[t]+" mươi");
+     if(u===1)out.push("mốt");else if(u===5)out.push("lăm");else if(u>0)out.push(digits[u]);
+   }else if(t===1){
+     out.push("mười");
+     if(u===5)out.push("lăm");else if(u>0)out.push(digits[u]);
+   }else if(u>0){
+     if(h>0||forceHundreds)out.push("lẻ");
+     out.push(digits[u]);
+   }
+   return out.join(" ");
+ }
+ const groups=[];
+ while(n>0){groups.unshift(n%1000);n=Math.floor(n/1000);}
+ if(groups.length>scales.length)return "Số tiền vượt giới hạn đọc bằng chữ";
+ const first=groups.findIndex(x=>x>0);
+ const parts=[];
+ for(let i=first;i<groups.length;i++){
+   const group=groups[i];
+   if(group===0)continue;
+   const forceHundreds=i>first&&group<100;
+   parts.push(readGroup(group,forceHundreds)+(scales[groups.length-1-i]?" "+scales[groups.length-1-i]:""));
+ }
+ const words=parts.join(" ").replace(/\s+/g," ").trim();
+ return words.charAt(0).toLocaleUpperCase("vi-VN")+words.slice(1)+" đồng";
+}
+const PERCENT_FIELDS=["vatRate","pay1Rate","pay2Rate","pay3Rate","penaltyRate","penalty"];
+const lastValidPercentValues={};
+function isPercentageField(key){return PERCENT_FIELDS.includes(key);}
+function validatePercentageInput(target){
+ const key=target?.dataset?.k;
+ if(!isPercentageField(key))return true;
+ const value=numericValue(target.value);
+ const panel=document.getElementById("panel_"+key);
+ const reject=(message)=>{
+   target.value=lastValidPercentValues[key]??"";
+   if(panel)panel.value=target.value;
+   alert(message);
+   return false;
+ };
+ if(value<0||value>100)return reject("Tỷ lệ phần trăm phải nằm trong khoảng từ 0% đến 100%. Vui lòng nhập lại.");
+ if(["pay1Rate","pay2Rate","pay3Rate"].includes(key)){
+   const sum=["pay1Rate","pay2Rate","pay3Rate"].reduce((total,name)=>{
+     const current=document.querySelector('[data-k="'+name+'"]');
+     return total+(name===key?value:numericValue(current?.value));
+   },0);
+   if(sum>100)return reject("Tổng tỷ lệ thanh toán đang vượt quá 100%. Vui lòng nhập lại tỷ lệ đợt này.");
+ }
+ lastValidPercentValues[key]=target.value;
+ return true;
+}
+function validateAllPercentages(){
+ for(const key of PERCENT_FIELDS){
+   const el=document.querySelector('[data-k="'+key+'"]');
+   if(el&&!validatePercentageInput(el))return false;
+ }
+ const sum=["pay1Rate","pay2Rate","pay3Rate"].reduce((total,key)=>total+numericValue(document.querySelector('[data-k="'+key+'"]')?.value),0);
+ if(sum>100){alert("Tổng tỷ lệ thanh toán không được vượt quá 100%. Vui lòng điều chỉnh lại.");return false;}
+ return true;
+}
 function updatePaymentCalculations(){
  const beforeVat=numericValue(document.querySelector('[data-k="beforeVat"]')?.value);
  const vatRate=numericValue(document.querySelector('[data-k="vatRate"]')?.value);
@@ -241,6 +311,7 @@ function updatePaymentCalculations(){
  if(document.querySelector('[data-k="beforeVat"]')){
    setCalculatedField("vatAmount",moneyText(vatAmount));
    setCalculatedField("total",moneyText(total));
+   setCalculatedField("totalWords",numberToVietnameseWords(total));
  }
  let rateSum=0;
  [1,2,3].forEach(n=>{
@@ -254,11 +325,25 @@ function toggleContractPreview(){const area=document.querySelector(".document-ar
 function goBack(){if(window.history.length>1){window.history.back();}else{window.location.href="../index.html";}}
 function getData(){const out={};document.querySelectorAll("[data-k]").forEach(el=>out[el.dataset.k]=el.value);return out}
 function setData(data){document.querySelectorAll("[data-k]").forEach(el=>{if(Object.prototype.hasOwnProperty.call(data,el.dataset.k))el.value=data[el.dataset.k]})}
-function saveDraft(){try{localStorage.setItem(KEY,JSON.stringify(getData()));alert("Đã lưu nháp hợp đồng trên thiết bị này.")}catch(e){alert("Không thể lưu nháp trên thiết bị này.")}}
+function saveDraft(){if(!validateAllPercentages())return;try{localStorage.setItem(KEY,JSON.stringify(getData()));alert("Đã lưu nháp hợp đồng trên thiết bị này.")}catch(e){alert("Không thể lưu nháp trên thiết bị này.")}}
 function loadDraft(){try{const raw=localStorage.getItem(KEY);if(!raw){alert("Chưa có nháp hợp đồng trên thiết bị này.");return}setData(JSON.parse(raw));alert("Đã tải nháp hợp đồng.")}catch(e){alert("Không đọc được nháp hợp đồng.")}}
 function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thiết bị này?"))return;localStorage.removeItem(KEY);alert("Đã xóa nháp hợp đồng.")}
 function formatSigningDate(value){if(!value)return "";const parts=value.split("-");if(parts.length!==3)return "";return "ngày "+Number(parts[2])+" tháng "+Number(parts[1])+" năm "+parts[0];}
 function setSigningDateToday(){const el=document.querySelector('[data-k="signDate"]');if(el&&!el.value){const now=new Date();el.value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}updateSigningDatePrint();}
 function updateSigningDatePrint(){const el=document.querySelector('[data-k="signDate"]');const out=document.querySelector("[data-date-print]");if(out)out.textContent=formatSigningDate(el?.value||"");}
-document.addEventListener("DOMContentLoaded",function(){setSigningDateToday();buildInputPanel();syncPreviewValues();updatePaymentCalculations();document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{if(["beforeVat","vatRate","total","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k))updatePaymentCalculations();syncPreviewValues();try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}}));});
+document.addEventListener("DOMContentLoaded",function(){
+ setSigningDateToday();
+ const wordsField=document.querySelector('[data-k="totalWords"]');
+ if(wordsField)wordsField.readOnly=true;
+ PERCENT_FIELDS.forEach(key=>{const el=document.querySelector('[data-k="'+key+'"]');if(el)lastValidPercentValues[key]=el.value||"";});
+ buildInputPanel();
+ syncPreviewValues();
+ updatePaymentCalculations();
+ document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{
+   if(isPercentageField(el.dataset.k)&&!validatePercentageInput(el)){syncPreviewValues();return;}
+   if(["beforeVat","vatRate","total","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k))updatePaymentCalculations();
+   syncPreviewValues();
+   try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}
+ }));
+});
 </script><script src="../js/pwa-pdf-fallback.js"></script></body></html>
