@@ -60,6 +60,27 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 }
 @media print{.preview-toggle{display:none!important}.document-area{display:block!important}}
 
+
+/* GROVA premium contract information and value tables */
+.grova-info-table,.grova-price-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:3mm 0 4mm;font-size:10.8pt;break-inside:avoid;page-break-inside:avoid}
+.grova-info-table{border:1px solid #c9d4ce}
+.grova-info-table thead th,.grova-price-table thead th{background:#174d3a;color:#fff;text-align:left;letter-spacing:.25px;font-size:10pt;padding:3mm 3.2mm;border:1px solid #174d3a}
+.grova-info-table tbody th{width:21%;background:#f2f5f2;color:#244b3a;text-align:left;font-weight:700;padding:2.3mm 2.5mm;border:1px solid #d5ded8;vertical-align:middle}
+.grova-info-table tbody td{padding:2mm 2.5mm;border:1px solid #d5ded8;vertical-align:middle;overflow-wrap:anywhere}
+.grova-info-table tbody tr:nth-child(even) td{background:#fcfdfc}
+.grova-info-table .field,.grova-price-table .field{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0;border:0!important;border-bottom:1px dotted #9aa99f!important;background:transparent!important;padding:1mm 0!important}
+.grova-info-table textarea.field{min-height:13mm;resize:vertical}
+.grova-price-table{border:1px solid #c9d4ce;margin-top:3mm}
+.grova-price-table tbody th{width:43%;text-align:left;padding:2.8mm 3mm;background:#f3f6f3;color:#244b3a;border:1px solid #d5ded8;font-weight:600}
+.grova-price-table tbody td{padding:2.4mm 3mm;border:1px solid #d5ded8;background:#fff}
+.grova-price-table .amount{text-align:right}
+.grova-price-table .grand-total th,.grova-price-table .grand-total td{background:#eaf0eb;color:#174d3a;font-weight:700;border-top:1.5px solid #b99a55;border-bottom:1.5px solid #b99a55}
+.grova-price-table .grand-total th{text-transform:uppercase;letter-spacing:.2px}
+.grova-price-table .grand-total .field{font-weight:700;color:#174d3a;font-size:12pt;border-bottom:0!important;text-align:right}
+.grova-price-table .words-row th{background:#faf8f1;color:#66552c}
+.grova-price-table .words-row td{background:#fffdf7}
+.grova-price-table .words-row .field{font-style:italic}
+@media print{.grova-info-table,.grova-price-table{break-inside:avoid;page-break-inside:avoid}.grova-info-table thead,.grova-price-table thead{display:table-header-group}.grova-info-table tr,.grova-price-table tr{break-inside:avoid;page-break-inside:avoid}.grova-info-table tbody th,.grova-price-table tbody th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -99,15 +120,27 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 <p class="clause">1.2. Hợp đồng này mặc định là hợp đồng cung cấp vật tư. Việc đo đạc hiện trạng, gia công, đóng gói, vận chuyển, bốc xếp, lắp đặt, keo silicone, phụ kiện liên kết và hoàn thiện tại công trình chỉ thuộc trách nhiệm Bên B nếu được ghi rõ trong báo giá/phụ lục.</p>
 <p class="clause">1.3. Kính sử dụng cho thang máy phải đúng chủng loại, cấu tạo, chiều dày, màu sắc, tiêu chuẩn và mục đích sử dụng đã được hai bên duyệt. Không tự ý thay đổi vật liệu hoặc thông số khi chưa có xác nhận bằng văn bản.</p>
 <div class="section-title">ĐIỀU 2. THÔNG TIN CÔNG TRÌNH VÀ QUY CÁCH KÍNH</div>
-<div class="grid"><div class="line">Tên công trình: <input class="field wide" data-k="projectName" placeholder="Tên công trình"></div><div class="line">Địa chỉ: <input class="field wide" data-k="projectAddress" placeholder="Địa chỉ"></div><div class="line">Loại thang / vị trí kính: <input class="field wide" data-k="elevatorType" placeholder="Kính vách / cửa / cabin..."></div><div class="line">Số tầng / số điểm dừng: <input class="field short" data-k="stops" placeholder=""></div><div class="line">Loại kính: <input class="field wide" data-k="glassType" placeholder="Cường lực / dán an toàn..."></div><div class="line">Chiều dày: <input class="field short" data-k="thickness" placeholder="... mm"></div><div class="line">Màu sắc: <input class="field wide" data-k="color" placeholder="Trong / trà / xám..."></div><div class="line">Tiêu chuẩn / chứng từ: <input class="field wide" data-k="standard" placeholder="Theo thỏa thuận"></div></div>
-<p>Danh mục, quy cách và khối lượng kính:</p>
-<table class="items"><thead><tr><th style="width:7%">STT</th><th>Hạng mục / quy cách kính</th><th style="width:13%">ĐVT</th><th style="width:15%">Số lượng</th><th style="width:22%">Đơn giá</th><th style="width:22%">Thành tiền</th></tr></thead><tbody>
-<tr data-glass-row="1"><td align="center">1</td><td><input data-k="item1" placeholder="Mô tả kính, kích thước"></td><td><input data-k="unit1" placeholder="m²/tấm"></td><td><input data-k="qty1" placeholder=""></td><td><input data-k="price1" placeholder=""></td><td><input data-k="amount1" placeholder=""></td></tr>
+<table class="grova-info-table">
+<thead><tr><th colspan="4">THÔNG TIN CÔNG TRÌNH &amp; QUY CÁCH KÍNH</th></tr></thead>
+<tbody>
+<tr><th>Tên công trình</th><td colspan="3"><input class="field wide" data-k="projectName" placeholder="Tên công trình"></td></tr>
+<tr><th>Địa chỉ</th><td colspan="3"><input class="field wide" data-k="projectAddress" placeholder="Địa chỉ"></td></tr>
+<tr><th>Loại thang / vị trí kính</th><td colspan="3"><input class="field wide" data-k="elevatorType" placeholder="Kính vách / cửa / cabin..."></td></tr>
+<tr><th>Số tầng / số điểm dừng</th><td><input class="field short" data-k="stops" placeholder=""></td><th>Chiều dày kính</th><td><input class="field short" data-k="thickness" placeholder="mm"></td></tr>
+<tr><th>Loại kính</th><td colspan="3"><input class="field wide" data-k="glassType" placeholder="Cường lực / dán an toàn..."></td></tr>
+<tr><th>Màu sắc</th><td colspan="3"><input class="field wide" data-k="color" placeholder="Trong / trà / xám..."></td></tr>
+<tr><th>Tiêu chuẩn / chứng từ</th><td colspan="3"><input class="field wide" data-k="standard" placeholder="Theo thỏa thuận"></td></tr>
 </tbody></table>
-<p class="note">Nếu có nhiều chủng loại hoặc kích thước, lập bảng khối lượng/phụ lục riêng và ký xác nhận. Kích thước cắt kính cần được đo, duyệt và xác nhận trước khi gia công.</p>
 <div class="section-title">ĐIỀU 3. GIÁ TRỊ HỢP ĐỒNG</div>
-<div class="grid"><div>Giá trị trước thuế: <input class="field money" data-k="beforeVat" placeholder="VNĐ"></div><div>Thuế VAT: <input class="field short" data-k="vatRate" placeholder="...%"></div><div>Tiền thuế: <input class="field money" data-k="vatAmount" placeholder="VNĐ"></div><div><strong>Tổng giá trị: <input class="field money" data-k="total" placeholder="VNĐ"></strong></div></div>
-<p>Bằng chữ: <input class="field xwide" data-k="totalWords" placeholder="Số tiền bằng chữ"></p>
+<table class="grova-price-table">
+<thead><tr><th colspan="2">BẢNG TỔNG HỢP GIÁ TRỊ HỢP ĐỒNG</th></tr></thead>
+<tbody>
+<tr><th>Giá trị trước thuế</th><td class="amount"><input class="field money" data-k="beforeVat" placeholder="VNĐ"></td></tr>
+<tr><th>Thuế VAT (%)</th><td class="amount"><input class="field short" data-k="vatRate" placeholder="...%"></td></tr>
+<tr><th>Tiền thuế VAT</th><td class="amount"><input class="field money" data-k="vatAmount" placeholder="VNĐ"></td></tr>
+<tr class="grand-total"><th>TỔNG GIÁ TRỊ HỢP ĐỒNG</th><td class="amount"><input class="field money" data-k="total" placeholder="VNĐ"></td></tr>
+<tr class="words-row"><th>Bằng chữ</th><td><input class="field xwide" data-k="totalWords" placeholder="Số tiền bằng chữ"></td></tr>
+</tbody></table>
 <p class="clause">3.1. Giá trị hợp đồng căn cứ báo giá và phụ lục khối lượng được hai bên xác nhận. Giá đã bao gồm những chi phí nào phải được ghi rõ; các khoản chưa ghi rõ không mặc nhiên được hiểu là đã bao gồm.</p>
 <p class="clause">3.2. Thay đổi chủng loại, chiều dày, màu sắc, kích thước, số lượng hoặc phạm vi giao hàng có thể làm thay đổi giá và tiến độ; chỉ thực hiện sau khi hai bên xác nhận phần điều chỉnh.</p>
 <div class="section-title">ĐIỀU 4. TIẾN ĐỘ VÀ GIAO NHẬN</div>
