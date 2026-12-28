@@ -61,6 +61,15 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 @media print{.preview-toggle{display:none!important}.document-area{display:block!important}}
 
 
+/* Glass quantity schedule: visible full grid in print and preview */
+.glass-items{width:100%;border-collapse:collapse;table-layout:fixed;margin:3mm 0 4mm;font-size:10pt;border:1px solid #c9d4ce}
+.glass-items th{background:#174d3a;color:#fff;text-align:center;font-weight:700;padding:2.2mm 1.2mm;border:1px solid #174d3a;vertical-align:middle}
+.glass-items td{padding:2.2mm 1.2mm;border:1px solid #c9d4ce;vertical-align:middle;overflow-wrap:anywhere}
+.glass-items tbody tr:nth-child(even){background:#f5f8f5}
+.glass-items td:first-child{text-align:center;width:7%}
+.glass-items td input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;border:0!important;background:transparent!important;padding:1mm .5mm!important;margin:0;text-align:inherit;font:inherit;color:inherit}
+.glass-items td:nth-child(4),.glass-items td:nth-child(5),.glass-items td:nth-child(6){text-align:right}
+@media print{.glass-items{break-inside:avoid;page-break-inside:avoid}.glass-items tr{break-inside:avoid;page-break-inside:avoid}}
 /* GROVA premium contract information and value tables */
 .grova-info-table,.grova-price-table{width:100%;border-collapse:collapse;table-layout:fixed;margin:3mm 0 4mm;font-size:10.8pt;break-inside:avoid;page-break-inside:avoid}
 .grova-info-table{border:1px solid #c9d4ce}
@@ -442,7 +451,7 @@ document.addEventListener("DOMContentLoaded",function(){
  updatePaymentCalculations();
  document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{
    if(isPercentageField(el.dataset.k)&&!validatePercentageInput(el)){syncPreviewValues();return;}
-   if(["vatRate","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k)||/^(qty|price)\\d+$/.test(el.dataset.k))updatePaymentCalculations();
+   if(["vatRate","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k)||/^(qty|price)\d+$/.test(el.dataset.k))updatePaymentCalculations();
    syncPreviewValues();
    try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}
  }));
