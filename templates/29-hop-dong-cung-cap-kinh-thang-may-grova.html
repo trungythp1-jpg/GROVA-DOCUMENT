@@ -259,7 +259,7 @@ function buildInputPanel(){
  const renderedGroups=new Set();const renderedKeys=new Set();
  orderedGroups.forEach(([title,keys])=>{
    if(renderedGroups.has(title))return;renderedGroups.add(title);
-   if(title==="Danh mục / khối lượng kính"){keys=Array.from(document.querySelectorAll(".items [data-k]")).map(el=>el.dataset.k).filter(key=>/^(item|unit|qty|price|amount)\\d+$/.test(key));}
+   if(title==="Danh mục / khối lượng kính"){keys=Array.from(document.querySelectorAll(".items [data-k]")).map(el=>el.dataset.k).filter(key=>/^(item|unit|qty|price|amount)\d+$/.test(key));}
    const present=keys.filter(key=>{if(renderedKeys.has(key)||!document.querySelector('[data-k="'+key+'"]'))return false;renderedKeys.add(key);return true;});
    if(!present.length)return;
    const section=document.createElement("details");section.className="input-section";if(title==="Thông tin hợp đồng")section.open=true;const heading=document.createElement("summary");heading.className="input-group-title";heading.textContent=title;section.appendChild(heading);root.appendChild(section);
