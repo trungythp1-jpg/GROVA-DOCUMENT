@@ -299,7 +299,7 @@ function addGlassItem(){
  const next=Math.max(0,...Array.from(tbody.querySelectorAll("[data-glass-row]")).map(row=>Number(row.dataset.glassRow)||0))+1;
  const tr=document.createElement("tr");tr.dataset.glassRow=String(next);
  const cells=[["item","Mô tả hạng mục kính"],["unit","m²/tấm"],["qty",""],["price",""],["amount",""]];
- tr.innerHTML='<td align="center">'+next+'</td>'+cells.map(([name,ph])=>'<td><input data-k="'+name+next+'" placeholder="'+ph+'"></td>').join("");
+ tr.innerHTML='<td align="center">'+next+'</td>'+cells.map(([name,ph])=>'<td><input data-k="'+name+next+'" placeholder="'+ph+'" '+(name==="amount"?'readonly aria-readonly="true"':"")+'></td>').join("");
  tbody.appendChild(tr);
  const root=document.getElementById("inputGroups");
  if(root){buildInputPanel();}
@@ -449,11 +449,13 @@ document.addEventListener("DOMContentLoaded",function(){
  buildInputPanel();
  syncPreviewValues();
  updatePaymentCalculations();
- document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{
+ document.addEventListener("input",event=>{
+   const el=event.target?.closest?.("[data-k]");
+   if(!el)return;
    if(isPercentageField(el.dataset.k)&&!validatePercentageInput(el)){syncPreviewValues();return;}
    if(["vatRate","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k)||/^(qty|price)\d+$/.test(el.dataset.k))updatePaymentCalculations();
    syncPreviewValues();
    try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}
- }));
+ });
 });
 </script><script src="../js/pwa-pdf-fallback.js"></script></body></html>
