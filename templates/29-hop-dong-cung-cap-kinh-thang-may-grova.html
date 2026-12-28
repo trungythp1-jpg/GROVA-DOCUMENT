@@ -83,6 +83,22 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 @media print{.grova-info-table,.grova-price-table{break-inside:avoid;page-break-inside:avoid}.grova-info-table thead,.grova-price-table thead{display:table-header-group}.grova-info-table tr,.grova-price-table tr{break-inside:avoid;page-break-inside:avoid}.grova-info-table tbody th,.grova-price-table tbody th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 .back-top-bar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;padding:8px 14px;background:rgba(238,241,238,.96);border-bottom:1px solid #d6ded8;backdrop-filter:blur(8px)}.back-top-bar button{min-width:112px;box-shadow:0 1px 4px #00000012}@media print{.back-top-bar{display:none!important}}
+
+/* Compact accordion input panel */
+.control-panel{padding:11px;top:8px;max-height:calc(100vh - 16px)}
+.panel-title{font-size:14px;margin-bottom:3px}.panel-note{font-size:11px;margin-bottom:8px}
+.input-section{border-top:1px solid #e2e8e3;margin:0}
+.input-section summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 3px;color:var(--green);font:700 12px Arial,sans-serif}
+.input-section summary::-webkit-details-marker{display:none}
+.input-section summary:after{content:"+";font-size:17px;line-height:1;color:#9a8146}
+.input-section[open] summary:after{content:"−"}
+.input-section[open] summary{border-bottom:1px solid #edf0ed;margin-bottom:8px}
+.input-row{display:grid;grid-template-columns:minmax(92px,38%) minmax(0,1fr);align-items:center;gap:7px;margin:0 0 7px}
+.input-row label{font-size:11px;line-height:1.25;margin:0}
+.input-row input,.input-row textarea{min-height:32px;padding:6px 7px;font-size:13px;border-radius:6px}
+.input-row textarea{min-height:48px}
+.add-glass-item{margin:8px 0;padding:8px;font-size:12px}
+@media(max-width:900px){.control-panel{padding:10px;max-height:44vh;overflow:auto}.input-row{grid-template-columns:minmax(88px,34%) minmax(0,1fr)}.input-section summary{padding:8px 2px}}
 </style>
 </head>
 <body>
@@ -212,7 +228,7 @@ function buildInputPanel(){
    if(title==="Danh mục / khối lượng kính"){keys=Array.from(document.querySelectorAll(".items [data-k]")).map(el=>el.dataset.k);}
    const present=keys.filter(key=>{if(renderedKeys.has(key)||!document.querySelector('[data-k="'+key+'"]'))return false;renderedKeys.add(key);return true;});
    if(!present.length)return;
-   const heading=document.createElement("div");heading.className="input-group-title";heading.textContent=title;root.appendChild(heading);
+   const section=document.createElement("details");section.className="input-section";if(title==="Thông tin hợp đồng")section.open=true;const heading=document.createElement("summary");heading.className="input-group-title";heading.textContent=title;section.appendChild(heading);root.appendChild(section);
    present.forEach(key=>{
      const target=document.querySelector('[data-k="'+key+'"]');
      const row=document.createElement("div");row.className="input-row";
@@ -220,10 +236,10 @@ function buildInputPanel(){
      const control=document.createElement(target.tagName==="TEXTAREA"?"textarea":"input");
      control.id="panel_"+key;control.type=(target.type==="date"?"date":target.type==="number"?"number":"text");control.value=target.value||"";if(target.readOnly)control.readOnly=true;
      control.addEventListener("input",()=>{target.value=control.value;target.dispatchEvent(new Event("input",{bubbles:true}));});
-     row.append(label,control);root.appendChild(row);
+     row.append(label,control);section.appendChild(row);
    });
  });
- if(document.querySelector(".items tbody")){const addBtn=document.createElement("button");addBtn.type="button";addBtn.className="secondary add-glass-item";addBtn.textContent="+ Thêm hạng mục kính";addBtn.onclick=addGlassItem;root.appendChild(addBtn);}
+ if(document.querySelector(".items tbody")){const addBtn=document.createElement("button");addBtn.type="button";addBtn.className="secondary add-glass-item";addBtn.textContent="+ Thêm hạng mục kính";addBtn.onclick=addGlassItem;const itemSection=Array.from(root.querySelectorAll(".input-section")).find(section=>section.querySelector("summary")?.textContent==="Danh mục / khối lượng kính");(itemSection||root).appendChild(addBtn);}
  document.querySelectorAll("[data-k]").forEach(target=>{
    target.addEventListener("input",()=>{const panel=document.getElementById("panel_"+target.dataset.k);if(panel&&panel.value!==target.value)panel.value=target.value;if(target.dataset.k==="signDate")updateSigningDatePrint();});
  });
