@@ -81,14 +81,17 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 .grova-price-table .words-row td{background:#fffdf7}
 .grova-price-table .words-row .field{font-style:italic}
 @media print{.grova-info-table,.grova-price-table{break-inside:avoid;page-break-inside:avoid}.grova-info-table thead,.grova-price-table thead{display:table-header-group}.grova-info-table tr,.grova-price-table tr{break-inside:avoid;page-break-inside:avoid}.grova-info-table tbody th,.grova-price-table tbody th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.back-top-bar{position:sticky;top:0;z-index:1000;display:flex;align-items:center;padding:8px 14px;background:rgba(238,241,238,.96);border-bottom:1px solid #d6ded8;backdrop-filter:blur(8px)}.back-top-bar button{min-width:112px;box-shadow:0 1px 4px #00000012}@media print{.back-top-bar{display:none!important}}
 </style>
 </head>
 <body>
+<div class="back-top-bar"><button type="button" class="secondary" onclick="goBack()">← Quay lại</button></div>
 <div class="workspace"><aside class="control-panel"><div class="panel-title">NHẬP LIỆU HỢP ĐỒNG</div><div class="panel-note">Nhập thông tin tại đây. Bản xem trước bên phải sẽ tự cập nhật.</div><div id="inputGroups"></div></aside>
 <button type="button" class="preview-toggle" onclick="toggleContractPreview()">Xem trước hợp đồng</button>
 <div class="document-area">
 <div class="toolbar">
-<button class="secondary" onclick="goBack()">← Quay lại</button><button class="secondary" onclick="loadDraft()">Tải nháp</button><button class="secondary" onclick="saveDraft()">Lưu nháp</button><button class="secondary" onclick="clearDraft()">Xóa nháp</button><button onclick="if(validateAllPercentages())window.print()">In / Xuất PDF</button></div>
+<button class="secondary" onclick="loadDraft()">Tải nháp</button><button class="secondary" onclick="saveDraft()">Lưu nháp</button><button class="secondary" onclick="clearDraft()">Xóa nháp</button><button onclick="if(validateAllPercentages())window.print()">In / Xuất PDF</button></div>
 <div class="wrap">
 <section class="sheet">
 <div class="masthead"><img class="masthead-logo" src="../data/grova_logo.png" alt="GROVA"><div class="national"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><span>Độc lập – Tự do – Hạnh phúc</span><i></i></div></div>
