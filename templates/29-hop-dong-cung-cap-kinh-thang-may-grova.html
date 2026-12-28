@@ -142,6 +142,18 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
  .document-area{display:block!important;width:100%!important}
  .document-area .toolbar{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:center}
 }
+/* Final print override: never print editor/navigation controls */
+@media print{
+  .toolbar,
+  .back-top-bar,
+  .control-panel,
+  .panel-title,
+  .panel-note,
+  #inputGroups{display:none!important;visibility:hidden!important}
+  .workspace{display:block!important;margin:0!important;padding:0!important;max-width:none!important}
+  .document-area{display:block!important;width:100%!important}
+  .wrap{display:block!important}
+}
 </style>
 </head>
 <body>
