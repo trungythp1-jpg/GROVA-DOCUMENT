@@ -219,19 +219,36 @@ function syncPreviewValues(){
  });
 }
 function moneyText(value){return Math.round(value||0).toLocaleString("vi-VN");}
+function numericValue(value){
+ const raw=String(value??"").trim().replace(/%/g,"").replace(/\s/g,"");
+ if(!raw)return 0;
+ const normalized=raw.includes(",")&&!raw.includes(".")?raw.replace(",","."):raw.replace(/\./g,"").replace(",",".");
+ const n=Number(normalized);
+ return Number.isFinite(n)?n:0;
+}
+function setCalculatedField(key,value){
+ const target=document.querySelector('[data-k="'+key+'"]');
+ if(!target)return;
+ target.value=value;
+ const panel=document.getElementById("panel_"+key);
+ if(panel)panel.value=value;
+}
 function updatePaymentCalculations(){
- const totalEl=document.querySelector('[data-k="total"]');
- const total=Number(String(totalEl?.value||"").replace(/[^0-9.-]/g,""))||0;
+ const beforeVat=numericValue(document.querySelector('[data-k="beforeVat"]')?.value);
+ const vatRate=numericValue(document.querySelector('[data-k="vatRate"]')?.value);
+ const vatAmount=beforeVat*vatRate/100;
+ const total=beforeVat+vatAmount;
+ if(document.querySelector('[data-k="beforeVat"]')){
+   setCalculatedField("vatAmount",moneyText(vatAmount));
+   setCalculatedField("total",moneyText(total));
+ }
  let rateSum=0;
  [1,2,3].forEach(n=>{
-   const rateEl=document.querySelector('[data-k="pay'+n+'Rate"]');
-   const amountEl=document.querySelector('[data-k="pay'+n+'Amount"]');
-   const rate=Number(String(rateEl?.value||"").replace(",", "."))||0;
+   const rate=numericValue(document.querySelector('[data-k="pay'+n+'Rate"]')?.value);
    rateSum+=rate;
-   if(amountEl){amountEl.value=moneyText(total*rate/100);const panel=document.getElementById("panel_pay"+n+"Amount");if(panel)panel.value=amountEl.value;}
+   setCalculatedField("pay"+n+"Amount",moneyText(total*rate/100));
  });
- const sumEl=document.querySelector('[data-k="payTotalRate"]');
- if(sumEl){sumEl.value=rateSum.toLocaleString("vi-VN",{maximumFractionDigits:2})+"%";const panel=document.getElementById("panel_payTotalRate");if(panel)panel.value=sumEl.value;}
+ setCalculatedField("payTotalRate",rateSum.toLocaleString("vi-VN",{maximumFractionDigits:2})+"%");
 }
 function toggleContractPreview(){const area=document.querySelector(".document-area");const button=document.querySelector(".preview-toggle");if(!area||!button)return;const open=area.classList.toggle("preview-open");button.textContent=open?"Ẩn bản xem trước":"Đóng bản xem trước";}
 function goBack(){if(window.history.length>1){window.history.back();}else{window.location.href="../index.html";}}
@@ -243,5 +260,5 @@ function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thi�
 function formatSigningDate(value){if(!value)return "";const parts=value.split("-");if(parts.length!==3)return "";return "ngày "+Number(parts[2])+" tháng "+Number(parts[1])+" năm "+parts[0];}
 function setSigningDateToday(){const el=document.querySelector('[data-k="signDate"]');if(el&&!el.value){const now=new Date();el.value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}updateSigningDatePrint();}
 function updateSigningDatePrint(){const el=document.querySelector('[data-k="signDate"]');const out=document.querySelector("[data-date-print]");if(out)out.textContent=formatSigningDate(el?.value||"");}
-document.addEventListener("DOMContentLoaded",function(){setSigningDateToday();buildInputPanel();syncPreviewValues();updatePaymentCalculations();document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{if(["total","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k))updatePaymentCalculations();syncPreviewValues();try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}}));});
+document.addEventListener("DOMContentLoaded",function(){setSigningDateToday();buildInputPanel();syncPreviewValues();updatePaymentCalculations();document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{if(["beforeVat","vatRate","total","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k))updatePaymentCalculations();syncPreviewValues();try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}}));});
 </script><script src="../js/pwa-pdf-fallback.js"></script></body></html>
