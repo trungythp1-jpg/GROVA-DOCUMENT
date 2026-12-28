@@ -184,6 +184,11 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 <tr><th>Màu sắc</th><td colspan="3"><input class="field wide" data-k="color" placeholder="Trong / trà / xám..."></td></tr>
 <tr><th>Tiêu chuẩn / chứng từ</th><td colspan="3"><input class="field wide" data-k="standard" placeholder="Theo thỏa thuận"></td></tr>
 </tbody></table>
+<div class="section-title">DANH MỤC / KHỐI LƯỢNG KÍNH</div>
+<table class="glass-items">
+<thead><tr><th>STT</th><th>Hạng mục kính / quy cách</th><th>ĐVT</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead>
+<tbody><tr data-glass-row="1"><td align="center">1</td><td><input data-k="item1" placeholder="Mô tả hạng mục kính"></td><td><input data-k="unit1" placeholder="m²/tấm"></td><td><input data-k="qty1" placeholder=""></td><td><input data-k="price1" placeholder=""></td><td><input data-k="amount1" placeholder=""></td></tr></tbody>
+</table>
 <div class="section-title">ĐIỀU 3. GIÁ TRỊ HỢP ĐỒNG</div>
 <table class="grova-price-table">
 <thead><tr><th colspan="2">BẢNG TỔNG HỢP GIÁ TRỊ HỢP ĐỒNG</th></tr></thead>
@@ -259,7 +264,7 @@ function buildInputPanel(){
  const renderedGroups=new Set();const renderedKeys=new Set();
  orderedGroups.forEach(([title,keys])=>{
    if(renderedGroups.has(title))return;renderedGroups.add(title);
-   if(title==="Danh mục / khối lượng kính"){keys=Array.from(document.querySelectorAll(".items [data-k]")).map(el=>el.dataset.k).filter(key=>/^(item|unit|qty|price|amount)\d+$/.test(key));}
+   if(title==="Danh mục / khối lượng kính"){keys=Array.from(document.querySelectorAll(".glass-items [data-k]")).map(el=>el.dataset.k).filter(key=>/^(item|unit|qty|price|amount)\d+$/.test(key));}
    const present=keys.filter(key=>{if(renderedKeys.has(key)||!document.querySelector('[data-k="'+key+'"]'))return false;renderedKeys.add(key);return true;});
    if(!present.length)return;
    const section=document.createElement("details");section.className="input-section";if(title==="Thông tin hợp đồng")section.open=true;const heading=document.createElement("summary");heading.className="input-group-title";heading.textContent=title;section.appendChild(heading);root.appendChild(section);
@@ -273,7 +278,7 @@ function buildInputPanel(){
      row.append(label,control);section.appendChild(row);
    });
  });
- if(document.querySelector(".items tbody")){const addBtn=document.createElement("button");addBtn.type="button";addBtn.className="secondary add-glass-item";addBtn.textContent="+ Thêm hạng mục kính";addBtn.onclick=addGlassItem;const itemSection=Array.from(root.querySelectorAll(".input-section")).find(section=>section.querySelector("summary")?.textContent==="Danh mục / khối lượng kính");(itemSection||root).appendChild(addBtn);}
+ if(document.querySelector(".glass-items tbody")){const addBtn=document.createElement("button");addBtn.type="button";addBtn.className="secondary add-glass-item";addBtn.textContent="+ Thêm hạng mục kính";addBtn.onclick=addGlassItem;const itemSection=Array.from(root.querySelectorAll(".input-section")).find(section=>section.querySelector("summary")?.textContent==="Danh mục / khối lượng kính");(itemSection||root).appendChild(addBtn);}
  document.querySelectorAll("[data-k]").forEach(target=>{
    target.addEventListener("input",()=>{const panel=document.getElementById("panel_"+target.dataset.k);if(panel&&panel.value!==target.value)panel.value=target.value;if(target.dataset.k==="signDate")updateSigningDatePrint();});
  });
@@ -284,7 +289,7 @@ function addGlassItem(){
  const tbody=document.querySelector(".items tbody");if(!tbody)return;
  const next=Math.max(0,...Array.from(tbody.querySelectorAll("[data-glass-row]")).map(row=>Number(row.dataset.glassRow)||0))+1;
  const tr=document.createElement("tr");tr.dataset.glassRow=String(next);
- const cells=[["item","Mô tả kính, kích thước"],["unit","m²/tấm"],["qty",""],["price",""],["amount",""]];
+ const cells=[["item","Mô tả hạng mục kính"],["unit","m²/tấm"],["qty",""],["price",""],["amount",""]];
  tr.innerHTML='<td align="center">'+next+'</td>'+cells.map(([name,ph])=>'<td><input data-k="'+name+next+'" placeholder="'+ph+'"></td>').join("");
  tbody.appendChild(tr);
  const root=document.getElementById("inputGroups");
