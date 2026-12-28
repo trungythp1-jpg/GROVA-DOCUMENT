@@ -187,13 +187,13 @@ p{margin:2mm 0;text-align:justify}.party{margin:4mm 0}.section-title{font-weight
 <div class="section-title">DANH MỤC / KHỐI LƯỢNG KÍNH</div>
 <table class="glass-items">
 <thead><tr><th>STT</th><th>Hạng mục kính / quy cách</th><th>ĐVT</th><th>Số lượng</th><th>Đơn giá</th><th>Thành tiền</th></tr></thead>
-<tbody><tr data-glass-row="1"><td align="center">1</td><td><input data-k="item1" placeholder="Mô tả hạng mục kính"></td><td><input data-k="unit1" placeholder="m²/tấm"></td><td><input data-k="qty1" placeholder=""></td><td><input data-k="price1" placeholder=""></td><td><input data-k="amount1" placeholder=""></td></tr></tbody>
+<tbody><tr data-glass-row="1"><td align="center">1</td><td><input data-k="item1" placeholder="Mô tả hạng mục kính"></td><td><input data-k="unit1" placeholder="m²/tấm"></td><td><input data-k="qty1" placeholder=""></td><td><input data-k="price1" placeholder=""></td><td><input data-k="amount1" placeholder="" readonly aria-readonly="true"></td></tr></tbody>
 </table>
 <div class="section-title">ĐIỀU 3. GIÁ TRỊ HỢP ĐỒNG</div>
 <table class="grova-price-table">
 <thead><tr><th colspan="2">BẢNG TỔNG HỢP GIÁ TRỊ HỢP ĐỒNG</th></tr></thead>
 <tbody>
-<tr><th>Giá trị trước thuế</th><td class="amount"><input class="field money" data-k="beforeVat" placeholder="VNĐ"></td></tr>
+<tr><th>Giá trị trước thuế</th><td class="amount"><input class="field money" data-k="beforeVat" placeholder="Tự động tính từ danh mục kính" readonly aria-readonly="true"></td></tr>
 <tr><th>Thuế VAT (%)</th><td class="amount"><input class="field short" data-k="vatRate" placeholder="...%"></td></tr>
 <tr><th>Tiền thuế VAT</th><td class="amount"><input class="field money" data-k="vatAmount" placeholder="VNĐ"></td></tr>
 <tr class="grand-total"><th>TỔNG GIÁ TRỊ HỢP ĐỒNG</th><td class="amount"><input class="field money" data-k="total" placeholder="VNĐ"></td></tr>
@@ -286,7 +286,7 @@ function buildInputPanel(){
 
 
 function addGlassItem(){
- const tbody=document.querySelector(".items tbody");if(!tbody)return;
+ const tbody=document.querySelector(".glass-items tbody");if(!tbody)return;
  const next=Math.max(0,...Array.from(tbody.querySelectorAll("[data-glass-row]")).map(row=>Number(row.dataset.glassRow)||0))+1;
  const tr=document.createElement("tr");tr.dataset.glassRow=String(next);
  const cells=[["item","Mô tả hạng mục kính"],["unit","m²/tấm"],["qty",""],["price",""],["amount",""]];
@@ -395,7 +395,16 @@ function validateAllPercentages(){
  return true;
 }
 function updatePaymentCalculations(){
- const beforeVat=numericValue(document.querySelector('[data-k="beforeVat"]')?.value);
+ let beforeVat=0;
+ document.querySelectorAll(".glass-items [data-glass-row]").forEach(row=>{
+   const n=row.dataset.glassRow;
+   const qty=numericValue(row.querySelector('[data-k="qty'+n+'"]')?.value);
+   const price=numericValue(row.querySelector('[data-k="price'+n+'"]')?.value);
+   const amount=qty*price;
+   setCalculatedField("amount"+n,qty&&price?moneyText(amount):"");
+   beforeVat+=amount;
+ });
+ setCalculatedField("beforeVat",beforeVat?moneyText(beforeVat):"");
  const vatRate=numericValue(document.querySelector('[data-k="vatRate"]')?.value);
  const vatAmount=beforeVat*vatRate/100;
  const total=beforeVat+vatAmount;
@@ -433,7 +442,7 @@ document.addEventListener("DOMContentLoaded",function(){
  updatePaymentCalculations();
  document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{
    if(isPercentageField(el.dataset.k)&&!validatePercentageInput(el)){syncPreviewValues();return;}
-   if(["beforeVat","vatRate","total","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k))updatePaymentCalculations();
+   if(["vatRate","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k)||/^(qty|price)\\d+$/.test(el.dataset.k))updatePaymentCalculations();
    syncPreviewValues();
    try{localStorage.setItem(KEY,JSON.stringify(getData()));}catch(e){}
  }));
