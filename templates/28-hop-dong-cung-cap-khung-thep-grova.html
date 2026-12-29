@@ -247,6 +247,23 @@ p{margin:2mm 0;text-align:justify}
 .party-card .field::placeholder{font-weight:700!important;text-transform:uppercase!important}
 .signature-party [data-k="aSignName"]{font-weight:700!important;text-transform:uppercase!important;border:0!important;text-align:center}
 
+
+/* Print refinement: stronger official header and more compact tables */
+@media print{
+ .national strong{font-size:14pt!important;line-height:1.2}
+ .national span{font-size:14pt!important;margin-top:2px}
+ .company strong{font-size:14pt!important;line-height:1.2}
+ .company small{font-size:8.5pt!important}
+ .grova-info-table,.grova-price-table{font-size:10pt!important;margin:2mm 0 2.5mm!important}
+ .grova-info-table thead th,.grova-price-table thead th{font-size:9.5pt!important;padding:2mm 2.2mm!important}
+ .grova-info-table tbody th{padding:1.5mm 2mm!important}
+ .grova-info-table tbody td{padding:1.3mm 2mm!important}
+ .grova-price-table tbody th{padding:1.7mm 2mm!important}
+ .grova-price-table tbody td{padding:1.5mm 2mm!important}
+ .signature{margin-top:7mm!important;gap:8mm!important}
+ .signspace{height:20mm!important}
+}
+
 </style>
 </head>
 <body>
