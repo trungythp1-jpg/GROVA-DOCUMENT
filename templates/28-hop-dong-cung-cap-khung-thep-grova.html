@@ -180,6 +180,9 @@ p{margin:2mm 0;text-align:justify}
   .field{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
   .grova-info-table td,.grova-info-table th,.grova-price-table td,.grova-price-table th{word-break:normal!important;overflow-wrap:normal!important}
 }
+/* Keep section headings attached to their following tables in print */
+.section-table-group{break-inside:avoid!important;page-break-inside:avoid!important}
+.section-table-group>.section-title{break-after:avoid!important;page-break-after:avoid!important}
 </style>
 </head>
 <body>
@@ -226,7 +229,7 @@ p{margin:2mm 0;text-align:justify}
 <p class="clause">1.2. Phạm vi công việc bao gồm các cấu kiện cột, đà ngang, đà treo móc, bản mã, chi tiết liên kết, vật tư liên kết, công tác gia công, sơn hoàn thiện, vận chuyển và nhân công lắp đặt trong phạm vi được liệt kê tại báo giá/phụ lục.</p>
 <p class="clause">1.3. Các hạng mục không được ghi rõ trong báo giá hoặc phụ lục đã xác nhận không thuộc phạm vi cung cấp của Bên B. Hệ thống máy kéo, tủ điện, cabin, cửa tầng, ray dẫn hướng, thiết bị vận hành thang máy và các công tác xây dựng/hoàn thiện không mặc nhiên thuộc hợp đồng này.</p>
 <p class="clause">1.4. Báo giá, bản vẽ kết cấu, bản vẽ được duyệt và phụ lục kỹ thuật được hai bên ký/xác nhận là bộ phận không tách rời của hợp đồng.</p>
-<div class="section-title">ĐIỀU 2. THÔNG TIN CÔNG TRÌNH VÀ YÊU CẦU KỸ THUẬT</div>
+<div class="section-table-group"><div class="section-title">ĐIỀU 2. THÔNG TIN CÔNG TRÌNH VÀ YÊU CẦU KỸ THUẬT</div>
 <table class="grova-info-table">
 <thead><tr><th colspan="4">THÔNG TIN CÔNG TRÌNH &amp; THÔNG SỐ KỸ THUẬT</th></tr></thead>
 <tbody>
@@ -238,7 +241,7 @@ p{margin:2mm 0;text-align:justify}
 <tr><th>Vị trí máy</th><td colspan="3"><input class="field wide" data-k="machinePosition" placeholder="Trên khung / phòng máy"></td></tr>
 <tr><th>Màu sơn</th><td colspan="3"><input class="field wide" data-k="paint" placeholder="Theo mẫu duyệt"></td></tr>
 <tr><th>Chiều cao từng tầng / thông số bổ sung</th><td colspan="3"><textarea class="field blockfield" data-k="floorHeights" placeholder="Ghi chiều cao từng tầng, cao độ và các yêu cầu kỹ thuật khác..."></textarea></td></tr>
-</tbody></table>
+</tbody></table></div>
 <div class="section-title">ĐIỀU 3. GIÁ TRỊ HỢP ĐỒNG</div>
 <p>3.1. Giá trị hợp đồng được xác định theo Báo giá số <input class="field wide" data-k="quoteNo" placeholder="Số báo giá"> ngày <input class="field" data-k="quoteDate" placeholder="//"> đã được hai bên xác nhận và các phụ lục kèm theo.</p>
 <table class="grova-price-table">
