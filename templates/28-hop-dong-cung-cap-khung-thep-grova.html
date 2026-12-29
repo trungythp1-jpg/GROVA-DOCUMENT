@@ -164,6 +164,22 @@ p{margin:2mm 0;text-align:justify}
  .document-area{display:block!important;width:100%!important}
  .document-area .toolbar{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:center}
 }
+/* Final print cleanup and keep technical characteristics on one line */
+@media print{
+  .toolbar,
+  .back-top-bar,
+  .control-panel,
+  .panel-title,
+  .panel-note,
+  #inputGroups,
+  .preview-toggle{display:none!important;visibility:hidden!important}
+  .workspace{display:block!important;margin:0!important;padding:0!important;max-width:none!important}
+  .document-area{display:block!important;width:100%!important;margin:0!important;padding:0!important}
+  .wrap{display:block!important;width:210mm!important;max-width:none!important;margin:0!important;padding:0!important}
+  .sheet{display:block!important}
+  .field{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
+  .grova-info-table td,.grova-info-table th,.grova-price-table td,.grova-price-table th{word-break:normal!important;overflow-wrap:normal!important}
+}
 </style>
 </head>
 <body>
