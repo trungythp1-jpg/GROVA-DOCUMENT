@@ -180,6 +180,57 @@ p{margin:2mm 0;text-align:justify}
   .field{white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important}
   .grova-info-table td,.grova-info-table th,.grova-price-table td,.grova-price-table th{word-break:normal!important;overflow-wrap:normal!important}
 }
+
+/* Refined presentation for the two contract parties */
+.party-card{
+  border:1px solid #cbd9d1!important;
+  border-left:3px solid var(--green)!important;
+  border-radius:2.5mm!important;
+  padding:3.2mm 4mm!important;
+  margin:2.5mm 0!important;
+  background:#fbfcfb!important;
+  box-shadow:none!important;
+}
+.party-heading{
+  font-size:11.5pt!important;
+  letter-spacing:.15px;
+  padding-bottom:1.5mm;
+  margin-bottom:2mm!important;
+  border-bottom:1px solid #dce6e0;
+}
+.party-card p{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  column-gap:1.5mm;
+  row-gap:1mm;
+  margin:1.4mm 0!important;
+  line-height:1.35;
+  text-align:left!important;
+}
+.party-card p strong{flex:1 0 100%}
+.party-card .field{
+  flex:1 1 42mm;
+  width:auto!important;
+  min-width:0!important;
+  max-width:100%;
+  box-sizing:border-box;
+}
+.party-card p:has([data-k="aRep"]) .field{flex:1 1 30mm}
+.party-card p:has([data-k="bRep"]) .field,
+.party-card p:has([data-k="bPosition"]) .field{flex:1 1 40mm}
+.party-between{margin:2mm 0!important;font-size:11.5pt!important;color:var(--green)!important}
+@media(max-width:650px){
+ .party-card{padding:3mm!important}
+ .party-card p{column-gap:1mm}
+ .party-card .field{flex-basis:100%;min-width:0!important}
+}
+@media print{
+ .party-card{break-inside:avoid!important;page-break-inside:avoid!important}
+ .party-card p{display:flex!important}
+ .party-card .field{min-width:0!important;max-width:100%!important}
+}
+
 </style>
 </head>
 <body>
