@@ -267,7 +267,7 @@ p{margin:2mm 0;text-align:justify}
 <div class="company"><div class="company-info"><strong>CÔNG TY CỔ PHẦN GROVA HOLDINGS</strong><small>MST: 0202328361 · 49A/348 Trần Nguyên Hãn, Phường An Biên, Hải Phòng</small></div></div>
 <h1>HỢP ĐỒNG KINH TẾ</h1>
 <div class="subtitle">CUNG CẤP, GIA CÔNG VÀ LẮP ĐẶT KHUNG THÉP THANG MÁY</div>
-<div class="contract-no">Số: <input class="field wide" data-k="contractNo" readonly placeholder="Tự động theo ngày ký"> </div>
+<div class="contract-no">Số: <input class="field wide" data-k="contractNo" placeholder="Ví dụ: 001-29122026/HĐGCKT-GROVA"> </div>
 <p>Hôm nay, <input class="field date-field" data-k="signDate" type="date"> <span class="date-print" data-date-print></span>, tại <input class="field xwide" data-k="place" placeholder="Địa điểm ký hợp đồng">, chúng tôi gồm có:</p>
 <div class="party-card">
 <div class="party-heading">BÊN A – BÊN ĐẶT HÀNG</div>
@@ -549,7 +549,7 @@ function loadDraft(){try{const raw=localStorage.getItem(KEY);if(!raw){alert("Ch�
 function clearDraft(){if(!confirm("Xóa nháp hợp đồng đã lưu trên thiết bị này?"))return;localStorage.removeItem(KEY);alert("Đã xóa nháp hợp đồng.")}
 function formatSigningDate(value){if(!value)return "";const parts=value.split("-");if(parts.length!==3)return "";return "ngày "+Number(parts[2])+" tháng "+Number(parts[1])+" năm "+parts[0];}
 function setSigningDateToday(){const el=document.querySelector('[data-k="signDate"]');if(el&&!el.value){const now=new Date();el.value=[now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");}updateSigningDatePrint();}
-function updateSigningDatePrint(){const el=document.querySelector('[data-k="signDate"]');const out=document.querySelector("[data-date-print]");if(out)out.textContent=formatSigningDate(el?.value||"");const no=document.querySelector('[data-k="contractNo"]');if(no){const value=el?.value||"";if(value){const [year,month,day]=value.split("-");no.value=day+month+year+"/HĐGCKT-GROVA";}else no.value="";const panel=document.getElementById("panel_contractNo");if(panel)panel.value=no.value;}}
+function updateSigningDatePrint(){const el=document.querySelector('[data-k="signDate"]');const out=document.querySelector("[data-date-print]");if(out)out.textContent=formatSigningDate(el?.value||"");const no=document.querySelector('[data-k="contractNo"]');if(no){const value=el?.value||"";if(!no.dataset.manual){if(value){const [year,month,day]=value.split("-");no.value="001-"+day+month+year+"/HĐGCKT-GROVA";}else no.value="";}const panel=document.getElementById("panel_contractNo");if(panel)panel.value=no.value;}}
 document.addEventListener("DOMContentLoaded",function(){
  setSigningDateToday();
  const wordsField=document.querySelector('[data-k="totalWords"]');
@@ -558,6 +558,7 @@ document.addEventListener("DOMContentLoaded",function(){
  buildInputPanel();
  syncPreviewValues();
  updatePaymentCalculations();
+ const contractNoField=document.querySelector('[data-k="contractNo"]');if(contractNoField)contractNoField.addEventListener("input",()=>{contractNoField.dataset.manual="1";});
  document.querySelectorAll("[data-k]").forEach(el=>el.addEventListener("input",()=>{
    if(isPercentageField(el.dataset.k)&&!validatePercentageInput(el)){syncPreviewValues();return;}
    if(["beforeVat","vatRate","total","pay1Rate","pay2Rate","pay3Rate"].includes(el.dataset.k))updatePaymentCalculations();
